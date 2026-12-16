@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MacroTracker" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M18 42V22h6l8 12 8-12h6v20h-6V31l-8 11-8-11v11h-6z' fill='%2334d399'/%3E%3C/svg%3E" />
+    <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>Kalori & Protein Tracker</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased">
+  <main class="max-w-xl mx-auto px-4 py-7 sm:py-10 space-y-5">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="text-[11px] font-medium uppercase tracking-widest text-zinc-500">v4.1 • Offline PWA Ready</p>
+        <h1 class="text-2xl font-semibold tracking-tight text-white mt-0.5">Kalori &amp; Protein</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button
+          id="open-history-btn"
+          type="button"
+          class="text-xs font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl transition-colors"
+        >
+          Riwayat
+        </button>
+        <button
+          id="open-db-btn"
+          type="button"
+          class="text-xs font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl transition-colors"
+        >
+          Database
+        </button>
+        <button
+          id="open-target-btn"
+          type="button"
+          class="text-xs font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl transition-colors"
+        >
+          Target
+        </button>
+        <button
+          id="open-gemini-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 text-xs font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl transition-colors"
+        >
+          <span id="gemini-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+          Gemini AI
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Date Banner (shown when viewing past date) -->
+    <div id="date-banner" class="hidden items-center justify-between bg-sky-500/10 border border-sky-500/30 rounded-xl px-3.5 py-2 text-xs text-sky-300">
+      <span id="date-banner-label">Melihat log tanggal lain</span>
+      <button id="back-today-btn" type="button" class="font-medium underline hover:text-white">Kembali ke Hari Ini</button>
+    </div>
+
+    <!-- Summary Progress Cards -->
+    <section class="space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Kalori Card -->
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-zinc-400">Kalori</span>
+            <span id="cal-remaining" class="text-xs font-medium text-emerald-400">Sisa 2000 kcal</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="cal-total" class="text-2xl font-semibold tracking-tight text-white">0</span>
+            <span id="cal-target-label" class="text-xs text-zinc-500">/ 2000 kcal</span>
+          </div>
+          <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+            <div id="cal-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Protein Card -->
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-zinc-400">Protein</span>
+            <span id="pro-remaining" class="text-xs font-medium text-sky-400">Sisa 90 g</span>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="pro-total" class="text-2xl font-semibold tracking-tight text-white">0</span>
+            <span id="pro-target-label" class="text-xs text-zinc-500">/ 90 g</span>
+          </div>
+          <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+            <div id="pro-bar" class="h-full bg-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Macros Row -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-xl px-3.5 py-2.5">
+          <p class="text-[11px] text-zinc-500">Karbohidrat</p>
+          <p class="text-sm font-semibold text-zinc-100 mt-0.5">
+            <span id="carb-total">0</span><span id="carb-target-label" class="text-xs font-normal text-zinc-500"> / 220g</span>
+          </p>
+        </div>
+        <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-xl px-3.5 py-2.5">
+          <p class="text-[11px] text-zinc-500">Lemak</p>
+          <p class="text-sm font-semibold text-zinc-100 mt-0.5">
+            <span id="fat-total">0</span><span id="fat-target-label" class="text-xs font-normal text-zinc-500"> / 65g</span>
+          </p>
+        </div>
+        <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-xl px-3.5 py-2.5">
+          <p class="text-[11px] text-zinc-500">Serat</p>
+          <p class="text-sm font-semibold text-zinc-100 mt-0.5">
+            <span id="fiber-total">0</span><span class="text-xs font-normal text-zinc-500"> g</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Add 1-Tap Chips -->
+    <section class="space-y-2">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Quick Add (1 Tap)</span>
+      </div>
+      <div id="quick-add-row" class="flex flex-wrap gap-1.5"></div>
+    </section>
+
+    <!-- Smart Input Form -->
+    <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3.5">
+      <form id="meal-form" class="space-y-3">
+        <div class="relative">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="meal-name" class="text-xs font-medium text-zinc-400">Ketik Makanan &amp; Porsi</label>
+            <span id="match-badge" class="hidden text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300"></span>
+          </div>
+          <div class="flex gap-2">
+            <input
+              id="meal-name"
+              type="text"
+              autocomplete="off"
+              placeholder='Cth: "2 telur rebus", "100g kacang hijau rebus", "pecel ayam dada"'
+              required
+              class="flex-1 min-w-0 bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
+            />
+            <button
+              id="gemini-calc-btn"
+              type="button"
+              title="Hitung pakai Gemini API (Free Tier) atau Copy Prompt ke Gemini Chat"
+              class="shrink-0 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 text-xs font-medium px-3.5 py-2.5 rounded-xl transition-colors disabled:opacity-50"
+            >
+              ✦ Gemini
+            </button>
+          </div>
+          <div
+            id="autocomplete-list"
+            class="hidden absolute z-20 left-0 right-0 mt-1.5 bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl max-h-56 overflow-y-auto divide-y divide-zinc-800/70"
+          ></div>
+        </div>
+
+        <p id="ai-status" class="hidden text-xs px-3 py-2 rounded-xl border"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="meal-cal" class="block text-[11px] font-medium text-zinc-400 mb-1">Kalori (kcal)</label>
+            <input
+              id="meal-cal"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="156"
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
+            />
+          </div>
+          <div>
+            <label for="meal-pro" class="block text-[11px] font-medium text-zinc-400 mb-1">Protein (g)</label>
+            <input
+              id="meal-pro"
+              type="number"
+              min="0"
+              step="0.1"
+              placeholder="12.6"
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
+            />
+          </div>
+          <div>
+            <label for="meal-carb" class="block text-[11px] font-medium text-zinc-400 mb-1">Karbo (g)</label>
+            <input
+              id="meal-carb"
+              type="number"
+              min="0"
+              step="0.1"
+              placeholder="1.2"
+              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
+            />
+          </div>
+          <div>
+            <label for="meal-fat" class="block text-[11px] font-medium text-zinc-400 mb-1">Lemak (g)</label>
+            <input
+              id="meal-fat"
+              type="number"
+              min="0"
+              step="0.1"
+              placeholder="10.6"
+              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
+            />
+          </div>
+        </div>
+        <input id="meal-fiber" type="hidden" value="0" />
+
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <label class="inline-flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+            <input id="save-to-db-check" type="checkbox" class="rounded bg-zinc-950 border-zinc-700 text-emerald-500 focus:ring-0" />
+            <span>Simpan juga ke Database Gua</span>
+          </label>
+          <button
+            id="open-bridge-btn"
+            type="button"
+            class="text-[11px] text-sky-400 hover:text-sky-300 transition-colors"
+          >
+            Pakai Gemini Chat (Gratis)
+          </button>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-white text-zinc-950 font-medium text-sm rounded-xl py-2.5 hover:bg-zinc-200 active:scale-[0.99] transition-all"
+        >
+          + Tambah ke Log
+        </button>
+      </form>
+    </section>
+
+    <!-- Meal Log List -->
+    <section class="space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2">
+          <h2 id="log-heading" class="text-xs font-medium uppercase tracking-wider text-zinc-500">Log Hari Ini</h2>
+          <span id="meal-count" class="text-[11px] text-zinc-500">• 0 item</span>
+        </div>
+        <button
+          id="clear-btn"
+          type="button"
+          class="hidden text-xs text-zinc-500 hover:text-rose-400 transition-colors"
+        >
+          Reset semua
+        </button>
+      </div>
+      <div id="meal-list" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Riwayat 7 Hari & Backup -->
+  <div id="history-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-white">Riwayat 7 Hari &amp; Backup</h3>
+          <p class="text-[11px] text-zinc-400 mt-0.5">Klik hari buat lihat atau edit log tanggal itu</p>
+        </div>
+        <button id="close-history-btn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded-lg hover:bg-zinc-800">Tutup</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-4">
+        <!-- 7-day average -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
+            <p class="text-[11px] text-zinc-500">Rata-rata Kalori (7h)</p>
+            <p id="avg-cal-7d" class="text-lg font-semibold text-white mt-0.5">0 kcal</p>
+          </div>
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
+            <p class="text-[11px] text-zinc-500">Rata-rata Protein (7h)</p>
+            <p id="avg-pro-7d" class="text-lg font-semibold text-sky-400 mt-0.5">0 g</p>
+          </div>
+        </div>
+
+        <!-- 7-day rows -->
+        <div id="history-days-list" class="space-y-2"></div>
+
+        <!-- Backup / Restore -->
+        <div class="pt-3 border-t border-zinc-800 space-y-2">
+          <p class="text-xs font-medium text-zinc-300">Backup Data Pribadi (.json)</p>
+          <div class="flex gap-2">
+            <button
+              id="export-data-btn"
+              type="button"
+              class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-white py-2 px-3 rounded-xl transition-colors"
+            >
+              Export Backup
+            </button>
+            <label class="flex-1 text-center bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-300 py-2 px-3 rounded-xl cursor-pointer transition-colors">
+              Import Backup
+              <input id="import-data-input" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+          <p id="backup-status" class="hidden text-[11px] text-emerald-400"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Help List Database Makanan -->
+  <div id="db-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-white">Database Makanan (Help List)</h3>
+          <p id="db-count-label" class="text-[11px] text-zinc-400 mt-0.5">Klik item buat langsung isi form</p>
+        </div>
+        <button id="close-db-btn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded-lg hover:bg-zinc-800">Tutup</button>
+      </div>
+      <div class="p-3 border-b border-zinc-800 space-y-2.5">
+        <input
+          id="db-search"
+          type="text"
+          placeholder="Cari menu (kacang hijau, telur rebus, pecel ayam, bebek, ubi...)"
+          class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
+        />
+        <div id="db-category-tabs" class="flex flex-wrap gap-1.5">
+          <button type="button" data-cat="all" class="cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white text-zinc-950">Semua</button>
+          <button type="button" data-cat="kakilima" class="cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700">Kaki Lima &amp; Warung</button>
+          <button type="button" data-cat="jajanan" class="cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700">Gorengan &amp; Minuman</button>
+          <button type="button" data-cat="pangan" class="cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700">Pangan Utama &amp; Lauk</button>
+        </div>
+      </div>
+      <div id="db-list" class="p-3 overflow-y-auto space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Target Harian -->
+  <div id="target-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-sm overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">Target Harian</h3>
+        <button id="close-target-btn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded-lg hover:bg-zinc-800">Tutup</button>
+      </div>
+      <form id="target-form" class="p-4 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="target-cal" class="block text-xs text-zinc-400 mb-1">Kalori (kcal)</label>
+            <input id="target-cal" type="number" min="100" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-zinc-500" />
+          </div>
+          <div>
+            <label for="target-pro" class="block text-xs text-zinc-400 mb-1">Protein (g)</label>
+            <input id="target-pro" type="number" min="10" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-zinc-500" />
+          </div>
+          <div>
+            <label for="target-carb" class="block text-xs text-zinc-400 mb-1">Karbo (g)</label>
+            <input id="target-carb" type="number" min="0" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-zinc-500" />
+          </div>
+          <div>
+            <label for="target-fat" class="block text-xs text-zinc-400 mb-1">Lemak (g)</label>
+            <input id="target-fat" type="number" min="0" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-zinc-500" />
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-white text-zinc-950 font-medium text-sm rounded-xl py-2.5 hover:bg-zinc-200 transition-colors">
+          Simpan Target
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Gemini API Key Setup (Free Tier) -->
+  <div id="gemini-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">Integrasi Gemini API (Free Tier)</h3>
+        <button id="close-gemini-btn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded-lg hover:bg-zinc-800">Tutup</button>
+      </div>
+      <div class="p-4 space-y-3.5">
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          Akun Gemini Plus (chat) terpisah dari API, tapi Google AI Studio punya <strong class="text-zinc-200">Free Tier ($0)</strong> tanpa kartu kredit. Pilih <span class="text-zinc-200">"Create API key in new project"</span> di AI Studio tanpa link billing.
+        </p>
+        <form id="gemini-form" class="space-y-3">
+          <div>
+            <label for="gemini-key-input" class="block text-xs text-zinc-400 mb-1">Gemini API Key</label>
+            <input
+              id="gemini-key-input"
+              type="password"
+              placeholder="AIza..."
+              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
+            />
+          </div>
+          <div>
+            <label for="gemini-model-select" class="block text-xs text-zinc-400 mb-1">Model (Free Tier)</label>
+            <select
+              id="gemini-model-select"
+              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-zinc-500"
+            >
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Free Tier, Cepat)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (Free Tier, Lebih Akurat)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Legacy)</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="flex-1 bg-white text-zinc-950 font-medium text-sm rounded-xl py-2.5 hover:bg-zinc-200 transition-colors">
+              Simpan Key
+            </button>
+            <button id="clear-gemini-key-btn" type="button" class="px-3.5 py-2.5 text-xs font-medium text-rose-400 bg-zinc-950 border border-zinc-800 hover:bg-zinc-800 rounded-xl transition-colors">
+              Hapus
+            </button>
+          </div>
+        </form>
+        <div class="flex items-center justify-between pt-1 border-t border-zinc-800 text-[11px] text-zinc-500">
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Buka Google AI Studio</a>
+          <button id="switch-to-bridge-btn" type="button" class="text-emerald-400 hover:underline">Atau pakai Gemini Chat Gratis →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Gemini Chat Bridge (100% Gratis via Akun Gemini Plus) -->
+  <div id="bridge-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">Bridge ke Gemini Chat (0 Biaya)</h3>
+        <button id="close-bridge-btn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded-lg hover:bg-zinc-800">Tutup</button>
+      </div>
+      <div class="p-4 space-y-3.5">
+        <div class="space-y-1.5">
+          <p class="text-xs font-medium text-zinc-300">1. Copy prompt ini &amp; paste ke chat Gemini Plus lu:</p>
+          <div class="flex gap-2">
+            <input
+              id="bridge-prompt-preview"
+              type="text"
+              readonly
+              class="flex-1 min-w-0 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-300 focus:outline-none"
+            />
+            <button
+              id="copy-bridge-prompt-btn"
+              type="button"
+              class="shrink-0 bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-white px-3 py-2 rounded-xl transition-colors"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="bridge-paste-input" class="block text-xs font-medium text-zinc-300">2. Paste jawaban JSON dari Gemini di sini:</label>
+          <textarea
+            id="bridge-paste-input"
+            rows="3"
+            placeholder='{"name":"Nasi Padang Rendang","calories":680,"protein":28,"carbs":72,"fat":30,"fiber":3}'
+            class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
+          ></textarea>
+        </div>
+
+        <button
+          id="apply-bridge-btn"
+          type="button"
+          class="w-full bg-white text-zinc-950 font-medium text-sm rounded-xl py-2.5 hover:bg-zinc-200 transition-colors"
+        >
+          Isi Form Otomatis
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. BUILT-IN FOOD DATABASE (~100 ITEMS)
+    // ==========================================
+    const BASE_FOOD_DB = [
+      // --- KAKI LIMA, WARUNG & RUMAH MAKAN ---
+      { id: 'pecel-ayam-dada-nasi', cat: 'kakilima', name: 'Pecel Ayam Dada + Nasi + Sambal', keywords: ['pecel ayam dada nasi', 'pecel ayam dada', 'nasi pecel ayam dada', 'ayam penyet dada nasi'], unit: 'porsi', baseQty: 1, cal: 560, pro: 34, carb: 52, fat: 22, fiber: 2 },
+      { id: 'pecel-ayam-paha-nasi', cat: 'kakilima', name: 'Pecel Ayam Paha + Nasi + Sambal', keywords: ['pecel ayam paha nasi', 'pecel ayam paha', 'nasi pecel ayam paha', 'pecel ayam'], unit: 'porsi', baseQty: 1, cal: 610, pro: 28, carb: 52, fat: 30, fiber: 2 },
+      { id: 'ayam-bakar-dada-nasi', cat: 'kakilima', name: 'Ayam Bakar Dada + Nasi + Sambal', keywords: ['ayam bakar dada nasi', 'nasi ayam bakar dada', 'ayam bakar dada'], unit: 'porsi', baseQty: 1, cal: 510, pro: 35, carb: 54, fat: 14, fiber: 2 },
+      { id: 'ayam-bakar-paha-nasi', cat: 'kakilima', name: 'Ayam Bakar Paha + Nasi + Sambal', keywords: ['ayam bakar paha nasi', 'nasi ayam bakar paha', 'ayam bakar paha', 'ayam bakar nasi'], unit: 'porsi', baseQty: 1, cal: 560, pro: 29, carb: 54, fat: 22, fiber: 2 },
+      { id: 'ayam-bakar-dada-lauk', cat: 'kakilima', name: 'Ayam Bakar Dada (Lauk Saja)', keywords: ['lauk ayam bakar dada', 'ayam bakar dada saja', 'ayam bakar'], unit: 'potong', baseQty: 1, cal: 230, pro: 32, carb: 5, fat: 8, fiber: 0 },
+      { id: 'ayam-bakar-paha-lauk', cat: 'kakilima', name: 'Ayam Bakar Paha (Lauk Saja)', keywords: ['lauk ayam bakar paha', 'ayam bakar paha saja'], unit: 'potong', baseQty: 1, cal: 265, pro: 26, carb: 5, fat: 15, fiber: 0 },
+      { id: 'ayam-goreng-dada-lauk', cat: 'kakilima', name: 'Ayam Goreng Dada (Lauk Saja, dg Kulit)', keywords: ['ayam goreng dada', 'ayam goreng'], unit: 'potong', baseQty: 1, cal: 290, pro: 31, carb: 2, fat: 17, fiber: 0 },
+      { id: 'ayam-goreng-paha-lauk', cat: 'kakilima', name: 'Ayam Goreng Paha (Lauk Saja, dg Kulit)', keywords: ['ayam goreng paha'], unit: 'potong', baseQty: 1, cal: 310, pro: 25, carb: 2, fat: 22, fiber: 0 },
+      { id: 'ayam-goreng-dada-nasi', cat: 'kakilima', name: 'Ayam Goreng Dada + Nasi', keywords: ['ayam goreng dada nasi', 'nasi ayam goreng dada'], unit: 'porsi', baseQty: 1, cal: 530, pro: 35, carb: 48, fat: 20, fiber: 1 },
+      { id: 'ayam-goreng-paha-nasi', cat: 'kakilima', name: 'Ayam Goreng Paha + Nasi', keywords: ['ayam goreng paha nasi', 'nasi ayam goreng paha', 'nasi ayam goreng'], unit: 'porsi', baseQty: 1, cal: 560, pro: 29, carb: 48, fat: 26, fiber: 1 },
+      { id: 'ayam-geprek-dada-nasi', cat: 'kakilima', name: 'Ayam Geprek Dada + Nasi + Sambal', keywords: ['ayam geprek nasi', 'nasi ayam geprek', 'ayam geprek dada nasi'], unit: 'porsi', baseQty: 1, cal: 680, pro: 34, carb: 62, fat: 31, fiber: 2 },
+      { id: 'ayam-geprek-lauk', cat: 'kakilima', name: 'Ayam Geprek Dada (Lauk Saja)', keywords: ['ayam geprek', 'ayam geprek dada'], unit: 'porsi', baseQty: 1, cal: 450, pro: 30, carb: 15, fat: 30, fiber: 1 },
+      { id: 'ayam-kremes-nasi', cat: 'kakilima', name: 'Ayam Kremes + Nasi + Sambal', keywords: ['ayam kremes', 'nasi ayam kremes'], unit: 'porsi', baseQty: 1, cal: 640, pro: 30, carb: 60, fat: 29, fiber: 1.5 },
+      { id: 'bebek-goreng-nasi', cat: 'kakilima', name: 'Bebek Goreng + Nasi + Sambal', keywords: ['bebek goreng', 'nasi bebek goreng', 'bebek'], unit: 'porsi', baseQty: 1, cal: 720, pro: 32, carb: 55, fat: 40, fiber: 2 },
+      { id: 'bebek-bakar-nasi', cat: 'kakilima', name: 'Bebek Bakar + Nasi + Sambal', keywords: ['bebek bakar', 'nasi bebek bakar'], unit: 'porsi', baseQty: 1, cal: 650, pro: 32, carb: 58, fat: 31, fiber: 2 },
+      { id: 'pecel-lele-nasi', cat: 'kakilima', name: 'Pecel Lele + Nasi + Sambal', keywords: ['pecel lele', 'pecel lele nasi', 'lele goreng nasi'], unit: 'porsi', baseQty: 1, cal: 540, pro: 24, carb: 54, fat: 24, fiber: 2 },
+      { id: 'lele-goreng-lauk', cat: 'kakilima', name: 'Lele Goreng (Lauk Saja, 1 Ekor)', keywords: ['lele goreng', 'ikan lele'], unit: 'ekor', baseQty: 1, cal: 240, pro: 20, carb: 2, fat: 16, fiber: 0 },
+      { id: 'nasi-padang-rendang', cat: 'kakilima', name: 'Nasi Padang Rendang + Sayur + Kuah', keywords: ['nasi padang rendang', 'nasi padang', 'rendang nasi'], unit: 'porsi', baseQty: 1, cal: 665, pro: 26, carb: 72, fat: 30, fiber: 4 },
+      { id: 'nasi-padang-ayam-pop', cat: 'kakilima', name: 'Nasi Padang Ayam Pop + Sayur', keywords: ['nasi padang ayam pop', 'ayam pop nasi'], unit: 'porsi', baseQty: 1, cal: 610, pro: 29, carb: 72, fat: 23, fiber: 5 },
+      { id: 'nasi-padang-ayam-bakar', cat: 'kakilima', name: 'Nasi Padang Ayam Bakar + Sayur', keywords: ['nasi padang ayam bakar'], unit: 'porsi', baseQty: 1, cal: 640, pro: 32, carb: 74, fat: 22, fiber: 4 },
+      { id: 'nasi-padang-cincang', cat: 'kakilima', name: 'Nasi Padang Gulai Tunjang / Cincang', keywords: ['nasi padang cincang', 'nasi padang gulai', 'gulai tunjang'], unit: 'porsi', baseQty: 1, cal: 710, pro: 25, carb: 70, fat: 36, fiber: 3 },
+      { id: 'sate-ayam-lauk', cat: 'kakilima', name: 'Sate Ayam (10 Tusuk, Bumbu Kacang)', keywords: ['sate ayam', 'sate 10 tusuk'], unit: 'porsi', baseQty: 1, cal: 340, pro: 32, carb: 12, fat: 18, fiber: 1 },
+      { id: 'sate-ayam-lontong', cat: 'kakilima', name: 'Sate Ayam + Lontong (10 Tusuk)', keywords: ['sate ayam lontong', 'sate lontong'], unit: 'porsi', baseQty: 1, cal: 620, pro: 36, carb: 68, fat: 21, fiber: 3 },
+      { id: 'sate-kambing', cat: 'kakilima', name: 'Sate Kambing (10 Tusuk, Kecap)', keywords: ['sate kambing'], unit: 'porsi', baseQty: 1, cal: 420, pro: 34, carb: 14, fat: 25, fiber: 0.5 },
+      { id: 'sate-padang', cat: 'kakilima', name: 'Sate Padang + Ketupat (10 Tusuk)', keywords: ['sate padang'], unit: 'porsi', baseQty: 1, cal: 540, pro: 28, carb: 66, fat: 17, fiber: 2 },
+      { id: 'sate-taichan', cat: 'kakilima', name: 'Sate Taichan Dada (10 Tusuk, Tanpa Lontong)', keywords: ['sate taichan', 'taichan'], unit: 'porsi', baseQty: 1, cal: 280, pro: 45, carb: 2, fat: 9, fiber: 0 },
+      { id: 'mie-ayam', cat: 'kakilima', name: 'Mie Ayam + Pangsit', keywords: ['mie ayam', 'mi ayam', 'mie ayam pangsit'], unit: 'porsi', baseQty: 1, cal: 420, pro: 16, carb: 58, fat: 14, fiber: 2 },
+      { id: 'mie-ayam-bakso', cat: 'kakilima', name: 'Mie Ayam + Bakso', keywords: ['mie ayam bakso', 'mi ayam bakso'], unit: 'porsi', baseQty: 1, cal: 520, pro: 23, carb: 62, fat: 19, fiber: 2 },
+      { id: 'bakso-komplit', cat: 'kakilima', name: 'Bakso Sapi Komplit (5 Biji + Mie)', keywords: ['bakso', 'bakso sapi', 'mie bakso'], unit: 'porsi', baseQty: 1, cal: 380, pro: 20, carb: 42, fat: 14, fiber: 1.5 },
+      { id: 'bakso-urat', cat: 'kakilima', name: 'Bakso Urat Jumbo + Mie + Tahu', keywords: ['bakso urat', 'bakso jumbo'], unit: 'porsi', baseQty: 1, cal: 470, pro: 25, carb: 46, fat: 20, fiber: 2 },
+      { id: 'soto-ayam-nasi', cat: 'kakilima', name: 'Soto Ayam Lamongan + Nasi', keywords: ['soto ayam nasi', 'soto ayam', 'nasi soto', 'soto lamongan'], unit: 'porsi', baseQty: 1, cal: 460, pro: 22, carb: 62, fat: 13, fiber: 2 },
+      { id: 'soto-betawi-nasi', cat: 'kakilima', name: 'Soto Betawi Santan + Nasi', keywords: ['soto betawi', 'soto daging'], unit: 'porsi', baseQty: 1, cal: 620, pro: 26, carb: 58, fat: 31, fiber: 2 },
+      { id: 'rawon-nasi', cat: 'kakilima', name: 'Rawon Daging + Nasi + Telur Asin', keywords: ['rawon', 'nasi rawon'], unit: 'porsi', baseQty: 1, cal: 590, pro: 30, carb: 60, fat: 25, fiber: 2 },
+      { id: 'tongseng-nasi', cat: 'kakilima', name: 'Tongseng Sapi / Kambing + Nasi', keywords: ['tongseng', 'tongseng sapi', 'tongseng kambing'], unit: 'porsi', baseQty: 1, cal: 630, pro: 28, carb: 62, fat: 29, fiber: 3 },
+      { id: 'nasi-goreng-abang', cat: 'kakilima', name: 'Nasi Goreng Abang-Abang + Telur', keywords: ['nasi goreng', 'nasgor'], unit: 'porsi', baseQty: 1, cal: 550, pro: 16, carb: 66, fat: 24, fiber: 2 },
+      { id: 'nasi-goreng-gila', cat: 'kakilima', name: 'Nasi Goreng Gila (Ayam, Bakso, Sosis, Telur)', keywords: ['nasi goreng gila', 'nasgor gila'], unit: 'porsi', baseQty: 1, cal: 720, pro: 28, carb: 74, fat: 33, fiber: 3 },
+      { id: 'mie-goreng-tektek', cat: 'kakilima', name: 'Mie Goreng Tek-Tek Abang-Abang', keywords: ['mie goreng', 'mie tek tek', 'mie tek-tek'], unit: 'porsi', baseQty: 1, cal: 530, pro: 16, carb: 68, fat: 21, fiber: 3 },
+      { id: 'kwetiau-goreng', cat: 'kakilima', name: 'Kwetiau Goreng Ayam/Telur', keywords: ['kwetiau goreng', 'kwetiau'], unit: 'porsi', baseQty: 1, cal: 560, pro: 17, carb: 70, fat: 23, fiber: 2 },
+      { id: 'capcay-kuah', cat: 'kakilima', name: 'Capcay Sayur + Ayam/Bakso (Tanpa Nasi)', keywords: ['capcay', 'capcay kuah', 'capcay goreng'], unit: 'porsi', baseQty: 1, cal: 260, pro: 15, carb: 22, fat: 12, fiber: 5 },
+      { id: 'ketoprak', cat: 'kakilima', name: 'Ketoprak (Tahu, Bihun, Bumbu Kacang)', keywords: ['ketoprak'], unit: 'porsi', baseQty: 1, cal: 400, pro: 14, carb: 52, fat: 15, fiber: 4 },
+      { id: 'gado-gado-lontong', cat: 'kakilima', name: 'Gado-Gado + Lontong + Telur', keywords: ['gado gado', 'gado-gado'], unit: 'porsi', baseQty: 1, cal: 480, pro: 18, carb: 50, fat: 23, fiber: 6 },
+      { id: 'nasi-pecel-telur', cat: 'kakilima', name: 'Nasi Pecel Sayur + Telur Ceplok', keywords: ['nasi pecel', 'pecel madiun'], unit: 'porsi', baseQty: 1, cal: 500, pro: 17, carb: 64, fat: 19, fiber: 5 },
+      { id: 'bubur-ayam', cat: 'kakilima', name: 'Bubur Ayam Komplit', keywords: ['bubur ayam', 'bubur'], unit: 'porsi', baseQty: 1, cal: 370, pro: 15, carb: 52, fat: 11, fiber: 2 },
+      { id: 'nasi-uduk-ayam', cat: 'kakilima', name: 'Nasi Uduk + Ayam Goreng', keywords: ['nasi uduk', 'nasi uduk ayam'], unit: 'porsi', baseQty: 1, cal: 650, pro: 28, carb: 64, fat: 30, fiber: 2 },
+      { id: 'nasi-kuning-komplit', cat: 'kakilima', name: 'Nasi Kuning + Telur Balado + Orek + Mie', keywords: ['nasi kuning'], unit: 'porsi', baseQty: 1, cal: 610, pro: 18, carb: 76, fat: 25, fiber: 3 },
+      { id: 'warteg-telor-tempe', cat: 'kakilima', name: 'Nasi Warteg (Nasi + Telur Balado + Orek Tempe)', keywords: ['nasi warteg', 'warteg'], unit: 'porsi', baseQty: 1, cal: 580, pro: 21, carb: 70, fat: 23, fiber: 4 },
+      { id: 'siomay-bandung', cat: 'kakilima', name: 'Siomay Bandung Komplit (Tahu, Kentang, Telur, Kacang)', keywords: ['siomay', 'siomay bandung'], unit: 'porsi', baseQty: 1, cal: 430, pro: 19, carb: 46, fat: 18, fiber: 3 },
+      { id: 'batagor', cat: 'kakilima', name: 'Batagor Bumbu Kacang', keywords: ['batagor'], unit: 'porsi', baseQty: 1, cal: 490, pro: 17, carb: 48, fat: 25, fiber: 2 },
+      { id: 'pempek-kapal-selam', cat: 'kakilima', name: 'Pempek Kapal Selam + Cuko', keywords: ['pempek', 'pempek kapal selam'], unit: 'porsi', baseQty: 1, cal: 360, pro: 14, carb: 50, fat: 11, fiber: 1 },
+      { id: 'seblak-komplit', cat: 'kakilima', name: 'Seblak Komplit (Kerupuk, Telur, Sosis, Ceker)', keywords: ['seblak'], unit: 'porsi', baseQty: 1, cal: 520, pro: 18, carb: 56, fat: 24, fiber: 2 },
+
+      // --- GORENGAN, JAJANAN & MINUMAN ---
+      { id: 'tempe-mendoan', cat: 'jajanan', name: 'Tempe Goreng Tepung / Mendoan', keywords: ['tempe mendoan', 'mendoan', 'tempe goreng'], unit: 'potong', baseQty: 1, cal: 120, pro: 4.5, carb: 9, fat: 7.5, fiber: 1 },
+      { id: 'tahu-isi', cat: 'jajanan', name: 'Tahu Isi Goreng', keywords: ['tahu isi', 'tahu goreng'], unit: 'potong', baseQty: 1, cal: 135, pro: 5, carb: 11, fat: 8, fiber: 1 },
+      { id: 'bakwan', cat: 'jajanan', name: 'Bakwan Sayur / Bala-Bala', keywords: ['bakwan', 'bala bala', 'ote ote'], unit: 'potong', baseQty: 1, cal: 135, pro: 2.5, carb: 14, fat: 8, fiber: 1.5 },
+      { id: 'pisang-goreng', cat: 'jajanan', name: 'Pisang Goreng Tepung', keywords: ['pisang goreng'], unit: 'potong', baseQty: 1, cal: 140, pro: 1.5, carb: 21, fat: 6, fiber: 1.5 },
+      { id: 'risol-mayo', cat: 'jajanan', name: 'Risol Mayo / Risoles', keywords: ['risol', 'risol mayo', 'risoles'], unit: 'potong', baseQty: 1, cal: 175, pro: 5, carb: 16, fat: 10, fiber: 0.5 },
+      { id: 'pastel-goreng', cat: 'jajanan', name: 'Pastel Goreng (Isi Sayur + Telur)', keywords: ['pastel'], unit: 'potong', baseQty: 1, cal: 160, pro: 4.5, carb: 16, fat: 8.5, fiber: 1 },
+      { id: 'lemper-ayam', cat: 'jajanan', name: 'Lemper Ayam', keywords: ['lemper', 'lemper ayam'], unit: 'potong', baseQty: 1, cal: 145, pro: 4.5, carb: 22, fat: 4, fiber: 0.5 },
+      { id: 'martabak-telur', cat: 'jajanan', name: 'Martabak Telur', keywords: ['martabak telur', 'martabak telor'], unit: 'potong', baseQty: 1, cal: 145, pro: 6, carb: 10, fat: 9, fiber: 0.5 },
+      { id: 'martabak-manis', cat: 'jajanan', name: 'Martabak Manis Coklat Keju', keywords: ['martabak manis', 'terang bulan'], unit: 'potong', baseQty: 1, cal: 260, pro: 4.5, carb: 34, fat: 12, fiber: 1 },
+      { id: 'roti-bakar-ck', cat: 'jajanan', name: 'Roti Bakar Coklat Keju (1 Porsi)', keywords: ['roti bakar'], unit: 'porsi', baseQty: 1, cal: 460, pro: 11, carb: 58, fat: 20, fiber: 2 },
+      { id: 'bubur-kacang-hijau', cat: 'jajanan', name: 'Bubur Kacang Hijau (dg Santan & Gula)', keywords: ['bubur kacang hijau', 'burjo', 'bubur burjo'], unit: 'mangkok', baseQty: 1, cal: 290, pro: 8, carb: 48, fat: 7.5, fiber: 5 },
+      { id: 'kopi-susu-aren', cat: 'jajanan', name: 'Es Kopi Susu Gula Aren', keywords: ['kopi susu', 'kopi susu gula aren', 'es kopi susu'], unit: 'gelas', baseQty: 1, cal: 190, pro: 3.5, carb: 28, fat: 7, fiber: 0 },
+      { id: 'es-teh-manis', cat: 'jajanan', name: 'Es Teh Manis', keywords: ['es teh manis', 'teh manis'], unit: 'gelas', baseQty: 1, cal: 90, pro: 0, carb: 22, fat: 0, fiber: 0 },
+      { id: 'americano', cat: 'jajanan', name: 'Kopi Hitam / Americano (Tanpa Gula)', keywords: ['americano', 'kopi hitam', 'espresso'], unit: 'gelas', baseQty: 1, cal: 5, pro: 0.3, carb: 0.8, fat: 0, fiber: 0 },
+
+      // --- PANGAN UTAMA & BAHAN POKOK (WHOLE FOODS / MEAL PREP) ---
+      { id: 'telur-rebus-butir', cat: 'pangan', name: 'Telur Rebus Utuh', keywords: ['telur rebus', 'telor rebus', 'telur', 'telor', 'egg'], unit: 'butir', baseQty: 1, cal: 78, pro: 6.3, carb: 0.6, fat: 5.3, fiber: 0 },
+      { id: 'telur-rebus-100g', cat: 'pangan', name: 'Telur Rebus (Per 100g)', keywords: ['telur rebus 100g', 'telur 100g'], unit: 'g', baseQty: 100, cal: 155, pro: 12.6, carb: 1.1, fat: 10.6, fiber: 0 },
+      { id: 'telur-ceplok', cat: 'pangan', name: 'Telur Ceplok / Mata Sapi (dg Minyak)', keywords: ['telur ceplok', 'telor ceplok', 'telur mata sapi'], unit: 'butir', baseQty: 1, cal: 110, pro: 6.3, carb: 0.6, fat: 9, fiber: 0 },
+      { id: 'telur-dadar', cat: 'pangan', name: 'Telur Dadar (1 Butir, dg Minyak)', keywords: ['telur dadar', 'telor dadar', 'omelet'], unit: 'butir', baseQty: 1, cal: 115, pro: 6.4, carb: 0.8, fat: 9.5, fiber: 0 },
+      { id: 'putih-telur', cat: 'pangan', name: 'Putih Telur Rebus', keywords: ['putih telur', 'egg white'], unit: 'butir', baseQty: 1, cal: 17, pro: 3.6, carb: 0.2, fat: 0.1, fiber: 0 },
+      { id: 'telur-asin', cat: 'pangan', name: 'Telur Asin', keywords: ['telur asin', 'telor asin'], unit: 'butir', baseQty: 1, cal: 130, pro: 9, carb: 1, fat: 10, fiber: 0 },
+      { id: 'telur-puyuh', cat: 'pangan', name: 'Telur Puyuh Rebus', keywords: ['telur puyuh', 'telor puyuh'], unit: 'butir', baseQty: 1, cal: 15, pro: 1.2, carb: 0.1, fat: 1.1, fiber: 0 },
+      { id: 'kacang-hijau-rebus', cat: 'pangan', name: 'Kacang Hijau Rebus (Tawar)', keywords: ['kacang hijau rebus', 'kacang hijau', 'kacang ijo'], unit: 'g', baseQty: 100, cal: 105, pro: 7, carb: 19.2, fat: 0.4, fiber: 7.6 },
+      { id: 'kacang-merah-rebus', cat: 'pangan', name: 'Kacang Merah Rebus', keywords: ['kacang merah rebus', 'kacang merah'], unit: 'g', baseQty: 100, cal: 127, pro: 8.7, carb: 22.8, fat: 0.5, fiber: 6.4 },
+      { id: 'kacang-tanah-rebus', cat: 'pangan', name: 'Kacang Tanah Rebus', keywords: ['kacang tanah rebus', 'kacang rebus'], unit: 'g', baseQty: 100, cal: 318, pro: 13.5, carb: 21.3, fat: 22, fiber: 8.8 },
+      { id: 'kacang-tanah-sangrai', cat: 'pangan', name: 'Kacang Tanah Sangrai', keywords: ['kacang tanah sangrai', 'kacang tanah', 'kacang sangrai'], unit: 'g', baseQty: 100, cal: 587, pro: 24.4, carb: 21.3, fat: 49.7, fiber: 8.4 },
+      { id: 'edamame-rebus', cat: 'pangan', name: 'Edamame Rebus (Kupas)', keywords: ['edamame', 'edamame rebus'], unit: 'g', baseQty: 100, cal: 121, pro: 11.9, carb: 8.9, fat: 5.2, fiber: 5.2 },
+      { id: 'almond', cat: 'pangan', name: 'Kacang Almond Panggang', keywords: ['almond', 'kacang almond'], unit: 'g', baseQty: 30, cal: 175, pro: 6.3, carb: 6.1, fat: 15.2, fiber: 3.5 },
+      { id: 'selai-kacang', cat: 'pangan', name: 'Selai Kacang / Peanut Butter', keywords: ['selai kacang', 'peanut butter'], unit: 'sdm', baseQty: 1, cal: 95, pro: 4, carb: 3.2, fat: 8, fiber: 1 },
+      { id: 'dada-ayam-matang', cat: 'pangan', name: 'Dada Ayam (Matang/Rebus/Panggang)', keywords: ['dada ayam', 'chicken breast', 'dada ayam matang', 'dada ayam rebus'], unit: 'g', baseQty: 100, cal: 165, pro: 31, carb: 0, fat: 3.6, fiber: 0 },
+      { id: 'dada-ayam-mentah', cat: 'pangan', name: 'Dada Ayam (Mentah)', keywords: ['dada ayam mentah', 'raw chicken breast'], unit: 'g', baseQty: 100, cal: 120, pro: 22.5, carb: 0, fat: 2.6, fiber: 0 },
+      { id: 'paha-ayam-matang', cat: 'pangan', name: 'Paha Ayam Tanpa Kulit (Matang)', keywords: ['paha ayam', 'chicken thigh'], unit: 'g', baseQty: 100, cal: 195, pro: 26, carb: 0, fat: 9.5, fiber: 0 },
+      { id: 'hati-ayam', cat: 'pangan', name: 'Hati Ayam Rebus', keywords: ['hati ayam', 'ati ayam'], unit: 'g', baseQty: 100, cal: 167, pro: 24.5, carb: 0.9, fat: 6.5, fiber: 0 },
+      { id: 'tempe', cat: 'pangan', name: 'Tempe Kukus/Mentah', keywords: ['tempe', 'tempeh', 'tempe kukus'], unit: 'g', baseQty: 100, cal: 192, pro: 20.3, carb: 7.6, fat: 10.8, fiber: 0 },
+      { id: 'tahu', cat: 'pangan', name: 'Tahu Putih Kukus', keywords: ['tahu', 'tofu', 'tahu putih'], unit: 'g', baseQty: 100, cal: 144, pro: 17.3, carb: 2.8, fat: 8.7, fiber: 0.4 },
+      { id: 'ikan-kembung', cat: 'pangan', name: 'Ikan Kembung (Kukus/Bakar)', keywords: ['ikan kembung', 'kembung'], unit: 'g', baseQty: 100, cal: 167, pro: 21.3, carb: 0, fat: 8.5, fiber: 0 },
+      { id: 'ikan-tongkol', cat: 'pangan', name: 'Ikan Tongkol / Cakalang', keywords: ['ikan tongkol', 'tongkol', 'cakalang'], unit: 'g', baseQty: 100, cal: 132, pro: 28, carb: 0, fat: 1.3, fiber: 0 },
+      { id: 'tuna-kaleng', cat: 'pangan', name: 'Tuna Kaleng (in Water)', keywords: ['tuna', 'tuna kaleng'], unit: 'g', baseQty: 100, cal: 116, pro: 25.5, carb: 0, fat: 0.8, fiber: 0 },
+      { id: 'salmon', cat: 'pangan', name: 'Ikan Salmon', keywords: ['salmon', 'ikan salmon'], unit: 'g', baseQty: 100, cal: 208, pro: 20, carb: 0, fat: 13, fiber: 0 },
+      { id: 'udang-rebus', cat: 'pangan', name: 'Udang Kupas Rebus', keywords: ['udang', 'udang rebus'], unit: 'g', baseQty: 100, cal: 99, pro: 24, carb: 0.2, fat: 0.3, fiber: 0 },
+      { id: 'cumi-rebus', cat: 'pangan', name: 'Cumi-Cumi Rebus', keywords: ['cumi', 'cumi rebus'], unit: 'g', baseQty: 100, cal: 92, pro: 15.6, carb: 3.1, fat: 1.4, fiber: 0 },
+      { id: 'daging-sapi', cat: 'pangan', name: 'Daging Sapi Tanpa Lemak', keywords: ['daging sapi', 'beef', 'sapi'], unit: 'g', baseQty: 100, cal: 250, pro: 26, carb: 0, fat: 15, fiber: 0 },
+      { id: 'sarden-kaleng', cat: 'pangan', name: 'Ikan Sarden Kaleng (Saus Tomat)', keywords: ['sarden', 'sarden kaleng'], unit: 'g', baseQty: 100, cal: 185, pro: 18, carb: 3, fat: 11, fiber: 0.5 },
+      { id: 'whey-scoop', cat: 'pangan', name: 'Whey Protein (1 Scoop ~30g)', keywords: ['whey', 'whey protein'], unit: 'scoop', baseQty: 1, cal: 120, pro: 24, carb: 3, fat: 1.5, fiber: 0 },
+      { id: 'nasi-putih', cat: 'pangan', name: 'Nasi Putih (Matang)', keywords: ['nasi putih', 'nasi', 'white rice'], unit: 'g', baseQty: 100, cal: 130, pro: 2.7, carb: 28, fat: 0.3, fiber: 0.4 },
+      { id: 'nasi-merah', cat: 'pangan', name: 'Nasi Merah (Matang)', keywords: ['nasi merah', 'brown rice'], unit: 'g', baseQty: 100, cal: 111, pro: 2.6, carb: 23, fat: 0.9, fiber: 1.8 },
+      { id: 'oatmeal', cat: 'pangan', name: 'Oatmeal (Kering)', keywords: ['oatmeal', 'oats', 'oat'], unit: 'g', baseQty: 100, cal: 389, pro: 16.9, carb: 66.3, fat: 6.9, fiber: 10.6 },
+      { id: 'kentang', cat: 'pangan', name: 'Kentang Rebus', keywords: ['kentang', 'kentang rebus', 'potato'], unit: 'g', baseQty: 100, cal: 87, pro: 1.9, carb: 20.1, fat: 0.1, fiber: 1.8 },
+      { id: 'ubi-rebus', cat: 'pangan', name: 'Ubi Jalar / Ubi Ungu Rebus', keywords: ['ubi', 'ubi rebus', 'ubi ungu', 'ubi cilembu'], unit: 'g', baseQty: 100, cal: 86, pro: 1.6, carb: 20.1, fat: 0.1, fiber: 3 },
+      { id: 'singkong-rebus', cat: 'pangan', name: 'Singkong Rebus', keywords: ['singkong', 'singkong rebus', 'ketela'], unit: 'g', baseQty: 100, cal: 160, pro: 1.4, carb: 38.1, fat: 0.3, fiber: 1.8 },
+      { id: 'jagung-rebus', cat: 'pangan', name: 'Jagung Manis Rebus', keywords: ['jagung', 'jagung rebus'], unit: 'g', baseQty: 100, cal: 96, pro: 3.4, carb: 21, fat: 1.5, fiber: 2.4 },
+      { id: 'roti-gandum', cat: 'pangan', name: 'Roti Gandum', keywords: ['roti gandum', 'whole wheat bread', 'roti'], unit: 'g', baseQty: 100, cal: 247, pro: 13, carb: 41, fat: 3.4, fiber: 7 },
+      { id: 'indomie-goreng', cat: 'pangan', name: 'Mie Instan Goreng (1 Bungkus)', keywords: ['indomie', 'indomie goreng', 'mie instan'], unit: 'bungkus', baseQty: 1, cal: 380, pro: 8, carb: 54, fat: 14, fiber: 2 },
+      { id: 'greek-yogurt', cat: 'pangan', name: 'Greek Yogurt Plain (Low-Fat)', keywords: ['greek yogurt', 'yogurt'], unit: 'g', baseQty: 100, cal: 73, pro: 10, carb: 3.6, fat: 2, fiber: 0 },
+      { id: 'susu-lowfat', cat: 'pangan', name: 'Susu Low-Fat', keywords: ['susu low fat', 'susu skim', 'low fat milk'], unit: 'ml', baseQty: 100, cal: 42, pro: 3.4, carb: 5, fat: 1, fiber: 0 },
+      { id: 'susu-fullcream', cat: 'pangan', name: 'Susu Full Cream', keywords: ['susu full cream', 'susu', 'milk'], unit: 'ml', baseQty: 100, cal: 61, pro: 3.2, carb: 4.8, fat: 3.3, fiber: 0 },
+      { id: 'susu-kedelai', cat: 'pangan', name: 'Susu Kedelai (Plain/Low Sugar)', keywords: ['susu kedelai', 'susu soya', 'soy milk'], unit: 'ml', baseQty: 100, cal: 43, pro: 3.3, carb: 3, fat: 1.8, fiber: 0.6 },
+      { id: 'pisang', cat: 'pangan', name: 'Pisang', keywords: ['pisang', 'banana'], unit: 'g', baseQty: 100, cal: 89, pro: 1.1, carb: 22.8, fat: 0.3, fiber: 2.6 },
+      { id: 'alpukat', cat: 'pangan', name: 'Alpukat', keywords: ['alpukat', 'avocado'], unit: 'g', baseQty: 100, cal: 160, pro: 2, carb: 8.5, fat: 14.7, fiber: 6.7 },
+      { id: 'apel', cat: 'pangan', name: 'Apel', keywords: ['apel', 'apple'], unit: 'g', baseQty: 100, cal: 52, pro: 0.3, carb: 13.8, fat: 0.2, fiber: 2.4 },
+      { id: 'pepaya', cat: 'pangan', name: 'Pepaya', keywords: ['pepaya', 'papaya'], unit: 'g', baseQty: 100, cal: 43, pro: 0.5, carb: 10.8, fat: 0.3, fiber: 1.7 },
+      { id: 'semangka', cat: 'pangan', name: 'Semangka', keywords: ['semangka', 'watermelon'], unit: 'g', baseQty: 100, cal: 30, pro: 0.6, carb: 7.6, fat: 0.2, fiber: 0.4 },
+      { id: 'brokoli', cat: 'pangan', name: 'Brokoli Rebus', keywords: ['brokoli', 'broccoli'], unit: 'g', baseQty: 100, cal: 34, pro: 2.8, carb: 6.6, fat: 0.4, fiber: 2.6 },
+      { id: 'bayam', cat: 'pangan', name: 'Bayam Rebus', keywords: ['bayam', 'sayur bayam', 'spinach'], unit: 'g', baseQty: 100, cal: 23, pro: 2.9, carb: 3.6, fat: 0.4, fiber: 2.2 },
+      { id: 'kangkung', cat: 'pangan', name: 'Tumis Kangkung', keywords: ['kangkung', 'tumis kangkung'], unit: 'g', baseQty: 100, cal: 55, pro: 2.5, carb: 4.5, fat: 3.5, fiber: 2 },
+      { id: 'minyak-sdm', cat: 'pangan', name: 'Minyak Goreng / Zaitun', keywords: ['minyak', 'olive oil', 'minyak goreng', 'minyak zaitun'], unit: 'sdm', baseQty: 1, cal: 124, pro: 0, carb: 0, fat: 14, fiber: 0 }
+    ];
+
+    const QUICK_PRESETS = [
+      { label: '+100g Dada Ayam', id: 'dada-ayam-matang', qty: 100 },
+      { label: '+2 Telur Rebus', id: 'telur-rebus-butir', qty: 2 },
+      { label: '+100g Nasi Putih', id: 'nasi-putih', qty: 100 },
+      { label: '+100g Tempe', id: 'tempe', qty: 100 },
+      { label: '+100g Kacang Hijau', id: 'kacang-hijau-rebus', qty: 100 }
+    ];
+
+    // ==========================================
+    // 2. STATE & STORAGE HELPERS
+    // ==========================================
+    const LOG_PREFIX = 'macro_tracker_logs_';
+    const TARGET_KEY = 'macro_tracker_target';
+    const CUSTOM_DB_KEY = 'macro_tracker_custom_db';
+    const GEMINI_KEY_STORAGE = 'macro_tracker_gemini_key';
+    const GEMINI_MODEL_STORAGE = 'macro_tracker_gemini_model';
+
+    const DEFAULT_TARGET = { calories: 2000, protein: 90, carbs: 220, fat: 65 };
+
+    function getTodayDateStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+    }
+
+    const todayStr = getTodayDateStr();
+    let activeDateStr = todayStr;
+    let target = safeGet(TARGET_KEY, DEFAULT_TARGET);
+    let meals = safeGet(LOG_PREFIX + activeDateStr, []);
+    let customFoods = safeGet(CUSTOM_DB_KEY, []);
+    let activeDbCategory = 'all';
+    let geminiKey = '';
+    let geminiModel = 'gemini-3.5-flash-lite';
+    try {
+      geminiKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+      geminiModel = localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-3.5-flash-lite';
+    } catch {}
+
+    function getAllFoods() {
+      return [...customFoods, ...BASE_FOOD_DB];
+    }
+
+    // ==========================================
+    // 3. DOM REFERENCES
+    // ==========================================
+    const form = document.getElementById('meal-form');
+    const nameInput = document.getElementById('meal-name');
+    const calInput = document.getElementById('meal-cal');
+    const proInput = document.getElementById('meal-pro');
+    const carbInput = document.getElementById('meal-carb');
+    const fatInput = document.getElementById('meal-fat');
+    const fiberInput = document.getElementById('meal-fiber');
+    const saveToDbCheck = document.getElementById('save-to-db-check');
+    const quickAddRow = document.getElementById('quick-add-row');
+
+    const dateBanner = document.getElementById('date-banner');
+    const dateBannerLabel = document.getElementById('date-banner-label');
+    const logHeading = document.getElementById('log-heading');
+
+    const matchBadge = document.getElementById('match-badge');
+    const autocompleteList = document.getElementById('autocomplete-list');
+    const geminiCalcBtn = document.getElementById('gemini-calc-btn');
+    const aiStatus = document.getElementById('ai-status');
+
+    const calTotalEl = document.getElementById('cal-total');
+    const proTotalEl = document.getElementById('pro-total');
+    const carbTotalEl = document.getElementById('carb-total');
+    const fatTotalEl = document.getElementById('fat-total');
+    const fiberTotalEl = document.getElementById('fiber-total');
+
+    const calTargetLabel = document.getElementById('cal-target-label');
+    const proTargetLabel = document.getElementById('pro-target-label');
+    const carbTargetLabel = document.getElementById('carb-target-label');
+    const fatTargetLabel = document.getElementById('fat-target-label');
+
+    const calRemainingEl = document.getElementById('cal-remaining');
+    const proRemainingEl = document.getElementById('pro-remaining');
+    const calBarEl = document.getElementById('cal-bar');
+    const proBarEl = document.getElementById('pro-bar');
+    const mealCountEl = document.getElementById('meal-count');
+    const mealListEl = document.getElementById('meal-list');
+    const clearBtn = document.getElementById('clear-btn');
+
+    const historyModal = document.getElementById('history-modal');
+    const historyDaysList = document.getElementById('history-days-list');
+    const avgCal7dEl = document.getElementById('avg-cal-7d');
+    const avgPro7dEl = document.getElementById('avg-pro-7d');
+    const backupStatus = document.getElementById('backup-status');
+
+    const dbModal = document.getElementById('db-modal');
+    const dbSearch = document.getElementById('db-search');
+    const dbList = document.getElementById('db-list');
+    const dbCountLabel = document.getElementById('db-count-label');
+    const targetModal = document.getElementById('target-modal');
+    const targetForm = document.getElementById('target-form');
+    const geminiModal = document.getElementById('gemini-modal');
+    const geminiForm = document.getElementById('gemini-form');
+    const geminiKeyInput = document.getElementById('gemini-key-input');
+    const geminiModelSelect = document.getElementById('gemini-model-select');
+    const geminiDot = document.getElementById('gemini-dot');
+    const bridgeModal = document.getElementById('bridge-modal');
+    const bridgePromptPreview = document.getElementById('bridge-prompt-preview');
+    const bridgePasteInput = document.getElementById('bridge-paste-input');
+
+    // ==========================================
+    // 4. QUICK ADD & SMART PARSER
+    // ==========================================
+    function renderQuickAdd() {
+      quickAddRow.innerHTML = QUICK_PRESETS.map((preset) => `
+        <button
+          type="button"
+          data-quick-id="${preset.id}"
+          data-quick-qty="${preset.qty}"
+          class="text-[11px] font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl transition-colors active:scale-95"
+        >
+          ${escapeHtml(preset.label)}
+        </button>
+      `).join('');
+    }
+
+    quickAddRow.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-quick-id]');
+      if (!btn) return;
+      const item = getAllFoods().find((f) => f.id === btn.getAttribute('data-quick-id'));
+      const qty = parseFloat(btn.getAttribute('data-quick-qty'));
+      if (!item) return;
+
+      const ratio = qty / item.baseQty;
+      meals.unshift({
+        id: Date.now().toString(),
+        name: `${qty} ${item.unit} ${item.name.split('(')[0].trim()}`,
+        calories: Math.round(item.cal * ratio),
+        protein: round1(item.pro * ratio),
+        carbs: round1(item.carb * ratio),
+        fat: round1(item.fat * ratio),
+        fiber: round1(item.fiber * ratio)
+      });
+      safeSet(LOG_PREFIX + activeDateStr, meals);
+      render();
+    });
+
+    function parseFoodInput(rawText) {
+      const text = rawText.trim().toLowerCase();
+      if (!text) return null;
+
+      const qtyMatch = text.match(/(\d+(?:[.,]\d+)?)\s*(g|gr|gram|ml|butir|biji|sdm|porsi|potong|gelas|mangkok|ekor|scoop|bungkus|x)?/i);
+      let qty = null;
+      let cleanedQuery = text;
+
+      if (qtyMatch) {
+        qty = parseFloat(qtyMatch[1].replace(',', '.'));
+        cleanedQuery = text.replace(qtyMatch[0], ' ').replace(/\+/g, ' ').replace(/\s+/g, ' ').trim();
+      } else {
+        cleanedQuery = text.replace(/\+/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      if (!cleanedQuery) return null;
+
+      const queryWords = cleanedQuery.split(' ').filter(Boolean);
+      const foods = getAllFoods();
+      let bestMatch = null;
+      let bestScore = 0;
+
+      for (const item of foods) {
+        const itemText = (item.name + ' ' + item.keywords.join(' ')).toLowerCase();
+        for (const kw of item.keywords) {
+          if (cleanedQuery === kw) {
+            bestMatch = item;
+            bestScore = 1000;
+            break;
+          }
+          if (cleanedQuery.includes(kw)) {
+            const score = 500 + kw.length;
+            if (score > bestScore) {
+              bestScore = score;
+              bestMatch = item;
+            }
+          } else if (kw.includes(cleanedQuery)) {
+            const score = 300 + (cleanedQuery.length / kw.length) * 100;
+            if (score > bestScore) {
+              bestScore = score;
+              bestMatch = item;
+            }
+          }
+        }
+        if (bestScore < 300 && queryWords.length >= 2) {
+          const matchedWords = queryWords.filter((w) => itemText.includes(w));
+          if (matchedWords.length === queryWords.length) {
+            const score = 200 + matchedWords.length * 20;
+            if (score > bestScore) {
+              bestScore = score;
+              bestMatch = item;
+            }
+          }
+        }
+        if (bestScore === 1000) break;
+      }
+
+      if (!bestMatch || bestScore < 150) return { match: null, qty, query: cleanedQuery };
+
+      const finalQty = qty !== null && !Number.isNaN(qty) ? qty : bestMatch.baseQty;
+      const ratio = finalQty / bestMatch.baseQty;
+
+      return {
+        match: bestMatch,
+        qty: finalQty,
+        query: cleanedQuery,
+        nutrition: {
+          cal: Math.round(bestMatch.cal * ratio),
+          pro: round1(bestMatch.pro * ratio),
+          carb: round1(bestMatch.carb * ratio),
+          fat: round1(bestMatch.fat * ratio),
+          fiber: round1(bestMatch.fiber * ratio)
+        }
+      };
+    }
+
+    function round1(num) {
+      return Math.round(num * 10) / 10;
+    }
+
+    function formatNum(num) {
+      return Number.isInteger(num) ? String(num) : num.toFixed(1);
+    }
+
+    function showStatus(msg, type = 'info') {
+      aiStatus.textContent = msg;
+      aiStatus.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300', 'bg-rose-500/10', 'border-rose-500/30', 'text-rose-300', 'bg-sky-500/10', 'border-sky-500/30', 'text-sky-300');
+      if (type === 'error') {
+        aiStatus.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-300');
+      } else if (type === 'success') {
+        aiStatus.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
+      } else {
+        aiStatus.classList.add('bg-sky-500/10', 'border-sky-500/30', 'text-sky-300');
+      }
+    }
+
+    function hideStatus() {
+      aiStatus.classList.add('hidden');
+    }
+
+    function applyNutritionToInputs(nut, badgeText) {
+      calInput.value = nut.cal;
+      proInput.value = nut.pro;
+      carbInput.value = nut.carb;
+      fatInput.value = nut.fat;
+      fiberInput.value = nut.fiber || 0;
+
+      if (badgeText) {
+        matchBadge.textContent = badgeText;
+        matchBadge.classList.remove('hidden');
+      } else {
+        matchBadge.classList.add('hidden');
+      }
+    }
+
+    nameInput.addEventListener('input', () => {
+      hideStatus();
+      const raw = nameInput.value;
+      const parsed = parseFoodInput(raw);
+
+      if (!parsed) {
+        matchBadge.classList.add('hidden');
+        autocompleteList.classList.add('hidden');
+        return;
+      }
+
+      if (parsed.match) {
+        applyNutritionToInputs(
+          parsed.nutrition,
+          `DB: ${parsed.qty} ${parsed.match.unit} • ${parsed.match.name.split('(')[0].trim()}`
+        );
+      } else {
+        matchBadge.classList.add('hidden');
+      }
+
+      const qWords = parsed.query.split(' ').filter(Boolean);
+      const suggestions = getAllFoods().filter((item) => {
+        const hay = (item.name + ' ' + item.keywords.join(' ')).toLowerCase();
+        return qWords.every((w) => hay.includes(w));
+      }).slice(0, 7);
+
+      if (suggestions.length > 0 && parsed.query.length >= 2 && (!parsed.match || suggestions.length > 1)) {
+        const qtyPrefix = parsed.qty ? `${parsed.qty}` : null;
+        autocompleteList.innerHTML = suggestions.map((item) => {
+          const displayQty = qtyPrefix ? `${qtyPrefix} ${item.unit}` : `${item.baseQty} ${item.unit}`;
+          const ratio = (qtyPrefix ? parseFloat(qtyPrefix) : item.baseQty) / item.baseQty;
+          return `
+            <button
+              type="button"
+              data-pick-id="${item.id}"
+              data-pick-qty="${qtyPrefix || item.baseQty}"
+              class="w-full text-left px-3.5 py-2.5 hover:bg-zinc-800/80 transition-colors flex items-center justify-between gap-2"
+            >
+              <div class="min-w-0">
+                <p class="text-xs font-medium text-zinc-100 truncate">${escapeHtml(item.name)}</p>
+                <p class="text-[11px] text-zinc-500">Per ${displayQty}: ${Math.round(item.cal * ratio)} kcal • ${round1(item.pro * ratio)}g P • ${round1(item.carb * ratio)}g K • ${round1(item.fat * ratio)}g L</p>
+              </div>
+              <span class="text-[11px] text-emerald-400 shrink-0">Pilih</span>
+            </button>
+          `;
+        }).join('');
+        autocompleteList.classList.remove('hidden');
+      } else {
+        autocompleteList.classList.add('hidden');
+      }
+    });
+
+    autocompleteList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick-id]');
+      if (!btn) return;
+      const item = getAllFoods().find((f) => f.id === btn.getAttribute('data-pick-id'));
+      const qty = parseFloat(btn.getAttribute('data-pick-qty'));
+      if (!item) return;
+
+      const ratio = qty / item.baseQty;
+      nameInput.value = `${qty} ${item.unit} ${item.name}`;
+      applyNutritionToInputs(
+        {
+          cal: Math.round(item.cal * ratio),
+          pro: round1(item.pro * ratio),
+          carb: round1(item.carb * ratio),
+          fat: round1(item.fat * ratio),
+          fiber: round1(item.fiber * ratio)
+        },
+        `DB: ${qty} ${item.unit}`
+      );
+      autocompleteList.classList.add('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#meal-form')) {
+        autocompleteList.classList.add('hidden');
+      }
+    });
+
+    // ==========================================
+    // 5. GEMINI API (FREE TIER) & CHAT BRIDGE
+    // ==========================================
+    async function estimateWithGemini() {
+      const foodText = nameInput.value.trim();
+      if (!foodText) {
+        showStatus('Ketik dulu nama makanan & porsinya, misal "pecel ayam dada" atau "2 telur rebus".', 'error');
+        nameInput.focus();
+        return;
+      }
+
+      if (!geminiKey) {
+        openBridgeModal();
+        return;
+      }
+
+      geminiCalcBtn.disabled = true;
+      geminiCalcBtn.textContent = 'Menghitung...';
+      showStatus(`Lagi nanya ${geminiModel} (Free Tier)...`, 'info');
+
+      const prompt = `Hitung estimasi nutrisi untuk makanan berikut: "${foodText}".
+Berikan JSON valid dengan field persis:
+{
+  "name": "nama makanan rapi dalam Bahasa Indonesia beserta porsi",
+  "calories": angka integer kcal,
+  "protein": angka gram (maks 1 desimal),
+  "carbs": angka gram (maks 1 desimal),
+  "fat": angka gram (maks 1 desimal),
+  "fiber": angka gram (maks 1 desimal),
+  "note": "catatan singkat 1 kalimat soal asumsi porsi/cara masak"
+}`;
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent?key=${encodeURIComponent(geminiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                temperature: 0.2
+              }
+            })
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+
+        const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawJson) throw new Error('Respon Gemini kosong.');
+
+        const parsed = JSON.parse(rawJson);
+        if (parsed.name) nameInput.value = parsed.name;
+
+        applyNutritionToInputs(
+          {
+            cal: Math.round(Number(parsed.calories) || 0),
+            pro: round1(Number(parsed.protein) || 0),
+            carb: round1(Number(parsed.carbs) || 0),
+            fat: round1(Number(parsed.fat) || 0),
+            fiber: round1(Number(parsed.fiber) || 0)
+          },
+          '✦ Gemini AI'
+        );
+
+        showStatus(parsed.note || 'Nutrisi berhasil dihitung oleh Gemini AI. Cek angkanya lalu klik Tambah ke Log.', 'success');
+      } catch (err) {
+        showStatus(`Gagal panggil API (${err.message}). Lu bisa klik "Pakai Gemini Chat (Gratis)" di bawah!`, 'error');
+      } finally {
+        geminiCalcBtn.disabled = false;
+        geminiCalcBtn.textContent = '✦ Gemini';
+      }
+    }
+
+    geminiCalcBtn.addEventListener('click', estimateWithGemini);
+
+    function openBridgeModal() {
+      const foodText = nameInput.value.trim() || 'nasi padang rendang';
+      bridgePromptPreview.value = `Hitung nutrisi "${foodText}" dalam 1 baris JSON persis tanpa teks lain: {"name":"${foodText}","calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0}`;
+      bridgePasteInput.value = '';
+      openModal(bridgeModal);
+    }
+
+    document.getElementById('open-bridge-btn').addEventListener('click', openBridgeModal);
+    document.getElementById('close-bridge-btn').addEventListener('click', () => closeModal(bridgeModal));
+    document.getElementById('switch-to-bridge-btn').addEventListener('click', () => {
+      closeModal(geminiModal);
+      openBridgeModal();
+    });
+
+    document.getElementById('copy-bridge-prompt-btn').addEventListener('click', async () => {
+      const txt = bridgePromptPreview.value;
+      try {
+        await navigator.clipboard.writeText(txt);
+      } catch {
+        bridgePromptPreview.select();
+        document.execCommand('copy');
+      }
+      const btn = document.getElementById('copy-bridge-prompt-btn');
+      btn.textContent = 'Tercopy!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+    });
+
+    document.getElementById('apply-bridge-btn').addEventListener('click', () => {
+      const raw = bridgePasteInput.value.trim();
+      if (!raw) return;
+      try {
+        const jsonMatch = raw.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error('Format JSON gak ketemu.');
+        const parsed = JSON.parse(jsonMatch[0]);
+        if (parsed.name) nameInput.value = parsed.name;
+        applyNutritionToInputs(
+          {
+            cal: Math.round(Number(parsed.calories) || 0),
+            pro: round1(Number(parsed.protein) || 0),
+            carb: round1(Number(parsed.carbs) || 0),
+            fat: round1(Number(parsed.fat) || 0),
+            fiber: round1(Number(parsed.fiber) || 0)
+          },
+          '✦ Gemini Chat'
+        );
+        closeModal(bridgeModal);
+        showStatus('Data dari Gemini Chat berhasil diisi! Centang "Simpan juga ke Database Gua" kalau mau dipake lagi nanti.', 'success');
+      } catch (err) {
+        showStatus(`Gagal baca JSON: ${err.message}`, 'error');
+        closeModal(bridgeModal);
+      }
+    });
+
+    // ==========================================
+    // 6. RENDER UI
+    // ==========================================
+    function render() {
+      const isToday = activeDateStr === todayStr;
+      dateBanner.classList.toggle('hidden', isToday);
+      dateBanner.classList.toggle('flex', !isToday);
+      if (!isToday) {
+        dateBannerLabel.textContent = `Melihat log tanggal ${activeDateStr}`;
+        logHeading.textContent = `Log ${activeDateStr}`;
+      } else {
+        logHeading.textContent = 'Log Hari Ini';
+      }
+
+      const totalCal = meals.reduce((sum, item) => sum + item.calories, 0);
+      const totalPro = meals.reduce((sum, item) => sum + item.protein, 0);
+      const totalCarb = meals.reduce((sum, item) => sum + (item.carbs || 0), 0);
+      const totalFat = meals.reduce((sum, item) => sum + (item.fat || 0), 0);
+      const totalFiber = meals.reduce((sum, item) => sum + (item.fiber || 0), 0);
+
+      const remCal = target.calories - totalCal;
+      const remPro = target.protein - totalPro;
+
+      const calPct = Math.min((totalCal / Math.max(target.calories, 1)) * 100, 100);
+      const proPct = Math.min((totalPro / Math.max(target.protein, 1)) * 100, 100);
+
+      calTotalEl.textContent = Math.round(totalCal);
+      proTotalEl.textContent = formatNum(totalPro);
+      carbTotalEl.textContent = formatNum(totalCarb);
+      fatTotalEl.textContent = formatNum(totalFat);
+      fiberTotalEl.textContent = formatNum(totalFiber);
+
+      calTargetLabel.textContent = `/ ${target.calories} kcal`;
+      proTargetLabel.textContent = `/ ${target.protein} g`;
+      carbTargetLabel.textContent = ` / ${target.carbs}g`;
+      fatTargetLabel.textContent = ` / ${target.fat}g`;
+
+      calBarEl.style.width = calPct + '%';
+      proBarEl.style.width = proPct + '%';
+
+      if (remCal < 0) {
+        calRemainingEl.textContent = `Lebih ${Math.abs(Math.round(remCal))} kcal`;
+        calRemainingEl.className = 'text-xs font-medium text-rose-400';
+        calBarEl.className = 'h-full bg-rose-400 rounded-full transition-all duration-300';
+      } else {
+        calRemainingEl.textContent = `Sisa ${Math.round(remCal)} kcal`;
+        calRemainingEl.className = 'text-xs font-medium text-emerald-400';
+        calBarEl.className = 'h-full bg-emerald-400 rounded-full transition-all duration-300';
+      }
+
+      if (remPro <= 0) {
+        proRemainingEl.textContent = 'Target tercapai!';
+        proRemainingEl.className = 'text-xs font-medium text-emerald-400';
+      } else {
+        proRemainingEl.textContent = `Sisa ${formatNum(remPro)} g`;
+        proRemainingEl.className = 'text-xs font-medium text-sky-400';
+      }
+
+      mealCountEl.textContent = `• ${meals.length} item`;
+      clearBtn.classList.toggle('hidden', meals.length === 0);
+
+      geminiDot.className = geminiKey
+        ? 'w-1.5 h-1.5 rounded-full bg-emerald-400'
+        : 'w-1.5 h-1.5 rounded-full bg-zinc-500';
+
+      if (meals.length === 0) {
+        mealListEl.innerHTML = `
+          <div class="border border-dashed border-zinc-800 rounded-2xl py-8 text-center text-xs text-zinc-500">
+            Belum ada makanan dicatat. Tap Quick Add di atas atau ketik <span class="text-zinc-300">"2 telur rebus"</span>.
+          </div>
+        `;
+        return;
+      }
+
+      mealListEl.innerHTML = meals.map((meal) => `
+        <div class="flex items-center justify-between bg-zinc-900/60 border border-zinc-800/80 rounded-xl px-4 py-3">
+          <div class="min-w-0 pr-3">
+            <p class="text-sm font-medium text-zinc-100 truncate">${escapeHtml(meal.name)}</p>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              <span class="text-zinc-200 font-medium">${meal.calories} kcal</span> • P ${meal.protein}g • K ${meal.carbs || 0}g • L ${meal.fat || 0}g
+            </p>
+          </div>
+          <button
+            type="button"
+            data-delete-id="${meal.id}"
+            aria-label="Hapus ${escapeHtml(meal.name)}"
+            class="text-xs text-zinc-500 hover:text-rose-400 px-2 py-1 rounded-lg hover:bg-zinc-800 transition-colors shrink-0"
+          >
+            Hapus
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==========================================
+    // 7. LOG FORM, DATE SWITCH & BACKUP
+    // ==========================================
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      const calories = parseFloat(calInput.value);
+      const protein = parseFloat(proInput.value);
+      const carbs = parseFloat(carbInput.value) || 0;
+      const fat = parseFloat(fatInput.value) || 0;
+      const fiber = parseFloat(fiberInput.value) || 0;
+
+      if (!name || Number.isNaN(calories) || Number.isNaN(protein)) return;
+
+      meals.unshift({
+        id: Date.now().toString(),
+        name,
+        calories: Math.round(calories),
+        protein: round1(protein),
+        carbs: round1(carbs),
+        fat: round1(fat),
+        fiber: round1(fiber)
+      });
+
+      if (saveToDbCheck.checked) {
+        const cleanKeyword = name.toLowerCase().replace(/\d+(?:[.,]\d+)?\s*(g|gr|gram|ml|butir|biji|sdm|porsi|potong|gelas|mangkok|ekor|scoop|bungkus|x)?/gi, '').trim() || name.toLowerCase();
+        customFoods.unshift({
+          id: 'custom-' + Date.now(),
+          cat: 'kakilima',
+          name: name + ' (Custom)',
+          keywords: [cleanKeyword, name.toLowerCase()],
+          unit: 'porsi',
+          baseQty: 1,
+          cal: Math.round(calories),
+          pro: round1(protein),
+          carb: round1(carbs),
+          fat: round1(fat),
+          fiber: round1(fiber)
+        });
+        safeSet(CUSTOM_DB_KEY, customFoods);
+      }
+
+      safeSet(LOG_PREFIX + activeDateStr, meals);
+      form.reset();
+      fiberInput.value = '0';
+      matchBadge.classList.add('hidden');
+      autocompleteList.classList.add('hidden');
+      hideStatus();
+      nameInput.focus();
+      render();
+    });
+
+    mealListEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-delete-id]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-delete-id');
+      meals = meals.filter((m) => m.id !== id);
+      safeSet(LOG_PREFIX + activeDateStr, meals);
+      render();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      meals = [];
+      safeSet(LOG_PREFIX + activeDateStr, meals);
+      render();
+    });
+
+    document.getElementById('back-today-btn').addEventListener('click', () => {
+      activeDateStr = todayStr;
+      meals = safeGet(LOG_PREFIX + activeDateStr, []);
+      render();
+    });
+
+    // ==========================================
+    // 8. HISTORY & BACKUP MODAL
+    // ==========================================
+    function renderHistoryModal() {
+      const days = [];
+      const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+      let loggedDaysCount = 0;
+      let sumCal7 = 0;
+      let sumPro7 = 0;
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const dateKey = `${y}-${m}-${day}`;
+        const dayMeals = safeGet(LOG_PREFIX + dateKey, []);
+        const cal = dayMeals.reduce((s, x) => s + x.calories, 0);
+        const pro = dayMeals.reduce((s, x) => s + x.protein, 0);
+
+        if (dayMeals.length > 0) {
+          loggedDaysCount++;
+          sumCal7 += cal;
+          sumPro7 += pro;
+        }
+
+        days.push({
+          dateKey,
+          label: i === 0 ? 'Hari Ini' : i === 1 ? 'Kemarin' : `${dayNames[d.getDay()]}, ${day}/${m}`,
+          count: dayMeals.length,
+          cal: Math.round(cal),
+          pro: round1(pro)
+        });
+      }
+
+      avgCal7dEl.textContent = loggedDaysCount ? `${Math.round(sumCal7 / loggedDaysCount)} kcal` : '0 kcal';
+      avgPro7dEl.textContent = loggedDaysCount ? `${formatNum(round1(sumPro7 / loggedDaysCount))} g` : '0 g';
+
+      historyDaysList.innerHTML = days.map((d) => {
+        const calPct = Math.min((d.cal / Math.max(target.calories, 1)) * 100, 100);
+        const proHit = d.pro >= target.protein && d.count > 0;
+        const isSelected = d.dateKey === activeDateStr;
+        return `
+          <button
+            type="button"
+            data-history-date="${d.dateKey}"
+            class="w-full text-left bg-zinc-950 hover:bg-zinc-800/80 border ${isSelected ? 'border-emerald-500/60' : 'border-zinc-800'} rounded-xl px-3.5 py-2.5 transition-colors space-y-1.5"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-zinc-100">${d.label} <span class="text-zinc-500 font-normal">(${d.count} item)</span></span>
+              <span class="text-xs font-medium ${proHit ? 'text-emerald-400' : 'text-zinc-300'}">${d.cal} kcal • ${d.pro}g P</span>
+            </div>
+            <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-400 rounded-full" style="width: ${calPct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('open-history-btn').addEventListener('click', () => {
+      backupStatus.classList.add('hidden');
+      renderHistoryModal();
+      openModal(historyModal);
+    });
+    document.getElementById('close-history-btn').addEventListener('click', () => closeModal(historyModal));
+
+    historyDaysList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-history-date]');
+      if (!btn) return;
+      activeDateStr = btn.getAttribute('data-history-date');
+      meals = safeGet(LOG_PREFIX + activeDateStr, []);
+      closeModal(historyModal);
+      render();
+    });
+
+    document.getElementById('export-data-btn').addEventListener('click', () => {
+      const logs = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(LOG_PREFIX)) {
+            logs[k] = safeGet(k, []);
+          }
+        }
+      } catch {}
+      const payload = { version: 4, target, customFoods, logs };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `macro-tracker-backup-${todayStr}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      backupStatus.textContent = 'File backup berhasil di-download!';
+      backupStatus.classList.remove('hidden');
+    });
+
+    document.getElementById('import-data-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          if (data.target) {
+            target = data.target;
+            safeSet(TARGET_KEY, target);
+          }
+          if (Array.isArray(data.customFoods)) {
+            customFoods = data.customFoods;
+            safeSet(CUSTOM_DB_KEY, customFoods);
+          }
+          if (data.logs && typeof data.logs === 'object') {
+            for (const [k, v] of Object.entries(data.logs)) {
+              if (k.startsWith(LOG_PREFIX) && Array.isArray(v)) {
+                safeSet(k, v);
+              }
+            }
+          }
+          meals = safeGet(LOG_PREFIX + activeDateStr, []);
+          renderHistoryModal();
+          render();
+          backupStatus.textContent = 'Backup berhasil di-restore!';
+          backupStatus.classList.remove('hidden');
+        } catch {
+          backupStatus.textContent = 'File backup tidak valid.';
+          backupStatus.classList.remove('hidden');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // ==========================================
+    // 9. MODALS (DATABASE, TARGET, GEMINI KEY)
+    // ==========================================
+    function openModal(modalEl) {
+      modalEl.classList.remove('hidden');
+    }
+    function closeModal(modalEl) {
+      modalEl.classList.add('hidden');
+    }
+
+    function renderDbList(filter = '') {
+      const qWords = filter.trim().toLowerCase().split(' ').filter(Boolean);
+      const items = getAllFoods().filter((item) => {
+        const catOk = activeDbCategory === 'all' || item.cat === activeDbCategory;
+        if (!catOk) return false;
+        if (qWords.length === 0) return true;
+        const hay = (item.name + ' ' + item.keywords.join(' ')).toLowerCase();
+        return qWords.every((w) => hay.includes(w));
+      });
+
+      dbCountLabel.textContent = `${items.length} menu tersedia • Klik buat langsung isi form`;
+
+      if (items.length === 0) {
+        dbList.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">Gak ketemu di database lokal. Coba pakai "Pakai Gemini Chat (Gratis)" di form utama.</p>`;
+        return;
+      }
+
+      dbList.innerHTML = items.map((item) => `
+        <button
+          type="button"
+          data-db-pick="${item.id}"
+          class="w-full text-left bg-zinc-950/70 hover:bg-zinc-800/80 border border-zinc-800/80 rounded-xl px-3.5 py-2.5 transition-colors flex items-center justify-between gap-3"
+        >
+          <div class="min-w-0">
+            <p class="text-xs font-medium text-zinc-100 truncate">${escapeHtml(item.name)}</p>
+            <p class="text-[11px] text-zinc-400 mt-0.5">
+              Per ${item.baseQty} ${item.unit}: <span class="text-emerald-400">${item.cal} kcal</span> • P ${item.pro}g • K ${item.carb}g • L ${item.fat}g
+            </p>
+          </div>
+          <span class="text-[11px] text-zinc-400 shrink-0">+ Pakai</span>
+        </button>
+      `).join('');
+    }
+
+    document.getElementById('db-category-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      activeDbCategory = btn.getAttribute('data-cat');
+      document.querySelectorAll('.cat-tab').forEach((tab) => {
+        const isActive = tab.getAttribute('data-cat') === activeDbCategory;
+        tab.className = isActive
+          ? 'cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white text-zinc-950'
+          : 'cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700';
+      });
+      renderDbList(dbSearch.value);
+    });
+
+    document.getElementById('open-db-btn').addEventListener('click', () => {
+      renderDbList('');
+      dbSearch.value = '';
+      openModal(dbModal);
+      dbSearch.focus();
+    });
+    document.getElementById('close-db-btn').addEventListener('click', () => closeModal(dbModal));
+    dbSearch.addEventListener('input', () => renderDbList(dbSearch.value));
+
+    dbList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-db-pick]');
+      if (!btn) return;
+      const item = getAllFoods().find((f) => f.id === btn.getAttribute('data-db-pick'));
+      if (!item) return;
+
+      nameInput.value = `${item.baseQty} ${item.unit} ${item.name}`;
+      applyNutritionToInputs(
+        { cal: item.cal, pro: item.pro, carb: item.carb, fat: item.fat, fiber: item.fiber },
+        `DB: ${item.baseQty} ${item.unit}`
+      );
+      closeModal(dbModal);
+      nameInput.focus();
+    });
+
+    document.getElementById('open-target-btn').addEventListener('click', () => {
+      document.getElementById('target-cal').value = target.calories;
+      document.getElementById('target-pro').value = target.protein;
+      document.getElementById('target-carb').value = target.carbs;
+      document.getElementById('target-fat').value = target.fat;
+      openModal(targetModal);
+    });
+    document.getElementById('close-target-btn').addEventListener('click', () => closeModal(targetModal));
+    targetForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      target = {
+        calories: parseInt(document.getElementById('target-cal').value, 10) || 2000,
+        protein: parseInt(document.getElementById('target-pro').value, 10) || 90,
+        carbs: parseInt(document.getElementById('target-carb').value, 10) || 220,
+        fat: parseInt(document.getElementById('target-fat').value, 10) || 65
+      };
+      safeSet(TARGET_KEY, target);
+      closeModal(targetModal);
+      render();
+    });
+
+    document.getElementById('open-gemini-btn').addEventListener('click', () => {
+      geminiKeyInput.value = geminiKey;
+      geminiModelSelect.value = geminiModel;
+      openModal(geminiModal);
+    });
+    document.getElementById('close-gemini-btn').addEventListener('click', () => closeModal(geminiModal));
+    geminiForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      geminiKey = geminiKeyInput.value.trim();
+      geminiModel = geminiModelSelect.value;
+      try {
+        if (geminiKey) localStorage.setItem(GEMINI_KEY_STORAGE, geminiKey);
+        else localStorage.removeItem(GEMINI_KEY_STORAGE);
+        localStorage.setItem(GEMINI_MODEL_STORAGE, geminiModel);
+      } catch {}
+      closeModal(geminiModal);
+      render();
+      if (geminiKey && nameInput.value.trim()) {
+        estimateWithGemini();
+      }
+    });
+    document.getElementById('clear-gemini-key-btn').addEventListener('click', () => {
+      geminiKey = '';
+      geminiKeyInput.value = '';
+      try {
+        localStorage.removeItem(GEMINI_KEY_STORAGE);
+      } catch {}
+      closeModal(geminiModal);
+      render();
+    });
+
+    [historyModal, dbModal, targetModal, geminiModal, bridgeModal].forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(modal);
+      });
+    });
+
+    renderQuickAdd();
+    render();
+
+    // Register Service Worker for Offline Mode
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -9,54 +9,190 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MacroTracker" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M18 42V22h6l8 12 8-12h6v20h-6V31l-8 11-8-11v11h-6z' fill='%2334d399'/%3E%3C/svg%3E" />
-    <link rel="manifest" href="./manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Kalori & Protein Tracker</title>
+  <title>Kalori &amp; Protein Tracker — v4.2</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-base: #07090e;
+      --bg-mesh-1: rgba(16, 185, 129, 0.14);
+      --bg-mesh-2: rgba(56, 189, 248, 0.13);
+      --bg-mesh-3: rgba(139, 92, 246, 0.08);
+      --glass-bg: rgba(24, 28, 38, 0.56);
+      --glass-bg-subtle: rgba(24, 28, 38, 0.42);
+      --glass-bg-strong: rgba(18, 22, 30, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-highlight: rgba(255, 255, 255, 0.14);
+      --glass-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      --input-bg: rgba(9, 12, 18, 0.58);
+      --input-border: rgba(255, 255, 255, 0.12);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-btn-bg: rgba(255, 255, 255, 0.94);
+      --accent-btn-text: #09090b;
+      --accent-btn-hover: #e4e4e7;
+      --track-bg: rgba(255, 255, 255, 0.09);
+      --chip-bg: rgba(255, 255, 255, 0.07);
+      --chip-hover: rgba(255, 255, 255, 0.13);
+      --divider: rgba(255, 255, 255, 0.08);
+      --backdrop-modal: rgba(3, 5, 10, 0.62);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #eef2f6;
+      --bg-mesh-1: rgba(16, 185, 129, 0.18);
+      --bg-mesh-2: rgba(14, 165, 233, 0.17);
+      --bg-mesh-3: rgba(168, 85, 247, 0.10);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.48);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-highlight: rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.12);
+      --input-bg: rgba(255, 255, 255, 0.68);
+      --input-border: rgba(15, 23, 42, 0.11);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-btn-bg: #0f172a;
+      --accent-btn-text: #f8fafc;
+      --accent-btn-hover: #1e293b;
+      --track-bg: rgba(15, 23, 42, 0.09);
+      --chip-bg: rgba(255, 255, 255, 0.66);
+      --chip-hover: rgba(255, 255, 255, 0.92);
+      --divider: rgba(15, 23, 42, 0.08);
+      --backdrop-modal: rgba(15, 23, 42, 0.36);
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      background-image:
+        radial-gradient(640px circle at 12% 8%, var(--bg-mesh-1), transparent 55%),
+        radial-gradient(560px circle at 88% 12%, var(--bg-mesh-2), transparent 55%),
+        radial-gradient(700px circle at 50% 92%, var(--bg-mesh-3), transparent 60%);
+      background-attachment: fixed;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--glass-shadow);
+    }
+
+    .glass-subtle {
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+    }
+
+    .glass-modal {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      box-shadow: inset 0 1px 0 0 var(--glass-highlight), 0 24px 54px -16px rgba(0, 0, 0, 0.4);
+    }
+
+    .glass-input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, background-color 0.2s ease;
+    }
+    .glass-input::placeholder {
+      color: var(--text-muted);
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .glass-chip {
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .glass-chip:hover {
+      background: var(--chip-hover);
+    }
+
+    .accent-btn {
+      background: var(--accent-btn-bg);
+      color: var(--accent-btn-text);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .accent-btn:hover {
+      background: var(--accent-btn-hover);
+    }
+
+    .track-bar {
+      background: var(--track-bg);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-dim { color: var(--text-muted); }
+    .border-soft { border-color: var(--divider); }
+
+    .modal-backdrop {
+      background: var(--backdrop-modal);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .cat-tab-active {
+      background: var(--accent-btn-bg);
+      color: var(--accent-btn-text);
+    }
+    .cat-tab-idle {
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--glass-border);
+    }
+    .cat-tab-idle:hover {
+      background: var(--chip-hover);
     }
   </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased">
-  <main class="max-w-xl mx-auto px-4 py-7 sm:py-10 space-y-5">
+<body class="min-h-screen antialiased">
+  <main class="max-w-xl mx-auto px-4 py-6 sm:py-10 space-y-4">
     <!-- Header -->
-    <header class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <p class="text-[11px] font-medium uppercase tracking-widest text-zinc-500">v4.1 • Offline PWA Ready</p>
-        <h1 class="text-2xl font-semibold tracking-tight text-white mt-0.5">Kalori &amp; Protein</h1>
+    <header class="space-y-3">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-medium uppercase tracking-widest text-dim">v4.2 • Liquid Glass + Vision AI</p>
+          <h1 class="text-2xl font-semibold tracking-tight text-main mt-0.5">Kalori &amp; Protein</h1>
+        </div>
+
+        <!-- Theme Switcher (Terang / Gelap / Sistem) -->
+        <div class="glass-subtle rounded-full p-0.5 inline-flex items-center gap-0.5 shrink-0" role="group" aria-label="Pilih tema tampilan">
+          <button type="button" data-theme-choice="light" title="Mode Terang" class="theme-btn text-[11px] font-medium px-2.5 py-1 rounded-full transition-colors">Terang</button>
+          <button type="button" data-theme-choice="dark" title="Mode Gelap" class="theme-btn text-[11px] font-medium px-2.5 py-1 rounded-full transition-colors">Gelap</button>
+          <button type="button" data-theme-choice="system" title="Ikuti Preferensi Device" class="theme-btn text-[11px] font-medium px-2.5 py-1 rounded-full transition-colors">Sistem</button>
+        </div>
       </div>
+
+      <!-- Nav Actions -->
       <div class="flex flex-wrap items-center gap-1.5">
-        <button
-          id="open-history-btn"
-          type="button"
-          class="text-xs font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl transition-colors"
-        >
-          Riwayat
-        </button>
-        <button
-          id="open-db-btn"
-          type="button"
-          class="text-xs font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl transition-colors"
-        >
-          Database
-        </button>
-        <button
-          id="open-target-btn"
-          type="button"
-          class="text-xs font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl transition-colors"
-        >
-          Target
-        </button>
-        <button
-          id="open-gemini-btn"
-          type="button"
-          class="inline-flex items-center gap-1.5 text-xs font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl transition-colors"
-        >
+        <button id="open-history-btn" type="button" class="glass-chip text-xs font-medium px-3 py-1.5 rounded-xl">Riwayat</button>
+        <button id="open-db-btn" type="button" class="glass-chip text-xs font-medium px-3 py-1.5 rounded-xl">Database</button>
+        <button id="open-target-btn" type="button" class="glass-chip text-xs font-medium px-3 py-1.5 rounded-xl">Target</button>
+        <button id="open-gemini-btn" type="button" class="glass-chip inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-xl">
           <span id="gemini-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
           Gemini AI
         </button>
@@ -64,195 +200,190 @@
     </header>
 
     <!-- Active Date Banner (shown when viewing past date) -->
-    <div id="date-banner" class="hidden items-center justify-between bg-sky-500/10 border border-sky-500/30 rounded-xl px-3.5 py-2 text-xs text-sky-300">
+    <div id="date-banner" class="hidden items-center justify-between glass-subtle border-sky-400/30 rounded-2xl px-3.5 py-2 text-xs text-sky-400">
       <span id="date-banner-label">Melihat log tanggal lain</span>
-      <button id="back-today-btn" type="button" class="font-medium underline hover:text-white">Kembali ke Hari Ini</button>
+      <button id="back-today-btn" type="button" class="font-medium underline hover:opacity-80">Kembali ke Hari Ini</button>
     </div>
 
     <!-- Summary Progress Cards -->
-    <section class="space-y-3">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <section class="space-y-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <!-- Kalori Card -->
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-2.5">
+        <div class="glass-card rounded-3xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-zinc-400">Kalori</span>
-            <span id="cal-remaining" class="text-xs font-medium text-emerald-400">Sisa 2000 kcal</span>
+            <span class="text-xs font-medium text-sub">Kalori</span>
+            <span id="cal-remaining" class="text-xs font-medium text-emerald-500">Sisa 2000 kcal</span>
           </div>
           <div class="flex items-baseline gap-1.5">
-            <span id="cal-total" class="text-2xl font-semibold tracking-tight text-white">0</span>
-            <span id="cal-target-label" class="text-xs text-zinc-500">/ 2000 kcal</span>
+            <span id="cal-total" class="text-2xl font-semibold tracking-tight text-main">0</span>
+            <span id="cal-target-label" class="text-xs text-dim">/ 2000 kcal</span>
           </div>
-          <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="w-full h-2 track-bar rounded-full overflow-hidden">
             <div id="cal-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
         <!-- Protein Card -->
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-2.5">
+        <div class="glass-card rounded-3xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-zinc-400">Protein</span>
-            <span id="pro-remaining" class="text-xs font-medium text-sky-400">Sisa 90 g</span>
+            <span class="text-xs font-medium text-sub">Protein</span>
+            <span id="pro-remaining" class="text-xs font-medium text-sky-500">Sisa 90 g</span>
           </div>
           <div class="flex items-baseline gap-1.5">
-            <span id="pro-total" class="text-2xl font-semibold tracking-tight text-white">0</span>
-            <span id="pro-target-label" class="text-xs text-zinc-500">/ 90 g</span>
+            <span id="pro-total" class="text-2xl font-semibold tracking-tight text-main">0</span>
+            <span id="pro-target-label" class="text-xs text-dim">/ 90 g</span>
           </div>
-          <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+          <div class="w-full h-2 track-bar rounded-full overflow-hidden">
             <div id="pro-bar" class="h-full bg-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
       </div>
 
       <!-- Secondary Macros Row -->
-      <div class="grid grid-cols-3 gap-2.5">
-        <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-xl px-3.5 py-2.5">
-          <p class="text-[11px] text-zinc-500">Karbohidrat</p>
-          <p class="text-sm font-semibold text-zinc-100 mt-0.5">
-            <span id="carb-total">0</span><span id="carb-target-label" class="text-xs font-normal text-zinc-500"> / 220g</span>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="glass-subtle rounded-2xl px-3.5 py-2.5">
+          <p class="text-[11px] text-dim">Karbohidrat</p>
+          <p class="text-sm font-semibold text-main mt-0.5">
+            <span id="carb-total">0</span><span id="carb-target-label" class="text-xs font-normal text-dim"> / 220g</span>
           </p>
         </div>
-        <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-xl px-3.5 py-2.5">
-          <p class="text-[11px] text-zinc-500">Lemak</p>
-          <p class="text-sm font-semibold text-zinc-100 mt-0.5">
-            <span id="fat-total">0</span><span id="fat-target-label" class="text-xs font-normal text-zinc-500"> / 65g</span>
+        <div class="glass-subtle rounded-2xl px-3.5 py-2.5">
+          <p class="text-[11px] text-dim">Lemak</p>
+          <p class="text-sm font-semibold text-main mt-0.5">
+            <span id="fat-total">0</span><span id="fat-target-label" class="text-xs font-normal text-dim"> / 65g</span>
           </p>
         </div>
-        <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-xl px-3.5 py-2.5">
-          <p class="text-[11px] text-zinc-500">Serat</p>
-          <p class="text-sm font-semibold text-zinc-100 mt-0.5">
-            <span id="fiber-total">0</span><span class="text-xs font-normal text-zinc-500"> g</span>
+        <div class="glass-subtle rounded-2xl px-3.5 py-2.5">
+          <p class="text-[11px] text-dim">Serat</p>
+          <p class="text-sm font-semibold text-main mt-0.5">
+            <span id="fiber-total">0</span><span class="text-xs font-normal text-dim"> g</span>
           </p>
         </div>
+      </div>
+
+      <!-- Hydration & Supplement Row -->
+      <div class="glass-subtle rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-sub">Air</span>
+          <span id="water-total" class="text-xs font-semibold text-sky-400">0 / 2.5L</span>
+          <button id="water-add-250" type="button" class="glass-chip text-[11px] font-medium px-2 py-0.5 rounded-lg active:scale-95">+250ml</button>
+          <button id="water-add-500" type="button" class="glass-chip text-[11px] font-medium px-2 py-0.5 rounded-lg active:scale-95">+500ml</button>
+          <button id="water-reset-btn" type="button" title="Reset air hari ini" class="text-[11px] text-dim hover:text-rose-400 px-1">↺</button>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs text-sub cursor-pointer select-none">
+          <input id="creatine-check" type="checkbox" class="rounded accent-emerald-400 w-3.5 h-3.5" />
+          <span>Creatine 5g</span>
+        </label>
       </div>
     </section>
 
     <!-- Quick Add 1-Tap Chips -->
-    <section class="space-y-2">
+    <section class="space-y-1.5">
       <div class="flex items-center justify-between px-1">
-        <span class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Quick Add (1 Tap)</span>
+        <span class="text-[11px] font-medium uppercase tracking-wider text-dim">Quick Add (1 Tap)</span>
+        <span class="text-[10px] text-dim">Pin ★ di Database</span>
       </div>
       <div id="quick-add-row" class="flex flex-wrap gap-1.5"></div>
     </section>
 
     <!-- Smart Input Form -->
-    <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3.5">
+    <section class="glass-card rounded-3xl p-4 space-y-3.5">
       <form id="meal-form" class="space-y-3">
         <div class="relative">
           <div class="flex items-center justify-between mb-1.5">
-            <label for="meal-name" class="text-xs font-medium text-zinc-400">Ketik Makanan &amp; Porsi</label>
-            <span id="match-badge" class="hidden text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300"></span>
+            <label for="meal-name" class="text-xs font-medium text-sub">Ketik Makanan atau Foto</label>
+            <span id="match-badge" class="hidden text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400"></span>
           </div>
-          <div class="flex gap-2">
+          <div class="flex gap-1.5">
             <input
               id="meal-name"
               type="text"
               autocomplete="off"
-              placeholder='Cth: "2 telur rebus", "100g kacang hijau rebus", "pecel ayam dada"'
+              placeholder='Cth: "2 telur rebus", "pecel ayam dada"'
               required
-              class="flex-1 min-w-0 bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
+              class="glass-input flex-1 min-w-0 rounded-2xl px-3.5 py-2.5 text-sm"
             />
+            <label
+              for="food-photo-input"
+              title="Foto makanan atau label Informasi Nilai Gizi"
+              class="glass-chip shrink-0 inline-flex items-center justify-center cursor-pointer text-xs font-medium px-3 py-2.5 rounded-2xl active:scale-95"
+            >
+              Foto
+              <input id="food-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
             <button
               id="gemini-calc-btn"
               type="button"
-              title="Hitung pakai Gemini API (Free Tier) atau Copy Prompt ke Gemini Chat"
-              class="shrink-0 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 text-xs font-medium px-3.5 py-2.5 rounded-xl transition-colors disabled:opacity-50"
+              title="Hitung pakai Gemini AI (Teks atau Foto)"
+              class="glass-chip shrink-0 text-xs font-medium px-3 py-2.5 rounded-2xl active:scale-95 disabled:opacity-50"
             >
               ✦ Gemini
             </button>
           </div>
           <div
             id="autocomplete-list"
-            class="hidden absolute z-20 left-0 right-0 mt-1.5 bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl max-h-56 overflow-y-auto divide-y divide-zinc-800/70"
+            class="hidden absolute z-20 left-0 right-0 mt-1.5 glass-modal rounded-2xl max-h-56 overflow-y-auto divide-y border-soft"
           ></div>
         </div>
 
-        <p id="ai-status" class="hidden text-xs px-3 py-2 rounded-xl border"></p>
+        <!-- Photo Preview Box -->
+        <div id="photo-preview-wrap" class="hidden items-center justify-between gap-3 glass-subtle rounded-2xl p-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img id="photo-preview-img" src="" alt="Preview foto makanan" class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-medium text-main truncate">Foto siap dibaca Gemini</p>
+              <p id="photo-meta-label" class="text-[11px] text-dim truncate">Klik ✦ Gemini buat hitung otomatis</p>
+            </div>
+          </div>
+          <button id="remove-photo-btn" type="button" class="text-xs text-rose-400 hover:opacity-80 px-2 py-1 shrink-0">Hapus</button>
+        </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <p id="ai-status" class="hidden text-xs px-3 py-2 rounded-2xl border"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div>
-            <label for="meal-cal" class="block text-[11px] font-medium text-zinc-400 mb-1">Kalori (kcal)</label>
-            <input
-              id="meal-cal"
-              type="number"
-              min="0"
-              step="1"
-              placeholder="156"
-              required
-              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
-            />
+            <label for="meal-cal" class="block text-[11px] font-medium text-sub mb-1">Kalori (kcal)</label>
+            <input id="meal-cal" type="number" min="0" step="1" placeholder="156" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label for="meal-pro" class="block text-[11px] font-medium text-zinc-400 mb-1">Protein (g)</label>
-            <input
-              id="meal-pro"
-              type="number"
-              min="0"
-              step="0.1"
-              placeholder="12.6"
-              required
-              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
-            />
+            <label for="meal-pro" class="block text-[11px] font-medium text-sub mb-1">Protein (g)</label>
+            <input id="meal-pro" type="number" min="0" step="0.1" placeholder="12.6" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label for="meal-carb" class="block text-[11px] font-medium text-zinc-400 mb-1">Karbo (g)</label>
-            <input
-              id="meal-carb"
-              type="number"
-              min="0"
-              step="0.1"
-              placeholder="1.2"
-              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
-            />
+            <label for="meal-carb" class="block text-[11px] font-medium text-sub mb-1">Karbo (g)</label>
+            <input id="meal-carb" type="number" min="0" step="0.1" placeholder="1.2" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label for="meal-fat" class="block text-[11px] font-medium text-zinc-400 mb-1">Lemak (g)</label>
-            <input
-              id="meal-fat"
-              type="number"
-              min="0"
-              step="0.1"
-              placeholder="10.6"
-              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
-            />
+            <label for="meal-fat" class="block text-[11px] font-medium text-sub mb-1">Lemak (g)</label>
+            <input id="meal-fat" type="number" min="0" step="0.1" placeholder="10.6" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
         </div>
         <input id="meal-fiber" type="hidden" value="0" />
 
-        <div class="flex items-center justify-between gap-2 pt-0.5">
-          <label class="inline-flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
-            <input id="save-to-db-check" type="checkbox" class="rounded bg-zinc-950 border-zinc-700 text-emerald-500 focus:ring-0" />
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <label class="inline-flex items-center gap-2 text-xs text-sub cursor-pointer select-none">
+            <input id="save-to-db-check" type="checkbox" class="rounded accent-emerald-400 w-3.5 h-3.5" />
             <span>Simpan juga ke Database Gua</span>
           </label>
-          <button
-            id="open-bridge-btn"
-            type="button"
-            class="text-[11px] text-sky-400 hover:text-sky-300 transition-colors"
-          >
+          <button id="open-bridge-btn" type="button" class="text-[11px] font-medium text-sky-400 hover:opacity-80 transition-opacity">
             Pakai Gemini Chat (Gratis)
           </button>
         </div>
 
-        <button
-          type="submit"
-          class="w-full bg-white text-zinc-950 font-medium text-sm rounded-xl py-2.5 hover:bg-zinc-200 active:scale-[0.99] transition-all"
-        >
+        <button type="submit" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5 active:scale-[0.99]">
           + Tambah ke Log
         </button>
       </form>
     </section>
 
     <!-- Meal Log List -->
-    <section class="space-y-2.5">
+    <section class="space-y-2.5 pb-6">
       <div class="flex items-center justify-between px-1">
         <div class="flex items-center gap-2">
-          <h2 id="log-heading" class="text-xs font-medium uppercase tracking-wider text-zinc-500">Log Hari Ini</h2>
-          <span id="meal-count" class="text-[11px] text-zinc-500">• 0 item</span>
+          <h2 id="log-heading" class="text-xs font-medium uppercase tracking-wider text-dim">Log Hari Ini</h2>
+          <span id="meal-count" class="text-[11px] text-dim">• 0 item</span>
         </div>
-        <button
-          id="clear-btn"
-          type="button"
-          class="hidden text-xs text-zinc-500 hover:text-rose-400 transition-colors"
-        >
+        <button id="clear-btn" type="button" class="hidden text-xs text-dim hover:text-rose-400 transition-colors">
           Reset semua
         </button>
       </div>
@@ -261,43 +392,34 @@
   </main>
 
   <!-- Modal: Riwayat 7 Hari & Backup -->
-  <div id="history-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between">
+  <div id="history-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
         <div>
-          <h3 class="text-sm font-semibold text-white">Riwayat 7 Hari &amp; Backup</h3>
-          <p class="text-[11px] text-zinc-400 mt-0.5">Klik hari buat lihat atau edit log tanggal itu</p>
+          <h3 class="text-sm font-semibold text-main">Riwayat 7 Hari &amp; Backup</h3>
+          <p class="text-[11px] text-dim mt-0.5">Klik hari buat lihat atau edit log tanggal itu</p>
         </div>
-        <button id="close-history-btn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded-lg hover:bg-zinc-800">Tutup</button>
+        <button id="close-history-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
       </div>
       <div class="p-4 overflow-y-auto space-y-4">
-        <!-- 7-day average -->
         <div class="grid grid-cols-2 gap-2.5">
-          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
-            <p class="text-[11px] text-zinc-500">Rata-rata Kalori (7h)</p>
-            <p id="avg-cal-7d" class="text-lg font-semibold text-white mt-0.5">0 kcal</p>
+          <div class="glass-subtle rounded-2xl p-3">
+            <p class="text-[11px] text-dim">Rata-rata Kalori (7h)</p>
+            <p id="avg-cal-7d" class="text-lg font-semibold text-main mt-0.5">0 kcal</p>
           </div>
-          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
-            <p class="text-[11px] text-zinc-500">Rata-rata Protein (7h)</p>
+          <div class="glass-subtle rounded-2xl p-3">
+            <p class="text-[11px] text-dim">Rata-rata Protein (7h)</p>
             <p id="avg-pro-7d" class="text-lg font-semibold text-sky-400 mt-0.5">0 g</p>
           </div>
         </div>
 
-        <!-- 7-day rows -->
         <div id="history-days-list" class="space-y-2"></div>
 
-        <!-- Backup / Restore -->
-        <div class="pt-3 border-t border-zinc-800 space-y-2">
-          <p class="text-xs font-medium text-zinc-300">Backup Data Pribadi (.json)</p>
+        <div class="pt-3 border-t border-soft space-y-2">
+          <p class="text-xs font-medium text-sub">Backup Data Pribadi (.json)</p>
           <div class="flex gap-2">
-            <button
-              id="export-data-btn"
-              type="button"
-              class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-white py-2 px-3 rounded-xl transition-colors"
-            >
-              Export Backup
-            </button>
-            <label class="flex-1 text-center bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-300 py-2 px-3 rounded-xl cursor-pointer transition-colors">
+            <button id="export-data-btn" type="button" class="flex-1 glass-chip text-xs font-medium py-2 px-3 rounded-xl">Export Backup</button>
+            <label class="flex-1 text-center glass-chip text-xs font-medium py-2 px-3 rounded-xl cursor-pointer">
               Import Backup
               <input id="import-data-input" type="file" accept=".json,application/json" class="hidden" />
             </label>
@@ -309,27 +431,23 @@
   </div>
 
   <!-- Modal: Help List Database Makanan -->
-  <div id="db-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between">
+  <div id="db-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
         <div>
-          <h3 class="text-sm font-semibold text-white">Database Makanan (Help List)</h3>
-          <p id="db-count-label" class="text-[11px] text-zinc-400 mt-0.5">Klik item buat langsung isi form</p>
+          <h3 class="text-sm font-semibold text-main">Database Makanan (Help List)</h3>
+          <p id="db-count-label" class="text-[11px] text-dim mt-0.5">Klik item buat isi form • Tap ★ buat Quick Add</p>
         </div>
-        <button id="close-db-btn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded-lg hover:bg-zinc-800">Tutup</button>
+        <button id="close-db-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
       </div>
-      <div class="p-3 border-b border-zinc-800 space-y-2.5">
-        <input
-          id="db-search"
-          type="text"
-          placeholder="Cari menu (kacang hijau, telur rebus, pecel ayam, bebek, ubi...)"
-          class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
-        />
+      <div class="p-3 border-b border-soft space-y-2.5">
+        <input id="db-search" type="text" placeholder="Cari menu (kacang hijau, telur rebus, pecel ayam, bebek...)" class="glass-input w-full rounded-2xl px-3.5 py-2 text-sm" />
         <div id="db-category-tabs" class="flex flex-wrap gap-1.5">
-          <button type="button" data-cat="all" class="cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white text-zinc-950">Semua</button>
-          <button type="button" data-cat="kakilima" class="cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700">Kaki Lima &amp; Warung</button>
-          <button type="button" data-cat="jajanan" class="cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700">Gorengan &amp; Minuman</button>
-          <button type="button" data-cat="pangan" class="cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700">Pangan Utama &amp; Lauk</button>
+          <button type="button" data-cat="all" class="cat-tab cat-tab-active text-[11px] font-medium px-2.5 py-1 rounded-xl">Semua</button>
+          <button type="button" data-cat="custom" class="cat-tab cat-tab-idle text-[11px] font-medium px-2.5 py-1 rounded-xl">Custom Gua</button>
+          <button type="button" data-cat="kakilima" class="cat-tab cat-tab-idle text-[11px] font-medium px-2.5 py-1 rounded-xl">Kaki Lima &amp; Warung</button>
+          <button type="button" data-cat="jajanan" class="cat-tab cat-tab-idle text-[11px] font-medium px-2.5 py-1 rounded-xl">Gorengan &amp; Minuman</button>
+          <button type="button" data-cat="pangan" class="cat-tab cat-tab-idle text-[11px] font-medium px-2.5 py-1 rounded-xl">Pangan Utama &amp; Lauk</button>
         </div>
       </div>
       <div id="db-list" class="p-3 overflow-y-auto space-y-1.5"></div>
@@ -337,80 +455,66 @@
   </div>
 
   <!-- Modal: Edit Target Harian -->
-  <div id="target-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-sm overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between">
-        <h3 class="text-sm font-semibold text-white">Target Harian</h3>
-        <button id="close-target-btn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded-lg hover:bg-zinc-800">Tutup</button>
+  <div id="target-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-sm overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-main">Target Harian</h3>
+        <button id="close-target-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
       </div>
       <form id="target-form" class="p-4 space-y-3">
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="target-cal" class="block text-xs text-zinc-400 mb-1">Kalori (kcal)</label>
-            <input id="target-cal" type="number" min="100" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-zinc-500" />
+            <label for="target-cal" class="block text-xs text-sub mb-1">Kalori (kcal)</label>
+            <input id="target-cal" type="number" min="100" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label for="target-pro" class="block text-xs text-zinc-400 mb-1">Protein (g)</label>
-            <input id="target-pro" type="number" min="10" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-zinc-500" />
+            <label for="target-pro" class="block text-xs text-sub mb-1">Protein (g)</label>
+            <input id="target-pro" type="number" min="10" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label for="target-carb" class="block text-xs text-zinc-400 mb-1">Karbo (g)</label>
-            <input id="target-carb" type="number" min="0" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-zinc-500" />
+            <label for="target-carb" class="block text-xs text-sub mb-1">Karbo (g)</label>
+            <input id="target-carb" type="number" min="0" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label for="target-fat" class="block text-xs text-zinc-400 mb-1">Lemak (g)</label>
-            <input id="target-fat" type="number" min="0" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-zinc-500" />
+            <label for="target-fat" class="block text-xs text-sub mb-1">Lemak (g)</label>
+            <input id="target-fat" type="number" min="0" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
         </div>
-        <button type="submit" class="w-full bg-white text-zinc-950 font-medium text-sm rounded-xl py-2.5 hover:bg-zinc-200 transition-colors">
-          Simpan Target
-        </button>
+        <button type="submit" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5">Simpan Target</button>
       </form>
     </div>
   </div>
 
   <!-- Modal: Gemini API Key Setup (Free Tier) -->
-  <div id="gemini-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between">
-        <h3 class="text-sm font-semibold text-white">Integrasi Gemini API (Free Tier)</h3>
-        <button id="close-gemini-btn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded-lg hover:bg-zinc-800">Tutup</button>
+  <div id="gemini-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-md overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-main">Integrasi Gemini API (Free Tier)</h3>
+        <button id="close-gemini-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
       </div>
       <div class="p-4 space-y-3.5">
-        <p class="text-xs text-zinc-400 leading-relaxed">
-          Akun Gemini Plus (chat) terpisah dari API, tapi Google AI Studio punya <strong class="text-zinc-200">Free Tier ($0)</strong> tanpa kartu kredit. Pilih <span class="text-zinc-200">"Create API key in new project"</span> di AI Studio tanpa link billing.
+        <p class="text-xs text-sub leading-relaxed">
+          Akun Gemini Plus (chat) terpisah dari API, tapi Google AI Studio punya <strong class="text-main">Free Tier ($0)</strong> tanpa kartu kredit. Pilih <span class="text-main">"Create API key in new project"</span> tanpa link billing.
         </p>
         <form id="gemini-form" class="space-y-3">
           <div>
-            <label for="gemini-key-input" class="block text-xs text-zinc-400 mb-1">Gemini API Key</label>
-            <input
-              id="gemini-key-input"
-              type="password"
-              placeholder="AIza..."
-              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
-            />
+            <label for="gemini-key-input" class="block text-xs text-sub mb-1">Gemini API Key</label>
+            <input id="gemini-key-input" type="password" placeholder="AIza..." class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
           <div>
-            <label for="gemini-model-select" class="block text-xs text-zinc-400 mb-1">Model (Free Tier)</label>
-            <select
-              id="gemini-model-select"
-              class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-zinc-500"
-            >
+            <label for="gemini-model-select" class="block text-xs text-sub mb-1">Model (Free Tier, Support Foto)</label>
+            <select id="gemini-model-select" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm">
               <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Free Tier, Cepat)</option>
               <option value="gemini-3.8-flash">gemini-3.8-flash (Free Tier, Lebih Akurat)</option>
               <option value="gemini-2.5-flash">gemini-2.5-flash (Legacy)</option>
             </select>
           </div>
           <div class="flex gap-2">
-            <button type="submit" class="flex-1 bg-white text-zinc-950 font-medium text-sm rounded-xl py-2.5 hover:bg-zinc-200 transition-colors">
-              Simpan Key
-            </button>
-            <button id="clear-gemini-key-btn" type="button" class="px-3.5 py-2.5 text-xs font-medium text-rose-400 bg-zinc-950 border border-zinc-800 hover:bg-zinc-800 rounded-xl transition-colors">
-              Hapus
-            </button>
+            <button type="submit" class="flex-1 accent-btn font-medium text-sm rounded-2xl py-2.5">Simpan Key</button>
+            <button id="clear-gemini-key-btn" type="button" class="glass-chip px-3.5 py-2.5 text-xs font-medium text-rose-400 rounded-2xl">Hapus</button>
           </div>
         </form>
-        <div class="flex items-center justify-between pt-1 border-t border-zinc-800 text-[11px] text-zinc-500">
+        <div class="flex items-center justify-between pt-2 border-t border-soft text-[11px] text-dim">
           <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Buka Google AI Studio</a>
           <button id="switch-to-bridge-btn" type="button" class="text-emerald-400 hover:underline">Atau pakai Gemini Chat Gratis →</button>
         </div>
@@ -419,56 +523,32 @@
   </div>
 
   <!-- Modal: Gemini Chat Bridge (100% Gratis via Akun Gemini Plus) -->
-  <div id="bridge-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-zinc-800 flex items-center justify-between">
-        <h3 class="text-sm font-semibold text-white">Bridge ke Gemini Chat (0 Biaya)</h3>
-        <button id="close-bridge-btn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded-lg hover:bg-zinc-800">Tutup</button>
+  <div id="bridge-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-md overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-main">Bridge ke Gemini Chat (0 Biaya)</h3>
+        <button id="close-bridge-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
       </div>
       <div class="p-4 space-y-3.5">
         <div class="space-y-1.5">
-          <p class="text-xs font-medium text-zinc-300">1. Copy prompt ini &amp; paste ke chat Gemini Plus lu:</p>
+          <p class="text-xs font-medium text-sub">1. Copy prompt ini &amp; paste ke chat Gemini Plus lu (lampirkan foto makanan/label gizi sekalian kalau ada):</p>
           <div class="flex gap-2">
-            <input
-              id="bridge-prompt-preview"
-              type="text"
-              readonly
-              class="flex-1 min-w-0 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-300 focus:outline-none"
-            />
-            <button
-              id="copy-bridge-prompt-btn"
-              type="button"
-              class="shrink-0 bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-white px-3 py-2 rounded-xl transition-colors"
-            >
-              Copy
-            </button>
+            <input id="bridge-prompt-preview" type="text" readonly class="glass-input flex-1 min-w-0 rounded-xl px-3 py-2 text-xs" />
+            <button id="copy-bridge-prompt-btn" type="button" class="glass-chip shrink-0 text-xs font-medium px-3 py-2 rounded-xl">Copy</button>
           </div>
         </div>
-
         <div class="space-y-1.5">
-          <label for="bridge-paste-input" class="block text-xs font-medium text-zinc-300">2. Paste jawaban JSON dari Gemini di sini:</label>
-          <textarea
-            id="bridge-paste-input"
-            rows="3"
-            placeholder='{"name":"Nasi Padang Rendang","calories":680,"protein":28,"carbs":72,"fat":30,"fiber":3}'
-            class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500"
-          ></textarea>
+          <label for="bridge-paste-input" class="block text-xs font-medium text-sub">2. Paste jawaban JSON dari Gemini di sini:</label>
+          <textarea id="bridge-paste-input" rows="3" placeholder='{"name":"Nasi Padang Rendang","calories":680,"protein":28,"carbs":72,"fat":30,"fiber":3}' class="glass-input w-full rounded-xl px-3 py-2 text-xs"></textarea>
         </div>
-
-        <button
-          id="apply-bridge-btn"
-          type="button"
-          class="w-full bg-white text-zinc-950 font-medium text-sm rounded-xl py-2.5 hover:bg-zinc-200 transition-colors"
-        >
-          Isi Form Otomatis
-        </button>
+        <button id="apply-bridge-btn" type="button" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5">Isi Form Otomatis</button>
       </div>
     </div>
   </div>
 
   <script>
     // ==========================================
-    // 1. BUILT-IN FOOD DATABASE (~100 ITEMS)
+    // 1. BUILT-IN FOOD DATABASE (101 ITEMS)
     // ==========================================
     const BASE_FOOD_DB = [
       // --- KAKI LIMA, WARUNG & RUMAH MAKAN ---
@@ -539,7 +619,7 @@
       { id: 'es-teh-manis', cat: 'jajanan', name: 'Es Teh Manis', keywords: ['es teh manis', 'teh manis'], unit: 'gelas', baseQty: 1, cal: 90, pro: 0, carb: 22, fat: 0, fiber: 0 },
       { id: 'americano', cat: 'jajanan', name: 'Kopi Hitam / Americano (Tanpa Gula)', keywords: ['americano', 'kopi hitam', 'espresso'], unit: 'gelas', baseQty: 1, cal: 5, pro: 0.3, carb: 0.8, fat: 0, fiber: 0 },
 
-      // --- PANGAN UTAMA & BAHAN POKOK (WHOLE FOODS / MEAL PREP) ---
+      // --- PANGAN UTAMA & BAHAN POKOK ---
       { id: 'telur-rebus-butir', cat: 'pangan', name: 'Telur Rebus Utuh', keywords: ['telur rebus', 'telor rebus', 'telur', 'telor', 'egg'], unit: 'butir', baseQty: 1, cal: 78, pro: 6.3, carb: 0.6, fat: 5.3, fiber: 0 },
       { id: 'telur-rebus-100g', cat: 'pangan', name: 'Telur Rebus (Per 100g)', keywords: ['telur rebus 100g', 'telur 100g'], unit: 'g', baseQty: 100, cal: 155, pro: 12.6, carb: 1.1, fat: 10.6, fiber: 0 },
       { id: 'telur-ceplok', cat: 'pangan', name: 'Telur Ceplok / Mata Sapi (dg Minyak)', keywords: ['telur ceplok', 'telor ceplok', 'telur mata sapi'], unit: 'butir', baseQty: 1, cal: 110, pro: 6.3, carb: 0.6, fat: 9, fiber: 0 },
@@ -593,20 +673,23 @@
       { id: 'minyak-sdm', cat: 'pangan', name: 'Minyak Goreng / Zaitun', keywords: ['minyak', 'olive oil', 'minyak goreng', 'minyak zaitun'], unit: 'sdm', baseQty: 1, cal: 124, pro: 0, carb: 0, fat: 14, fiber: 0 }
     ];
 
-    const QUICK_PRESETS = [
-      { label: '+100g Dada Ayam', id: 'dada-ayam-matang', qty: 100 },
-      { label: '+2 Telur Rebus', id: 'telur-rebus-butir', qty: 2 },
-      { label: '+100g Nasi Putih', id: 'nasi-putih', qty: 100 },
-      { label: '+100g Tempe', id: 'tempe', qty: 100 },
-      { label: '+100g Kacang Hijau', id: 'kacang-hijau-rebus', qty: 100 }
+    const DEFAULT_QUICK_PINS = [
+      { id: 'dada-ayam-matang', qty: 100 },
+      { id: 'telur-rebus-butir', qty: 2 },
+      { id: 'nasi-putih', qty: 100 },
+      { id: 'tempe', qty: 100 },
+      { id: 'kacang-hijau-rebus', qty: 100 }
     ];
 
     // ==========================================
     // 2. STATE & STORAGE HELPERS
     // ==========================================
     const LOG_PREFIX = 'macro_tracker_logs_';
+    const DAILY_EXTRA_PREFIX = 'macro_tracker_extra_';
     const TARGET_KEY = 'macro_tracker_target';
     const CUSTOM_DB_KEY = 'macro_tracker_custom_db';
+    const QUICK_PINS_KEY = 'macro_tracker_quick_pins';
+    const THEME_KEY = 'macro_tracker_theme';
     const GEMINI_KEY_STORAGE = 'macro_tracker_gemini_key';
     const GEMINI_MODEL_STORAGE = 'macro_tracker_gemini_model';
 
@@ -614,10 +697,7 @@
 
     function getTodayDateStr() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function safeGet(key, fallback) {
@@ -639,21 +719,57 @@
     let activeDateStr = todayStr;
     let target = safeGet(TARGET_KEY, DEFAULT_TARGET);
     let meals = safeGet(LOG_PREFIX + activeDateStr, []);
+    let dailyExtra = safeGet(DAILY_EXTRA_PREFIX + activeDateStr, { waterMl: 0, creatine: false });
     let customFoods = safeGet(CUSTOM_DB_KEY, []);
+    let quickPins = safeGet(QUICK_PINS_KEY, DEFAULT_QUICK_PINS);
     let activeDbCategory = 'all';
+    let themeChoice = 'system';
     let geminiKey = '';
     let geminiModel = 'gemini-3.5-flash-lite';
+    let attachedPhoto = null; // { base64, mimeType, dataUrl }
+
     try {
+      themeChoice = localStorage.getItem(THEME_KEY) || 'system';
       geminiKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
       geminiModel = localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-3.5-flash-lite';
     } catch {}
 
     function getAllFoods() {
-      return [...customFoods, ...BASE_FOOD_DB];
+      const markedCustom = customFoods.map((f) => ({ ...f, isCustom: true }));
+      return [...markedCustom, ...BASE_FOOD_DB];
     }
 
     // ==========================================
-    // 3. DOM REFERENCES
+    // 3. THEME SWITCHER (LIGHT / DARK / SYSTEM)
+    // ==========================================
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyTheme(choice) {
+      themeChoice = choice;
+      try { localStorage.setItem(THEME_KEY, choice); } catch {}
+      const resolved = choice === 'system' ? (systemDarkQuery.matches ? 'dark' : 'light') : choice;
+      document.documentElement.setAttribute('data-theme', resolved);
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#07090e' : '#eef2f6');
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-theme-choice') === choice;
+        btn.className = active
+          ? 'theme-btn text-[11px] font-medium px-2.5 py-1 rounded-full cat-tab-active transition-colors'
+          : 'theme-btn text-[11px] font-medium px-2.5 py-1 rounded-full text-sub hover:opacity-80 transition-colors';
+      });
+    }
+
+    document.querySelectorAll('.theme-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme-choice')));
+    });
+    systemDarkQuery.addEventListener('change', () => {
+      if (themeChoice === 'system') applyTheme('system');
+    });
+
+    // ==========================================
+    // 4. DOM REFERENCES
     // ==========================================
     const form = document.getElementById('meal-form');
     const nameInput = document.getElementById('meal-name');
@@ -664,6 +780,15 @@
     const fiberInput = document.getElementById('meal-fiber');
     const saveToDbCheck = document.getElementById('save-to-db-check');
     const quickAddRow = document.getElementById('quick-add-row');
+
+    const foodPhotoInput = document.getElementById('food-photo-input');
+    const photoPreviewWrap = document.getElementById('photo-preview-wrap');
+    const photoPreviewImg = document.getElementById('photo-preview-img');
+    const photoMetaLabel = document.getElementById('photo-meta-label');
+    const removePhotoBtn = document.getElementById('remove-photo-btn');
+
+    const waterTotalEl = document.getElementById('water-total');
+    const creatineCheck = document.getElementById('creatine-check');
 
     const dateBanner = document.getElementById('date-banner');
     const dateBannerLabel = document.getElementById('date-banner-label');
@@ -715,19 +840,66 @@
     const bridgePasteInput = document.getElementById('bridge-paste-input');
 
     // ==========================================
-    // 4. QUICK ADD & SMART PARSER
+    // 5. WATER & CREATINE + QUICK ADD
     // ==========================================
+    function saveExtra() {
+      safeSet(DAILY_EXTRA_PREFIX + activeDateStr, dailyExtra);
+      renderExtra();
+    }
+
+    function renderExtra() {
+      const liters = (dailyExtra.waterMl || 0) / 1000;
+      waterTotalEl.textContent = `${liters.toFixed(liters % 1 === 0 ? 1 : 2)} / 2.5L`;
+      creatineCheck.checked = Boolean(dailyExtra.creatine);
+    }
+
+    document.getElementById('water-add-250').addEventListener('click', () => {
+      dailyExtra.waterMl = (dailyExtra.waterMl || 0) + 250;
+      saveExtra();
+    });
+    document.getElementById('water-add-500').addEventListener('click', () => {
+      dailyExtra.waterMl = (dailyExtra.waterMl || 0) + 500;
+      saveExtra();
+    });
+    document.getElementById('water-reset-btn').addEventListener('click', () => {
+      dailyExtra.waterMl = 0;
+      saveExtra();
+    });
+    creatineCheck.addEventListener('change', () => {
+      dailyExtra.creatine = creatineCheck.checked;
+      saveExtra();
+    });
+
     function renderQuickAdd() {
-      quickAddRow.innerHTML = QUICK_PRESETS.map((preset) => `
-        <button
-          type="button"
-          data-quick-id="${preset.id}"
-          data-quick-qty="${preset.qty}"
-          class="text-[11px] font-medium bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 px-2.5 py-1.5 rounded-xl transition-colors active:scale-95"
-        >
-          ${escapeHtml(preset.label)}
-        </button>
-      `).join('');
+      const all = getAllFoods();
+      const validPins = quickPins
+        .map((p) => {
+          const item = all.find((f) => f.id === p.id);
+          return item ? { item, qty: p.qty || item.baseQty } : null;
+        })
+        .filter(Boolean);
+
+      if (validPins.length === 0) {
+        quickAddRow.innerHTML = `<span class="text-[11px] text-dim px-1">Belum ada favorit. Buka Database lalu tap ★ buat pin.</span>`;
+        return;
+      }
+
+      quickAddRow.innerHTML = validPins.map(({ item, qty }) => {
+        const shortName = item.name.split('(')[0].trim();
+        const label = item.unit === 'g' || item.unit === 'ml'
+          ? `+${qty}${item.unit} ${shortName}`
+          : `+${qty} ${shortName}`;
+        return `
+          <button
+            type="button"
+            data-quick-id="${item.id}"
+            data-quick-qty="${qty}"
+            class="glass-chip text-[11px] font-medium px-2.5 py-1.5 rounded-xl active:scale-95"
+          >
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join('');
     }
 
     quickAddRow.addEventListener('click', (e) => {
@@ -751,6 +923,64 @@
       render();
     });
 
+    // ==========================================
+    // 6. PHOTO COMPRESSION FOR VISION AI
+    // ==========================================
+    function clearPhoto() {
+      attachedPhoto = null;
+      foodPhotoInput.value = '';
+      photoPreviewWrap.classList.add('hidden');
+      photoPreviewWrap.classList.remove('flex');
+      photoPreviewImg.src = '';
+    }
+
+    foodPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1024;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          const base64 = dataUrl.split(',')[1];
+          const sizeKb = Math.round((base64.length * 3) / 4 / 1024);
+
+          attachedPhoto = { base64, mimeType: 'image/jpeg', dataUrl };
+          photoPreviewImg.src = dataUrl;
+          photoMetaLabel.textContent = `${w}×${h}px (~${sizeKb} KB) • Klik ✦ Gemini`;
+          photoPreviewWrap.classList.remove('hidden');
+          photoPreviewWrap.classList.add('flex');
+          nameInput.removeAttribute('required');
+          showStatus('Foto siap! Klik tombol ✦ Gemini buat baca makanan atau tabel Informasi Nilai Gizi.', 'info');
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removePhotoBtn.addEventListener('click', () => {
+      clearPhoto();
+      nameInput.setAttribute('required', 'required');
+      hideStatus();
+    });
+
+    // ==========================================
+    // 7. SMART PARSER & DATABASE MATCHER
+    // ==========================================
     function parseFoodInput(rawText) {
       const text = rawText.trim().toLowerCase();
       if (!text) return null;
@@ -783,26 +1013,17 @@
           }
           if (cleanedQuery.includes(kw)) {
             const score = 500 + kw.length;
-            if (score > bestScore) {
-              bestScore = score;
-              bestMatch = item;
-            }
+            if (score > bestScore) { bestScore = score; bestMatch = item; }
           } else if (kw.includes(cleanedQuery)) {
             const score = 300 + (cleanedQuery.length / kw.length) * 100;
-            if (score > bestScore) {
-              bestScore = score;
-              bestMatch = item;
-            }
+            if (score > bestScore) { bestScore = score; bestMatch = item; }
           }
         }
         if (bestScore < 300 && queryWords.length >= 2) {
           const matchedWords = queryWords.filter((w) => itemText.includes(w));
           if (matchedWords.length === queryWords.length) {
             const score = 200 + matchedWords.length * 20;
-            if (score > bestScore) {
-              bestScore = score;
-              bestMatch = item;
-            }
+            if (score > bestScore) { bestScore = score; bestMatch = item; }
           }
         }
         if (bestScore === 1000) break;
@@ -827,29 +1048,22 @@
       };
     }
 
-    function round1(num) {
-      return Math.round(num * 10) / 10;
-    }
-
-    function formatNum(num) {
-      return Number.isInteger(num) ? String(num) : num.toFixed(1);
-    }
+    function round1(num) { return Math.round(num * 10) / 10; }
+    function formatNum(num) { return Number.isInteger(num) ? String(num) : num.toFixed(1); }
 
     function showStatus(msg, type = 'info') {
       aiStatus.textContent = msg;
-      aiStatus.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300', 'bg-rose-500/10', 'border-rose-500/30', 'text-rose-300', 'bg-sky-500/10', 'border-sky-500/30', 'text-sky-300');
+      aiStatus.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-400', 'bg-rose-500/10', 'border-rose-500/30', 'text-rose-400', 'bg-sky-500/10', 'border-sky-500/30', 'text-sky-400');
       if (type === 'error') {
-        aiStatus.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-300');
+        aiStatus.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-400');
       } else if (type === 'success') {
-        aiStatus.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
+        aiStatus.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-400');
       } else {
-        aiStatus.classList.add('bg-sky-500/10', 'border-sky-500/30', 'text-sky-300');
+        aiStatus.classList.add('bg-sky-500/10', 'border-sky-500/30', 'text-sky-400');
       }
     }
 
-    function hideStatus() {
-      aiStatus.classList.add('hidden');
-    }
+    function hideStatus() { aiStatus.classList.add('hidden'); }
 
     function applyNutritionToInputs(nut, badgeText) {
       calInput.value = nut.cal;
@@ -868,9 +1082,7 @@
 
     nameInput.addEventListener('input', () => {
       hideStatus();
-      const raw = nameInput.value;
-      const parsed = parseFoodInput(raw);
-
+      const parsed = parseFoodInput(nameInput.value);
       if (!parsed) {
         matchBadge.classList.add('hidden');
         autocompleteList.classList.add('hidden');
@@ -878,10 +1090,7 @@
       }
 
       if (parsed.match) {
-        applyNutritionToInputs(
-          parsed.nutrition,
-          `DB: ${parsed.qty} ${parsed.match.unit} • ${parsed.match.name.split('(')[0].trim()}`
-        );
+        applyNutritionToInputs(parsed.nutrition, `DB: ${parsed.qty} ${parsed.match.unit} • ${parsed.match.name.split('(')[0].trim()}`);
       } else {
         matchBadge.classList.add('hidden');
       }
@@ -898,15 +1107,10 @@
           const displayQty = qtyPrefix ? `${qtyPrefix} ${item.unit}` : `${item.baseQty} ${item.unit}`;
           const ratio = (qtyPrefix ? parseFloat(qtyPrefix) : item.baseQty) / item.baseQty;
           return `
-            <button
-              type="button"
-              data-pick-id="${item.id}"
-              data-pick-qty="${qtyPrefix || item.baseQty}"
-              class="w-full text-left px-3.5 py-2.5 hover:bg-zinc-800/80 transition-colors flex items-center justify-between gap-2"
-            >
+            <button type="button" data-pick-id="${item.id}" data-pick-qty="${qtyPrefix || item.baseQty}" class="w-full text-left px-3.5 py-2.5 hover:bg-white/10 transition-colors flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-xs font-medium text-zinc-100 truncate">${escapeHtml(item.name)}</p>
-                <p class="text-[11px] text-zinc-500">Per ${displayQty}: ${Math.round(item.cal * ratio)} kcal • ${round1(item.pro * ratio)}g P • ${round1(item.carb * ratio)}g K • ${round1(item.fat * ratio)}g L</p>
+                <p class="text-xs font-medium text-main truncate">${escapeHtml(item.name)}</p>
+                <p class="text-[11px] text-dim">Per ${displayQty}: ${Math.round(item.cal * ratio)} kcal • ${round1(item.pro * ratio)}g P • ${round1(item.carb * ratio)}g K • ${round1(item.fat * ratio)}g L</p>
               </div>
               <span class="text-[11px] text-emerald-400 shrink-0">Pilih</span>
             </button>
@@ -941,18 +1145,16 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('#meal-form')) {
-        autocompleteList.classList.add('hidden');
-      }
+      if (!e.target.closest('#meal-form')) autocompleteList.classList.add('hidden');
     });
 
     // ==========================================
-    // 5. GEMINI API (FREE TIER) & CHAT BRIDGE
+    // 8. GEMINI API (TEXT + PHOTO VISION) & BRIDGE
     // ==========================================
     async function estimateWithGemini() {
       const foodText = nameInput.value.trim();
-      if (!foodText) {
-        showStatus('Ketik dulu nama makanan & porsinya, misal "pecel ayam dada" atau "2 telur rebus".', 'error');
+      if (!foodText && !attachedPhoto) {
+        showStatus('Ketik nama makanan atau upload foto makanan/label gizi dulu.', 'error');
         nameInput.focus();
         return;
       }
@@ -963,11 +1165,23 @@
       }
 
       geminiCalcBtn.disabled = true;
-      geminiCalcBtn.textContent = 'Menghitung...';
-      showStatus(`Lagi nanya ${geminiModel} (Free Tier)...`, 'info');
+      geminiCalcBtn.textContent = 'Membaca...';
+      showStatus(attachedPhoto ? `Lagi scan foto pakai ${geminiModel}...` : `Lagi nanya ${geminiModel}...`, 'info');
 
-      const prompt = `Hitung estimasi nutrisi untuk makanan berikut: "${foodText}".
-Berikan JSON valid dengan field persis:
+      const prompt = attachedPhoto
+        ? `Analisis gambar ini. Jika gambar adalah label "Informasi Nilai Gizi" (Nutrition Facts), baca angka per takaran saji secara akurat. Jika gambar adalah foto makanan, estimasi porsi dan makronya secara realistis. ${foodText ? `Konteks tambahan dari user: "${foodText}".` : ''}
+Berikan JSON valid persis:
+{
+  "name": "nama produk/makanan rapi dalam Bahasa Indonesia beserta takaran/porsi",
+  "calories": angka integer kcal,
+  "protein": angka gram (maks 1 desimal),
+  "carbs": angka gram (maks 1 desimal),
+  "fat": angka gram (maks 1 desimal),
+  "fiber": angka gram (maks 1 desimal),
+  "note": "catatan singkat 1 kalimat (apakah dari label gizi atau estimasi visual porsi)"
+}`
+        : `Hitung estimasi nutrisi untuk makanan berikut: "${foodText}".
+Berikan JSON valid persis:
 {
   "name": "nama makanan rapi dalam Bahasa Indonesia beserta porsi",
   "calories": angka integer kcal,
@@ -978,6 +1192,16 @@ Berikan JSON valid dengan field persis:
   "note": "catatan singkat 1 kalimat soal asumsi porsi/cara masak"
 }`;
 
+      const parts = [{ text: prompt }];
+      if (attachedPhoto) {
+        parts.push({
+          inlineData: {
+            mimeType: attachedPhoto.mimeType,
+            data: attachedPhoto.base64
+          }
+        });
+      }
+
       try {
         const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent?key=${encodeURIComponent(geminiKey)}`,
@@ -985,7 +1209,7 @@ Berikan JSON valid dengan field persis:
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
+              contents: [{ parts }],
               generationConfig: {
                 responseMimeType: 'application/json',
                 temperature: 0.2
@@ -995,9 +1219,7 @@ Berikan JSON valid dengan field persis:
         );
 
         const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data?.error?.message || `HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
 
         const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (!rawJson) throw new Error('Respon Gemini kosong.');
@@ -1013,12 +1235,12 @@ Berikan JSON valid dengan field persis:
             fat: round1(Number(parsed.fat) || 0),
             fiber: round1(Number(parsed.fiber) || 0)
           },
-          '✦ Gemini AI'
+          attachedPhoto ? '✦ Gemini Vision' : '✦ Gemini AI'
         );
 
-        showStatus(parsed.note || 'Nutrisi berhasil dihitung oleh Gemini AI. Cek angkanya lalu klik Tambah ke Log.', 'success');
+        showStatus(parsed.note || 'Berhasil dibaca Gemini AI! Cek angkanya lalu klik Tambah ke Log.', 'success');
       } catch (err) {
-        showStatus(`Gagal panggil API (${err.message}). Lu bisa klik "Pakai Gemini Chat (Gratis)" di bawah!`, 'error');
+        showStatus(`Gagal panggil API (${err.message}). Lu bisa pakai "Pakai Gemini Chat (Gratis)" di bawah!`, 'error');
       } finally {
         geminiCalcBtn.disabled = false;
         geminiCalcBtn.textContent = '✦ Gemini';
@@ -1028,8 +1250,8 @@ Berikan JSON valid dengan field persis:
     geminiCalcBtn.addEventListener('click', estimateWithGemini);
 
     function openBridgeModal() {
-      const foodText = nameInput.value.trim() || 'nasi padang rendang';
-      bridgePromptPreview.value = `Hitung nutrisi "${foodText}" dalam 1 baris JSON persis tanpa teks lain: {"name":"${foodText}","calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0}`;
+      const foodText = nameInput.value.trim() || (attachedPhoto ? 'foto makanan/label gizi yang gua lampirkan' : 'nasi padang rendang');
+      bridgePromptPreview.value = `Hitung nutrisi dari ${foodText} dalam 1 baris JSON persis tanpa teks lain: {"name":"nama","calories":0,"protein":0,"carbs":0,"fat":0,"fiber":0}`;
       bridgePasteInput.value = '';
       openModal(bridgeModal);
     }
@@ -1043,9 +1265,7 @@ Berikan JSON valid dengan field persis:
 
     document.getElementById('copy-bridge-prompt-btn').addEventListener('click', async () => {
       const txt = bridgePromptPreview.value;
-      try {
-        await navigator.clipboard.writeText(txt);
-      } catch {
+      try { await navigator.clipboard.writeText(txt); } catch {
         bridgePromptPreview.select();
         document.execCommand('copy');
       }
@@ -1073,7 +1293,7 @@ Berikan JSON valid dengan field persis:
           '✦ Gemini Chat'
         );
         closeModal(bridgeModal);
-        showStatus('Data dari Gemini Chat berhasil diisi! Centang "Simpan juga ke Database Gua" kalau mau dipake lagi nanti.', 'success');
+        showStatus('Data dari Gemini Chat berhasil diisi! Centang "Simpan juga ke Database Gua" kalau mau dipake lagi.', 'success');
       } catch (err) {
         showStatus(`Gagal baca JSON: ${err.message}`, 'error');
         closeModal(bridgeModal);
@@ -1081,7 +1301,7 @@ Berikan JSON valid dengan field persis:
     });
 
     // ==========================================
-    // 6. RENDER UI
+    // 9. RENDER UI
     // ==========================================
     function render() {
       const isToday = activeDateStr === todayStr;
@@ -1103,9 +1323,6 @@ Berikan JSON valid dengan field persis:
       const remCal = target.calories - totalCal;
       const remPro = target.protein - totalPro;
 
-      const calPct = Math.min((totalCal / Math.max(target.calories, 1)) * 100, 100);
-      const proPct = Math.min((totalPro / Math.max(target.protein, 1)) * 100, 100);
-
       calTotalEl.textContent = Math.round(totalCal);
       proTotalEl.textContent = formatNum(totalPro);
       carbTotalEl.textContent = formatNum(totalCarb);
@@ -1117,8 +1334,8 @@ Berikan JSON valid dengan field persis:
       carbTargetLabel.textContent = ` / ${target.carbs}g`;
       fatTargetLabel.textContent = ` / ${target.fat}g`;
 
-      calBarEl.style.width = calPct + '%';
-      proBarEl.style.width = proPct + '%';
+      calBarEl.style.width = Math.min((totalCal / Math.max(target.calories, 1)) * 100, 100) + '%';
+      proBarEl.style.width = Math.min((totalPro / Math.max(target.protein, 1)) * 100, 100) + '%';
 
       if (remCal < 0) {
         calRemainingEl.textContent = `Lebih ${Math.abs(Math.round(remCal))} kcal`;
@@ -1126,16 +1343,16 @@ Berikan JSON valid dengan field persis:
         calBarEl.className = 'h-full bg-rose-400 rounded-full transition-all duration-300';
       } else {
         calRemainingEl.textContent = `Sisa ${Math.round(remCal)} kcal`;
-        calRemainingEl.className = 'text-xs font-medium text-emerald-400';
+        calRemainingEl.className = 'text-xs font-medium text-emerald-500';
         calBarEl.className = 'h-full bg-emerald-400 rounded-full transition-all duration-300';
       }
 
       if (remPro <= 0) {
         proRemainingEl.textContent = 'Target tercapai!';
-        proRemainingEl.className = 'text-xs font-medium text-emerald-400';
+        proRemainingEl.className = 'text-xs font-medium text-emerald-500';
       } else {
         proRemainingEl.textContent = `Sisa ${formatNum(remPro)} g`;
-        proRemainingEl.className = 'text-xs font-medium text-sky-400';
+        proRemainingEl.className = 'text-xs font-medium text-sky-500';
       }
 
       mealCountEl.textContent = `• ${meals.length} item`;
@@ -1145,29 +1362,26 @@ Berikan JSON valid dengan field persis:
         ? 'w-1.5 h-1.5 rounded-full bg-emerald-400'
         : 'w-1.5 h-1.5 rounded-full bg-zinc-500';
 
+      renderExtra();
+
       if (meals.length === 0) {
         mealListEl.innerHTML = `
-          <div class="border border-dashed border-zinc-800 rounded-2xl py-8 text-center text-xs text-zinc-500">
-            Belum ada makanan dicatat. Tap Quick Add di atas atau ketik <span class="text-zinc-300">"2 telur rebus"</span>.
+          <div class="glass-subtle rounded-2xl py-8 text-center text-xs text-dim border-dashed">
+            Belum ada makanan dicatat. Tap Quick Add, ketik menu, atau foto makanan di atas.
           </div>
         `;
         return;
       }
 
       mealListEl.innerHTML = meals.map((meal) => `
-        <div class="flex items-center justify-between bg-zinc-900/60 border border-zinc-800/80 rounded-xl px-4 py-3">
-          <div class="min-w-0 pr-3">
-            <p class="text-sm font-medium text-zinc-100 truncate">${escapeHtml(meal.name)}</p>
-            <p class="text-xs text-zinc-400 mt-0.5">
-              <span class="text-zinc-200 font-medium">${meal.calories} kcal</span> • P ${meal.protein}g • K ${meal.carbs || 0}g • L ${meal.fat || 0}g
+        <div class="glass-subtle rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+          <div class="min-w-0 pr-2">
+            <p class="text-sm font-medium text-main truncate">${escapeHtml(meal.name)}</p>
+            <p class="text-xs text-sub mt-0.5">
+              <span class="text-main font-medium">${meal.calories} kcal</span> • P ${meal.protein}g • K ${meal.carbs || 0}g • L ${meal.fat || 0}g
             </p>
           </div>
-          <button
-            type="button"
-            data-delete-id="${meal.id}"
-            aria-label="Hapus ${escapeHtml(meal.name)}"
-            class="text-xs text-zinc-500 hover:text-rose-400 px-2 py-1 rounded-lg hover:bg-zinc-800 transition-colors shrink-0"
-          >
+          <button type="button" data-delete-id="${meal.id}" aria-label="Hapus ${escapeHtml(meal.name)}" class="text-xs text-dim hover:text-rose-400 px-2 py-1 rounded-xl hover:bg-rose-500/10 transition-colors shrink-0">
             Hapus
           </button>
         </div>
@@ -1175,7 +1389,7 @@ Berikan JSON valid dengan field persis:
     }
 
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1184,18 +1398,18 @@ Berikan JSON valid dengan field persis:
     }
 
     // ==========================================
-    // 7. LOG FORM, DATE SWITCH & BACKUP
+    // 10. FORM, DATE SWITCH, HISTORY & BACKUP
     // ==========================================
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = nameInput.value.trim();
+      const name = nameInput.value.trim() || 'Makanan dari Foto';
       const calories = parseFloat(calInput.value);
       const protein = parseFloat(proInput.value);
       const carbs = parseFloat(carbInput.value) || 0;
       const fat = parseFloat(fatInput.value) || 0;
       const fiber = parseFloat(fiberInput.value) || 0;
 
-      if (!name || Number.isNaN(calories) || Number.isNaN(protein)) return;
+      if (Number.isNaN(calories) || Number.isNaN(protein)) return;
 
       meals.unshift({
         id: Date.now().toString(),
@@ -1211,8 +1425,8 @@ Berikan JSON valid dengan field persis:
         const cleanKeyword = name.toLowerCase().replace(/\d+(?:[.,]\d+)?\s*(g|gr|gram|ml|butir|biji|sdm|porsi|potong|gelas|mangkok|ekor|scoop|bungkus|x)?/gi, '').trim() || name.toLowerCase();
         customFoods.unshift({
           id: 'custom-' + Date.now(),
-          cat: 'kakilima',
-          name: name + ' (Custom)',
+          cat: 'custom',
+          name: name.replace(/\s*\(Custom\)$/i, ''),
           keywords: [cleanKeyword, name.toLowerCase()],
           unit: 'porsi',
           baseQty: 1,
@@ -1228,18 +1442,18 @@ Berikan JSON valid dengan field persis:
       safeSet(LOG_PREFIX + activeDateStr, meals);
       form.reset();
       fiberInput.value = '0';
+      clearPhoto();
+      nameInput.setAttribute('required', 'required');
       matchBadge.classList.add('hidden');
       autocompleteList.classList.add('hidden');
       hideStatus();
-      nameInput.focus();
       render();
     });
 
     mealListEl.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-delete-id]');
       if (!btn) return;
-      const id = btn.getAttribute('data-delete-id');
-      meals = meals.filter((m) => m.id !== id);
+      meals = meals.filter((m) => m.id !== btn.getAttribute('data-delete-id'));
       safeSet(LOG_PREFIX + activeDateStr, meals);
       render();
     });
@@ -1253,12 +1467,10 @@ Berikan JSON valid dengan field persis:
     document.getElementById('back-today-btn').addEventListener('click', () => {
       activeDateStr = todayStr;
       meals = safeGet(LOG_PREFIX + activeDateStr, []);
+      dailyExtra = safeGet(DAILY_EXTRA_PREFIX + activeDateStr, { waterMl: 0, creatine: false });
       render();
     });
 
-    // ==========================================
-    // 8. HISTORY & BACKUP MODAL
-    // ==========================================
     function renderHistoryModal() {
       const days = [];
       const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
@@ -1269,10 +1481,7 @@ Berikan JSON valid dengan field persis:
       for (let i = 0; i < 7; i++) {
         const d = new Date();
         d.setDate(d.getDate() - i);
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        const dateKey = `${y}-${m}-${day}`;
+        const dateKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         const dayMeals = safeGet(LOG_PREFIX + dateKey, []);
         const cal = dayMeals.reduce((s, x) => s + x.calories, 0);
         const pro = dayMeals.reduce((s, x) => s + x.protein, 0);
@@ -1285,7 +1494,7 @@ Berikan JSON valid dengan field persis:
 
         days.push({
           dateKey,
-          label: i === 0 ? 'Hari Ini' : i === 1 ? 'Kemarin' : `${dayNames[d.getDay()]}, ${day}/${m}`,
+          label: i === 0 ? 'Hari Ini' : i === 1 ? 'Kemarin' : `${dayNames[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`,
           count: dayMeals.length,
           cal: Math.round(cal),
           pro: round1(pro)
@@ -1300,16 +1509,12 @@ Berikan JSON valid dengan field persis:
         const proHit = d.pro >= target.protein && d.count > 0;
         const isSelected = d.dateKey === activeDateStr;
         return `
-          <button
-            type="button"
-            data-history-date="${d.dateKey}"
-            class="w-full text-left bg-zinc-950 hover:bg-zinc-800/80 border ${isSelected ? 'border-emerald-500/60' : 'border-zinc-800'} rounded-xl px-3.5 py-2.5 transition-colors space-y-1.5"
-          >
+          <button type="button" data-history-date="${d.dateKey}" class="w-full text-left glass-subtle rounded-2xl px-3.5 py-2.5 transition-colors space-y-1.5 ${isSelected ? 'ring-1 ring-emerald-400/70' : ''}">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-zinc-100">${d.label} <span class="text-zinc-500 font-normal">(${d.count} item)</span></span>
-              <span class="text-xs font-medium ${proHit ? 'text-emerald-400' : 'text-zinc-300'}">${d.cal} kcal • ${d.pro}g P</span>
+              <span class="text-xs font-medium text-main">${d.label} <span class="text-dim font-normal">(${d.count} item)</span></span>
+              <span class="text-xs font-medium ${proHit ? 'text-emerald-400' : 'text-sub'}">${d.cal} kcal • ${d.pro}g P</span>
             </div>
-            <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 track-bar rounded-full overflow-hidden">
               <div class="h-full bg-emerald-400 rounded-full" style="width: ${calPct}%"></div>
             </div>
           </button>
@@ -1329,21 +1534,22 @@ Berikan JSON valid dengan field persis:
       if (!btn) return;
       activeDateStr = btn.getAttribute('data-history-date');
       meals = safeGet(LOG_PREFIX + activeDateStr, []);
+      dailyExtra = safeGet(DAILY_EXTRA_PREFIX + activeDateStr, { waterMl: 0, creatine: false });
       closeModal(historyModal);
       render();
     });
 
     document.getElementById('export-data-btn').addEventListener('click', () => {
       const logs = {};
+      const extras = {};
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k && k.startsWith(LOG_PREFIX)) {
-            logs[k] = safeGet(k, []);
-          }
+          if (k && k.startsWith(LOG_PREFIX)) logs[k] = safeGet(k, []);
+          if (k && k.startsWith(DAILY_EXTRA_PREFIX)) extras[k] = safeGet(k, {});
         }
       } catch {}
-      const payload = { version: 4, target, customFoods, logs };
+      const payload = { version: 4.2, target, customFoods, quickPins, logs, extras };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1362,22 +1568,22 @@ Berikan JSON valid dengan field persis:
       reader.onload = () => {
         try {
           const data = JSON.parse(String(reader.result));
-          if (data.target) {
-            target = data.target;
-            safeSet(TARGET_KEY, target);
-          }
-          if (Array.isArray(data.customFoods)) {
-            customFoods = data.customFoods;
-            safeSet(CUSTOM_DB_KEY, customFoods);
-          }
+          if (data.target) { target = data.target; safeSet(TARGET_KEY, target); }
+          if (Array.isArray(data.customFoods)) { customFoods = data.customFoods; safeSet(CUSTOM_DB_KEY, customFoods); }
+          if (Array.isArray(data.quickPins)) { quickPins = data.quickPins; safeSet(QUICK_PINS_KEY, quickPins); }
           if (data.logs && typeof data.logs === 'object') {
             for (const [k, v] of Object.entries(data.logs)) {
-              if (k.startsWith(LOG_PREFIX) && Array.isArray(v)) {
-                safeSet(k, v);
-              }
+              if (k.startsWith(LOG_PREFIX) && Array.isArray(v)) safeSet(k, v);
+            }
+          }
+          if (data.extras && typeof data.extras === 'object') {
+            for (const [k, v] of Object.entries(data.extras)) {
+              if (k.startsWith(DAILY_EXTRA_PREFIX) && v) safeSet(k, v);
             }
           }
           meals = safeGet(LOG_PREFIX + activeDateStr, []);
+          dailyExtra = safeGet(DAILY_EXTRA_PREFIX + activeDateStr, { waterMl: 0, creatine: false });
+          renderQuickAdd();
           renderHistoryModal();
           render();
           backupStatus.textContent = 'Backup berhasil di-restore!';
@@ -1391,47 +1597,66 @@ Berikan JSON valid dengan field persis:
     });
 
     // ==========================================
-    // 9. MODALS (DATABASE, TARGET, GEMINI KEY)
+    // 11. DATABASE MODAL (PIN FAVORIT & HAPUS CUSTOM)
     // ==========================================
-    function openModal(modalEl) {
-      modalEl.classList.remove('hidden');
-    }
-    function closeModal(modalEl) {
-      modalEl.classList.add('hidden');
-    }
+    function openModal(el) { el.classList.remove('hidden'); }
+    function closeModal(el) { el.classList.add('hidden'); }
 
     function renderDbList(filter = '') {
       const qWords = filter.trim().toLowerCase().split(' ').filter(Boolean);
       const items = getAllFoods().filter((item) => {
-        const catOk = activeDbCategory === 'all' || item.cat === activeDbCategory;
+        const catOk = activeDbCategory === 'all'
+          || (activeDbCategory === 'custom' ? item.isCustom : item.cat === activeDbCategory);
         if (!catOk) return false;
         if (qWords.length === 0) return true;
         const hay = (item.name + ' ' + item.keywords.join(' ')).toLowerCase();
         return qWords.every((w) => hay.includes(w));
       });
 
-      dbCountLabel.textContent = `${items.length} menu tersedia • Klik buat langsung isi form`;
+      dbCountLabel.textContent = `${items.length} menu • Klik buat isi form • ★ Quick Add`;
 
       if (items.length === 0) {
-        dbList.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">Gak ketemu di database lokal. Coba pakai "Pakai Gemini Chat (Gratis)" di form utama.</p>`;
+        dbList.innerHTML = `<p class="text-xs text-dim text-center py-6">${activeDbCategory === 'custom' ? 'Belum ada makanan custom yang lu simpan.' : 'Gak ketemu di database lokal. Coba foto atau pakai ✦ Gemini.'}</p>`;
         return;
       }
 
-      dbList.innerHTML = items.map((item) => `
-        <button
-          type="button"
-          data-db-pick="${item.id}"
-          class="w-full text-left bg-zinc-950/70 hover:bg-zinc-800/80 border border-zinc-800/80 rounded-xl px-3.5 py-2.5 transition-colors flex items-center justify-between gap-3"
-        >
-          <div class="min-w-0">
-            <p class="text-xs font-medium text-zinc-100 truncate">${escapeHtml(item.name)}</p>
-            <p class="text-[11px] text-zinc-400 mt-0.5">
-              Per ${item.baseQty} ${item.unit}: <span class="text-emerald-400">${item.cal} kcal</span> • P ${item.pro}g • K ${item.carb}g • L ${item.fat}g
-            </p>
+      dbList.innerHTML = items.map((item) => {
+        const isPinned = quickPins.some((p) => p.id === item.id);
+        return `
+          <div class="glass-subtle rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <button type="button" data-db-pick="${item.id}" class="flex-1 min-w-0 text-left">
+              <div class="flex items-center gap-1.5">
+                <p class="text-xs font-medium text-main truncate">${escapeHtml(item.name)}</p>
+                ${item.isCustom ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-sky-500/15 text-sky-400 shrink-0">Custom</span>' : ''}
+              </div>
+              <p class="text-[11px] text-sub mt-0.5">
+                Per ${item.baseQty} ${item.unit}: <span class="text-emerald-400 font-medium">${item.cal} kcal</span> • P ${item.pro}g • K ${item.carb}g • L ${item.fat}g
+              </p>
+            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                data-pin-id="${item.id}"
+                data-pin-qty="${item.baseQty}"
+                title="${isPinned ? 'Hapus dari Quick Add' : 'Pin ke Quick Add'}"
+                class="text-sm px-1.5 py-1 rounded-lg hover:bg-white/10 transition-colors ${isPinned ? 'text-amber-400' : 'text-dim'}"
+              >
+                ${isPinned ? '★' : '☆'}
+              </button>
+              ${item.isCustom ? `
+                <button
+                  type="button"
+                  data-del-custom="${item.id}"
+                  title="Hapus item custom ini"
+                  class="text-[11px] text-rose-400 hover:bg-rose-500/15 px-2 py-1 rounded-lg transition-colors"
+                >
+                  Hapus
+                </button>
+              ` : ''}
+            </div>
           </div>
-          <span class="text-[11px] text-zinc-400 shrink-0">+ Pakai</span>
-        </button>
-      `).join('');
+        `;
+      }).join('');
     }
 
     document.getElementById('db-category-tabs').addEventListener('click', (e) => {
@@ -1440,9 +1665,7 @@ Berikan JSON valid dengan field persis:
       activeDbCategory = btn.getAttribute('data-cat');
       document.querySelectorAll('.cat-tab').forEach((tab) => {
         const isActive = tab.getAttribute('data-cat') === activeDbCategory;
-        tab.className = isActive
-          ? 'cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white text-zinc-950'
-          : 'cat-tab text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700';
+        tab.className = `cat-tab text-[11px] font-medium px-2.5 py-1 rounded-xl ${isActive ? 'cat-tab-active' : 'cat-tab-idle'}`;
       });
       renderDbList(dbSearch.value);
     });
@@ -1457,9 +1680,34 @@ Berikan JSON valid dengan field persis:
     dbSearch.addEventListener('input', () => renderDbList(dbSearch.value));
 
     dbList.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-db-pick]');
-      if (!btn) return;
-      const item = getAllFoods().find((f) => f.id === btn.getAttribute('data-db-pick'));
+      const delBtn = e.target.closest('[data-del-custom]');
+      if (delBtn) {
+        const id = delBtn.getAttribute('data-del-custom');
+        customFoods = customFoods.filter((f) => f.id !== id);
+        quickPins = quickPins.filter((p) => p.id !== id);
+        safeSet(CUSTOM_DB_KEY, customFoods);
+        safeSet(QUICK_PINS_KEY, quickPins);
+        renderQuickAdd();
+        renderDbList(dbSearch.value);
+        return;
+      }
+
+      const pinBtn = e.target.closest('[data-pin-id]');
+      if (pinBtn) {
+        const id = pinBtn.getAttribute('data-pin-id');
+        const qty = parseFloat(pinBtn.getAttribute('data-pin-qty')) || 1;
+        const idx = quickPins.findIndex((p) => p.id === id);
+        if (idx >= 0) quickPins.splice(idx, 1);
+        else quickPins.push({ id, qty });
+        safeSet(QUICK_PINS_KEY, quickPins);
+        renderQuickAdd();
+        renderDbList(dbSearch.value);
+        return;
+      }
+
+      const pickBtn = e.target.closest('[data-db-pick]');
+      if (!pickBtn) return;
+      const item = getAllFoods().find((f) => f.id === pickBtn.getAttribute('data-db-pick'));
       if (!item) return;
 
       nameInput.value = `${item.baseQty} ${item.unit} ${item.name}`;
@@ -1471,6 +1719,7 @@ Berikan JSON valid dengan field persis:
       nameInput.focus();
     });
 
+    // Target Modal
     document.getElementById('open-target-btn').addEventListener('click', () => {
       document.getElementById('target-cal').value = target.calories;
       document.getElementById('target-pro').value = target.protein;
@@ -1492,6 +1741,7 @@ Berikan JSON valid dengan field persis:
       render();
     });
 
+    // Gemini Modal
     document.getElementById('open-gemini-btn').addEventListener('click', () => {
       geminiKeyInput.value = geminiKey;
       geminiModelSelect.value = geminiModel;
@@ -1509,16 +1759,14 @@ Berikan JSON valid dengan field persis:
       } catch {}
       closeModal(geminiModal);
       render();
-      if (geminiKey && nameInput.value.trim()) {
+      if (geminiKey && (nameInput.value.trim() || attachedPhoto)) {
         estimateWithGemini();
       }
     });
     document.getElementById('clear-gemini-key-btn').addEventListener('click', () => {
       geminiKey = '';
       geminiKeyInput.value = '';
-      try {
-        localStorage.removeItem(GEMINI_KEY_STORAGE);
-      } catch {}
+      try { localStorage.removeItem(GEMINI_KEY_STORAGE); } catch {}
       closeModal(geminiModal);
       render();
     });
@@ -1529,6 +1777,7 @@ Berikan JSON valid dengan field persis:
       });
     });
 
+    applyTheme(themeChoice);
     renderQuickAdd();
     render();
 

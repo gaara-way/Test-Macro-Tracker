@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M18 42V22h6l8 12 8-12h6v20h-6V31l-8 11-8-11v11h-6z' fill='%2334d399'/%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Kalori &amp; Protein Tracker — v4.3</title>
+  <title>Kalori &amp; Protein Tracker — v4.6</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -167,15 +167,35 @@
     .cat-tab-idle:hover {
       background: var(--chip-hover);
     }
+
+    /* Safe Area for iPhone Notch / Dynamic Island & Android Punch-hole / Gesture Bar */
+    .app-shell {
+      padding-top: calc(max(env(safe-area-inset-top, 0px), 12px) + 1.15rem);
+      padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 12px) + 1.75rem);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 1rem);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 1rem);
+    }
+    @media (min-width: 640px) {
+      .app-shell {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+      }
+    }
+    .modal-backdrop {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 1rem);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 1rem);
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased">
-  <main class="max-w-xl mx-auto px-4 py-6 sm:py-10 space-y-4">
+  <main class="app-shell max-w-xl mx-auto space-y-4">
     <!-- Header -->
-    <header class="space-y-3">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <p class="text-[11px] font-medium uppercase tracking-widest text-dim">v4.5 • Multi-User Dinamis</p>
+    <header class="space-y-3.5 pt-1">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <p class="text-[11px] font-medium uppercase tracking-widest text-dim">v4.6 • Safe Area + Multi-User</p>
           <h1 class="text-2xl font-semibold tracking-tight text-main mt-0.5">Kalori &amp; Protein</h1>
         </div>
 
@@ -189,7 +209,7 @@
 
       <!-- Profile Switcher (Multi-User) -->
       <div class="flex items-center justify-between gap-2">
-        <div id="profile-tabs" class="glass-subtle rounded-full p-0.5 inline-flex items-center gap-0.5 flex-wrap max-w-full" role="tablist" aria-label="Pilih profil user"></div>
+        <div id="profile-tabs" class="glass-subtle rounded-full p-0.5 inline-flex items-center gap-0.5 overflow-x-auto max-w-full min-w-0" style="-webkit-overflow-scrolling: touch; scrollbar-width: none;" role="tablist" aria-label="Pilih profil user"></div>
         <button id="open-profiles-btn" type="button" title="Kelola atau ubah nama profil" class="glass-chip shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full">✎ Kelola</button>
       </div>
 

@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M18 42V22h6l8 12 8-12h6v20h-6V31l-8 11-8-11v11h-6z' fill='%2334d399'/%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Kalori &amp; Protein Tracker — v5.1.1</title>
+  <title>Kalori &amp; Protein Tracker — v5.2</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,17 +24,17 @@
       --orb-3: rgba(139, 92, 246, 0.34);
       --orb-4: rgba(244, 114, 182, 0.22);
       --glass-sheen-top: rgba(255, 255, 255, 0.16);
-      --glass-sheen-mid: rgba(20, 28, 42, 0.44);
-      --glass-sheen-bot: rgba(255, 255, 255, 0.09);
+      --glass-sheen-mid: rgba(255, 255, 255, 0.075);
+      --glass-sheen-bot: rgba(255, 255, 255, 0.04);
       --glass-subtle-top: rgba(255, 255, 255, 0.11);
-      --glass-subtle-bot: rgba(22, 30, 46, 0.38);
-      --glass-bg-strong: rgba(16, 22, 34, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.20);
-      --glass-border-soft: rgba(255, 255, 255, 0.14);
-      --glass-highlight-top: rgba(255, 255, 255, 0.42);
-      --glass-highlight-bot: rgba(255, 255, 255, 0.08);
-      --glass-highlight-side: rgba(255, 255, 255, 0.16);
-      --glass-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.62), 0 2px 10px rgba(0, 0, 0, 0.28);
+      --glass-subtle-bot: rgba(255, 255, 255, 0.055);
+      --glass-bg-strong: rgba(16, 22, 34, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.26);
+      --glass-border-soft: rgba(255, 255, 255, 0.17);
+      --glass-highlight-top: rgba(255, 255, 255, 0.54);
+      --glass-highlight-bot: rgba(255, 255, 255, 0.12);
+      --glass-highlight-side: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.52), 0 2px 12px rgba(0, 0, 0, 0.22);
       --input-bg: rgba(8, 12, 22, 0.44);
       --input-border: rgba(255, 255, 255, 0.18);
       --text-primary: #f5f7fa;
@@ -57,17 +57,17 @@
       --orb-3: rgba(167, 139, 250, 0.34);
       --orb-4: rgba(251, 146, 190, 0.28);
       --glass-sheen-top: rgba(255, 255, 255, 0.72);
-      --glass-sheen-mid: rgba(255, 255, 255, 0.56);
-      --glass-sheen-bot: rgba(255, 255, 255, 0.54);
-      --glass-subtle-top: rgba(255, 255, 255, 0.60);
-      --glass-subtle-bot: rgba(255, 255, 255, 0.50);
-      --glass-bg-strong: rgba(255, 255, 255, 0.74);
-      --glass-border: rgba(255, 255, 255, 0.88);
-      --glass-border-soft: rgba(255, 255, 255, 0.72);
-      --glass-highlight-top: rgba(255, 255, 255, 1);
-      --glass-highlight-bot: rgba(255, 255, 255, 0.48);
-      --glass-highlight-side: rgba(255, 255, 255, 0.72);
-      --glass-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.05);
+      --glass-sheen-mid: rgba(255, 255, 255, 0.26);
+      --glass-sheen-bot: rgba(255, 255, 255, 0.18);
+      --glass-subtle-top: rgba(255, 255, 255, 0.34);
+      --glass-subtle-bot: rgba(255, 255, 255, 0.20);
+      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.62);
+      --glass-border-soft: rgba(255, 255, 255, 0.46);
+      --glass-highlight-top: rgba(255, 255, 255, 0.92);
+      --glass-highlight-bot: rgba(255, 255, 255, 0.36);
+      --glass-highlight-side: rgba(255, 255, 255, 0.56);
+      --glass-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.16), 0 2px 10px rgba(15, 23, 42, 0.06);
       --input-bg: rgba(255, 255, 255, 0.50);
       --input-border: rgba(15, 23, 42, 0.10);
       --text-primary: #0b1220;
@@ -99,9 +99,13 @@
       z-index: -1;
       overflow: hidden;
       pointer-events: none;
-      background: var(--bg-base);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 95% 75% at 15% 15%, var(--orb-1), transparent 65%),
+        radial-gradient(ellipse 95% 80% at 85% 85%, var(--orb-2), transparent 65%),
+        radial-gradient(ellipse 80% 60% at 50% 50%, var(--orb-3, rgba(99, 102, 241, 0.18)), transparent 70%);
       contain: strict;
-      transition: background-color 0.35s ease;
+      transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ambient-orb {
       position: absolute;
@@ -110,20 +114,20 @@
       opacity: 0.92;
     }
     .orb-1 {
-      width: 68vmax;
-      height: 68vmax;
-      top: -22vmax;
-      left: -18vmax;
-      background: radial-gradient(circle, var(--orb-1) 0%, rgba(16, 185, 129, 0.14) 38%, transparent 72%);
-      animation: liquidFloat1 18s ease-in-out infinite alternate;
+      width: 115vmax;
+      height: 95vmax;
+      top: -32vmax;
+      left: -30vmax;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 62%);
+      animation: liquidFloat1 20s ease-in-out infinite alternate;
     }
     .orb-2 {
-      width: 62vmax;
-      height: 62vmax;
-      top: -12vmax;
-      right: -20vmax;
-      background: radial-gradient(circle, var(--orb-2) 0%, rgba(56, 189, 248, 0.14) 38%, transparent 72%);
-      animation: liquidFloat2 22s ease-in-out infinite alternate;
+      width: 115vmax;
+      height: 95vmax;
+      bottom: -34vmax;
+      right: -30vmax;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 62%);
+      animation: liquidFloat2 24s ease-in-out infinite alternate;
     }
     .orb-3 {
       width: 72vmax;
@@ -177,10 +181,10 @@
       position: relative;
       background-color: var(--glass-sheen-mid);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(10px) saturate(130%);
-      -webkit-backdrop-filter: blur(10px) saturate(130%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       box-shadow:
-        inset 0 1.2px 0 0 var(--glass-highlight-top),
+        inset 0 1.25px 0 0 var(--glass-highlight-top),
         inset 1px 0 0 0 var(--glass-highlight-side),
         inset 0 -1px 0 0 var(--glass-highlight-bot),
         var(--glass-shadow);
@@ -189,10 +193,12 @@
     .glass-subtle {
       background-color: var(--glass-subtle-bot);
       border: 1px solid var(--glass-border-soft);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
       box-shadow:
         inset 0 1px 0 0 var(--glass-highlight-top),
-        inset 0 -0.5px 0 0 var(--glass-highlight-bot),
-        0 6px 18px -12px rgba(0, 0, 0, 0.24);
+        inset 0 -0.75px 0 0 var(--glass-highlight-bot),
+        0 8px 20px -12px rgba(0, 0, 0, 0.18);
     }
 
     .glass-dropdown {
@@ -227,7 +233,7 @@
       border: 1px solid var(--input-border);
       color: var(--text-primary);
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
-      transition: border-color 0.18s ease, background-color 0.2s ease, box-shadow 0.18s ease;
+      transition: border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     html[data-theme="light"] .glass-input {
       box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
@@ -297,8 +303,8 @@
     .app-shell {
       padding-top: calc(max(env(safe-area-inset-top, 0px), 12px) + 1.15rem);
       padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 12px) + 1.75rem);
-      padding-left: calc(env(safe-area-inset-left, 0px) + 1rem);
-      padding-right: calc(env(safe-area-inset-right, 0px) + 1rem);
+      padding-left: calc(max(env(safe-area-inset-left, 0px), 10px) + 0.9rem);
+      padding-right: calc(max(env(safe-area-inset-right, 0px), 10px) + 0.9rem);
     }
     @media (min-width: 640px) {
       .app-shell {
@@ -319,19 +325,73 @@
     .accent-btn { border-radius: 9999px !important; }
 
     /* Sliding Theme Switcher Pill (120Hz GPU transform) */
+    /* v5.2-r4: Compact Language Switcher (ID | EN) */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      gap: 2px;
+      border-radius: 9999px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 9999px;
+      color: var(--text-dim);
+      background: transparent;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .lang-btn.is-active {
+      background: rgba(10, 132, 255, 0.2);
+      color: #0a84ff;
+    }
+    html[data-theme="dark"] .lang-btn.is-active {
+      background: rgba(10, 132, 255, 0.28);
+      color: #60a5fa;
+    }
+    /* v5.2-r6: Sleek Symmetric 4-col Apple-dock Nav Chips */
+    .nav-dock-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 14px;
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1.15;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-dock-btn .nav-label {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .theme-switcher {
       position: relative;
       display: inline-grid;
-      grid-template-columns: repeat(3, 2rem);
-      padding: 0.25rem;
-      gap: 0.125rem;
+      grid-template-columns: repeat(3, 26px);
+      padding: 3px;
+      gap: 2px;
     }
     .theme-thumb {
       position: absolute;
-      top: 0.25rem;
-      left: 0.25rem;
-      width: 2rem;
-      height: 2rem;
+      top: 3px;
+      left: 3px;
+      width: 26px;
+      height: 26px;
       border-radius: 9999px;
       background: var(--accent-btn-bg);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 4px 12px -4px rgba(0, 0, 0, 0.36);
@@ -366,11 +426,16 @@
       width: 44px;
       height: 26px;
       border-radius: 9999px;
-      background: var(--track-bg);
-      border: 1px solid var(--glass-border-soft);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.34), inset 0 -1px 2px rgba(0, 0, 0, 0.12);
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
+      transition: background 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
+    }
+    html[data-theme="light"] .ios-switch {
+      background: rgba(255, 255, 255, 0.48);
+      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.9), inset 0 -1px 2px rgba(15, 23, 42, 0.08);
     }
     .ios-switch::after {
       content: "";
@@ -400,7 +465,7 @@
       transform: translate3d(14px, 0, 0);
     }
 
-    /* Animated Liquid Water Fill (GPU scaleY from bottom to top) */
+    /* Fluid Liquid Glass Water Fill (rising scaleY + gentle drifting SVG wave crest!) */
     .water-card {
       position: relative;
       overflow: hidden;
@@ -412,14 +477,48 @@
       pointer-events: none;
       transform-origin: bottom center;
       transform: scaleY(0);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.34) 0%, rgba(14, 165, 233, 0.24) 60%, rgba(2, 132, 199, 0.28) 100%);
-      border-top: 1.5px solid rgba(125, 211, 252, 0.68);
-      transition: transform 0.68s cubic-bezier(0.22, 1.18, 0.36, 1);
-      will-change: transform;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.42) 0%, rgba(14, 165, 233, 0.28) 52%, rgba(2, 132, 199, 0.38) 100%);
+      box-shadow: inset 0 2px 10px rgba(186, 230, 253, 0.55);
+      transition: transform 0.72s cubic-bezier(0.22, 1.15, 0.36, 1);
+    }
+    .water-wave-svg {
+      position: absolute;
+      top: -11px;
+      left: 0;
+      width: 200%;
+      height: 14px;
+      fill: rgba(56, 189, 248, 0.45);
+      animation: waterWaveDrift 4.6s linear infinite;
+    }
+    @keyframes waterWaveDrift {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
     html[data-theme="light"] .water-liquid {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.28) 0%, rgba(14, 165, 233, 0.18) 100%);
-      border-top-color: rgba(14, 165, 233, 0.55);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.34) 0%, rgba(14, 165, 233, 0.20) 58%, rgba(2, 132, 199, 0.26) 100%);
+      box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.65);
+    }
+    html[data-theme="light"] .water-wave-svg {
+      fill: rgba(56, 189, 248, 0.38);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .water-wave-svg { animation: none !important; }
+    }
+
+    /* Apple Liquid Glass Progress Bars (Calorie & Protein) */
+    .glass-bar-cal {
+      background: linear-gradient(180deg, #6ee7b7 0%, #10b981 55%, #059669 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 0 10px rgba(16, 185, 129, 0.42);
+    }
+    .glass-bar-pro {
+      background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 55%, #0284c7 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 0 10px rgba(14, 165, 233, 0.42);
+    }
+    .glass-bar-track {
+      height: 10px;
+      background-color: var(--track-bg);
+      box-shadow: inset 0 1px 2.5px rgba(0, 0, 0, 0.16);
+      border: 1px solid var(--glass-border-soft);
     }
 
     /* Unified Creatine Dose Segmented Pill (styled like Theme Switcher!) */
@@ -427,6 +526,9 @@
       position: relative;
       display: flex;
       align-items: center;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
       padding: 0.2rem;
       border-radius: 9999px;
       background-color: var(--track-bg);
@@ -439,11 +541,17 @@
       bottom: 0.2rem;
       left: 0;
       border-radius: 9999px;
-      background: var(--accent-btn-bg);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 8px -3px rgba(0, 0, 0, 0.3);
-      transition: transform 0.38s cubic-bezier(0.32, 1.32, 0.48, 1), width 0.32s cubic-bezier(0.32, 1.25, 0.48, 1), opacity 0.2s ease;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 10px -4px rgba(0, 0, 0, 0.26);
+      transition: transform 0.34s cubic-bezier(0.32, 1.28, 0.48, 1), width 0.28s cubic-bezier(0.32, 1.2, 0.48, 1), opacity 0.2s ease;
       pointer-events: none;
       z-index: 0;
+    }
+    html[data-theme="light"] .dose-thumb {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 12px -4px rgba(15, 23, 42, 0.16);
     }
     .dose-opt-btn {
       position: relative;
@@ -459,7 +567,7 @@
       transition: color 0.25s ease, transform 0.2s ease;
     }
     .dose-opt-btn:active { transform: scale(0.9); }
-    .dose-opt-btn.is-active { color: var(--accent-btn-text); }
+    .dose-opt-btn.is-active { color: var(--text-primary); font-weight: 600; }
     .dose-custom-input {
       position: relative;
       z-index: 1;
@@ -500,23 +608,38 @@
     }
     .gram-pill:active { transform: scale(0.9); }
 
-    /* Ultra-Smooth Slow Light <-> Dark Theme Crossfade (0.85s, zero flicker) */
-    html, body, .ambient-bg, .glass-card, .glass-subtle, .glass-chip, .glass-input, .glass-modal, .track-bar {
+    /* Ultra-Smooth Unified Light <-> Dark Theme Crossfade (0.5s, zero glitch) */
+    html, body, .ambient-bg, .glass-card, .glass-subtle, .glass-chip, .glass-input, .glass-modal, .track-bar, .lang-btn {
       transition-property: background-color, border-color, color;
-      transition-duration: 0.85s;
+      transition-duration: 0.5s;
       transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     }
     .glass-chip {
-      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* Brief crisp theme veil prevents dark/light text mismatch */
+    /* When switching themes under the GPU veil, snap internal surfaces cleanly so zero mismatch occurs */
+    html.theme-snapping,
+    html.theme-snapping body,
+    html.theme-snapping .ambient-bg,
+    html.theme-snapping .glass-card,
+    html.theme-snapping .glass-subtle,
+    html.theme-snapping .glass-chip,
+    html.theme-snapping .glass-input,
+    html.theme-snapping .glass-modal,
+    html.theme-snapping .track-bar,
+    html.theme-snapping .lang-btn,
+    html.theme-snapping .ambient-orb {
+      transition: none !important;
+    }
+    /* GPU-only opacity veil prevents snapping radial-gradient orbs & dark/light flicker */
     .theme-veil {
       position: fixed;
       inset: 0;
       z-index: 9999;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.2s ease;
+      will-change: opacity;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Dynamic Sliding Pill for Profile Switcher */
@@ -574,7 +697,8 @@
       animation: modalBloomIn 0.4s cubic-bezier(0.22, 1.22, 0.36, 1) both;
       will-change: transform, opacity;
     }
-    #foto-menu-popover:not(.hidden) {
+    #foto-menu-popover:not(.hidden),
+    #header-menu-popover:not(.hidden) {
       transform-origin: top right;
       animation: popoverBloomIn 0.26s cubic-bezier(0.22, 1.28, 0.36, 1) both;
     }
@@ -599,175 +723,214 @@
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
   </div>
-  <main class="app-shell max-w-xl mx-auto space-y-4">
-    <!-- Header -->
-    <header class="space-y-3.5 pt-1">
-      <div class="flex items-center justify-between gap-3 flex-nowrap">
-        <div class="min-w-0">
-          <button id="open-changelog-btn" type="button" title="Lihat log perubahan versi" class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-dim hover:text-main glass-chip px-2.5 py-0.5 rounded-full transition-colors"><span>v5.1.1</span><span class="opacity-50">•</span><span>Log</span></button>
-          <h1 class="apple-title text-[26px] sm:text-[34px] font-bold text-main mt-0.5 truncate">Kalori &amp; Protein</h1>
+  <main class="app-shell max-w-xl mx-auto space-y-5">
+    <!-- Header (Minimalist Apple Liquid Glass Hero — Clean Title + Top-Right Glass Menu) -->
+    <header class="pt-4 pb-1 space-y-4">
+      <div class="flex items-start justify-between gap-4 relative">
+        <div class="min-w-0 flex-1">
+          <h1 id="app-main-title" data-i18n="app_title" class="apple-title text-[36px] sm:text-[42px] font-bold text-main tracking-[-0.035em] leading-[1.06]">Kalori &amp; Protein</h1>
+          <div class="mt-2 flex items-center gap-2 text-[13px] text-sub">
+            <button id="open-changelog-btn" type="button" title="Lihat log perubahan versi" class="inline-flex items-center gap-1.5 font-medium text-sub hover:text-main transition-colors">
+              <span>v5.2</span>
+              <span class="opacity-45">•</span>
+              <span data-i18n="log_pill">Log</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Theme Switcher Icons (Sun / Moon / Mobile Device) with Sliding Thumb -->
-        <div class="glass-subtle rounded-full theme-switcher shrink-0" role="group" aria-label="Pilih tema tampilan">
-          <span id="theme-sliding-thumb" class="theme-thumb" aria-hidden="true"></span>
-          <button type="button" data-theme-choice="light" title="Mode Terang" aria-label="Mode Terang" class="theme-btn w-8 h-8 inline-flex items-center justify-center rounded-full">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        <!-- Single Circular Frosted Menu Button (exact reference layout) -->
+        <div class="relative shrink-0 mt-1">
+          <button
+            id="header-menu-btn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Menu tema, bahasa & profil"
+            title="Tema, Bahasa & Profil"
+            class="glass-subtle w-10 h-10 rounded-full inline-flex items-center justify-center text-main active:scale-95 transition-transform"
+          >
+            <svg class="w-4 h-4 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 8h14"></path>
+              <path d="M5 12h10"></path>
+              <path d="M5 16h14"></path>
             </svg>
           </button>
-          <button type="button" data-theme-choice="dark" title="Mode Gelap" aria-label="Mode Gelap" class="theme-btn w-8 h-8 inline-flex items-center justify-center rounded-full transition-all">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </button>
-          <button type="button" data-theme-choice="system" title="Ikuti Preferensi Device" aria-label="Ikuti Preferensi Device" class="theme-btn w-8 h-8 inline-flex items-center justify-center rounded-full transition-all">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="6" y="2" width="12" height="20" rx="3" ry="3"></rect>
-              <line x1="12" y1="18" x2="12.01" y2="18"></line>
-            </svg>
-          </button>
+
+          <!-- Clean Popover Menu: Theme Switcher + Language + Profiles -->
+          <div
+            id="header-menu-popover"
+            class="hidden absolute right-0 mt-2.5 w-[272px] glass-modal rounded-[24px] p-3.5 z-40 space-y-3.5 shadow-2xl"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-dim">Tema</span>
+              <div class="glass-subtle rounded-full theme-switcher shrink-0" role="group" aria-label="Pilih tema tampilan">
+                <span id="theme-sliding-thumb" class="theme-thumb" aria-hidden="true"></span>
+                <button type="button" data-theme-choice="light" title="Mode Terang" aria-label="Mode Terang" class="theme-btn w-[26px] h-[26px] inline-flex items-center justify-center rounded-full">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41"></path>
+                  </svg>
+                </button>
+                <button type="button" data-theme-choice="dark" title="Mode Gelap" aria-label="Mode Gelap" class="theme-btn w-[26px] h-[26px] inline-flex items-center justify-center rounded-full">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                  </svg>
+                </button>
+                <button type="button" data-theme-choice="custom" title="Pilih Warna Tema Kustom" aria-label="Pilih Warna Tema Kustom" class="theme-btn w-[26px] h-[26px] inline-flex items-center justify-center rounded-full">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="9.2" cy="9.5" r="1.15" fill="currentColor" stroke="none"></circle>
+                    <circle cx="14.6" cy="9.2" r="1.15" fill="currentColor" stroke="none"></circle>
+                    <circle cx="15.8" cy="13.8" r="1.15" fill="currentColor" stroke="none"></circle>
+                    <circle cx="10.2" cy="14.9" r="1.15" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-white/10">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-dim">Bahasa</span>
+              <div id="lang-switcher" class="glass-subtle lang-switcher" role="group" aria-label="Pilih bahasa / Language">
+                <button type="button" data-lang-choice="id" class="lang-btn is-active" title="Bahasa Indonesia">ID</button>
+                <button type="button" data-lang-choice="en" class="lang-btn" title="English">EN</button>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-2.5 border-t border-white/10">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-dim">Profil</span>
+                <button id="open-profiles-btn" type="button" title="Kelola atau ubah nama profil" class="glass-chip shrink-0 inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full">
+                  <svg class="w-3 h-3 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <circle cx="9" cy="7" r="2.2" fill="currentColor" fill-opacity="0.18"></circle>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                    <circle cx="15" cy="17" r="2.2" fill="currentColor" fill-opacity="0.18"></circle>
+                  </svg>
+                  <span data-i18n="manage_btn">Kelola</span>
+                </button>
+              </div>
+              <div id="profile-tabs" class="glass-subtle rounded-full profile-tabs-wrap overflow-x-auto max-w-full min-w-0" style="-webkit-overflow-scrolling: touch; scrollbar-width: none;" role="tablist" aria-label="Pilih profil user"></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Profile Switcher (Multi-User) -->
-      <div class="flex items-center justify-between gap-2">
-        <div id="profile-tabs" class="glass-subtle rounded-full profile-tabs-wrap overflow-x-auto max-w-full min-w-0" style="-webkit-overflow-scrolling: touch; scrollbar-width: none;" role="tablist" aria-label="Pilih profil user"></div>
-        <button id="open-profiles-btn" type="button" title="Kelola atau ubah nama profil" class="glass-chip shrink-0 inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full">
-          <svg class="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <circle cx="9" cy="7" r="2.2" fill="currentColor" fill-opacity="0.18"></circle>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-            <circle cx="15" cy="17" r="2.2" fill="currentColor" fill-opacity="0.18"></circle>
-          </svg>
-          <span>Kelola</span>
+      <!-- Nav Actions (Spacious 4-col Apple-Dock Glass Row) -->
+      <nav class="grid grid-cols-4 gap-2 pt-1" aria-label="Menu utama">
+        <button id="open-history-btn" type="button" class="glass-chip nav-dock-btn">
+          <svg class="w-4 h-4 opacity-85 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span class="nav-label" data-i18n="nav_history">Riwayat</span>
         </button>
-      </div>
-
-      <!-- Nav Actions -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button id="open-history-btn" type="button" class="glass-chip text-xs font-medium px-3.5 py-1.5 rounded-full">Riwayat</button>
-        <button id="open-db-btn" type="button" class="glass-chip text-xs font-medium px-3.5 py-1.5 rounded-full">Database</button>
-        <button id="open-target-btn" type="button" class="glass-chip text-xs font-medium px-3.5 py-1.5 rounded-full">Target</button>
-        <button id="open-gemini-btn" type="button" class="glass-chip inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-full">
-          <span id="gemini-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
-          Gemini AI
+        <button id="open-db-btn" type="button" class="glass-chip nav-dock-btn">
+          <svg class="w-4 h-4 opacity-85 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/><path d="M4 11.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+          <span class="nav-label" data-i18n="nav_db">Database</span>
         </button>
-      </div>
+        <button id="open-target-btn" type="button" class="glass-chip nav-dock-btn">
+          <svg class="w-4 h-4 opacity-85 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+          <span class="nav-label" data-i18n="nav_target">Target</span>
+        </button>
+        <button id="open-gemini-btn" type="button" class="glass-chip nav-dock-btn relative">
+          <span id="gemini-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-500 absolute top-1.5 right-2"></span>
+          <svg class="w-4 h-4 opacity-90 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/></svg>
+          <span class="nav-label" data-i18n="nav_ai">Gemini AI</span>
+        </button>
+      </nav>
     </header>
 
     <!-- Active Date Banner (shown when viewing past date) -->
     <div id="date-banner" class="hidden items-center justify-between glass-subtle border-sky-400/30 rounded-2xl px-3.5 py-2 text-xs text-sky-400">
       <span id="date-banner-label">Melihat log tanggal lain</span>
-      <button id="back-today-btn" type="button" class="font-medium underline hover:opacity-80">Kembali ke Hari Ini</button>
+      <button id="back-today-btn" type="button" data-i18n="back_today" class="font-medium underline hover:opacity-80">Kembali ke Hari Ini</button>
     </div>
 
     <!-- Summary Progress Cards -->
-    <section class="space-y-2.5">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <!-- Kalori Card -->
-        <div class="glass-card rounded-3xl p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-sub">Kalori</span>
-            <span id="cal-remaining" class="text-xs font-medium text-emerald-500">Sisa 2000 kcal</span>
+    <section class="space-y-3.5">
+      <!-- Iconic Apple Liquid Glass Overview Card with Live 7-Day Area Chart -->
+      <div class="glass-card rounded-[28px] p-4 sm:p-5 space-y-3.5 overflow-hidden">
+        <div class="flex items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-sub">
+            <svg class="w-3.5 h-3.5 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="4" y="13" width="3.5" height="7" rx="1.2"></rect>
+              <rect x="10.25" y="8" width="3.5" height="12" rx="1.2"></rect>
+              <rect x="16.5" y="4" width="3.5" height="16" rx="1.2"></rect>
+            </svg>
+            <span data-i18n="lbl_overview">Ringkasan</span>
           </div>
-          <div class="flex items-baseline gap-1.5">
-            <span id="cal-total" class="text-2xl font-semibold tracking-tight text-main">0</span>
-            <span id="cal-target-label" class="text-xs text-dim">/ 2000 kcal</span>
+          <span id="cal-remaining" class="text-xs font-medium text-emerald-500">Sisa 2000 kcal</span>
+        </div>
+
+        <div class="flex items-end justify-between gap-3">
+          <div class="min-w-0 shrink-0 pb-1">
+            <div id="cal-total" class="apple-title text-[38px] sm:text-[42px] font-bold tracking-[-0.03em] leading-none text-main">0</div>
+            <p class="mt-1 text-xs text-sub">
+              <span data-i18n="lbl_calories">Kalori</span>
+              <span id="cal-target-label" class="text-dim"> / 2000 kcal</span>
+            </p>
           </div>
-          <div class="w-full h-2 track-bar rounded-full overflow-hidden">
-            <div id="cal-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <!-- Live 7-Day Smooth SVG Area Spline Chart (no external libs) -->
+          <div class="flex-1 min-w-0 max-w-[230px] h-[76px] sm:h-[84px]">
+            <svg id="overview-trend-svg" class="w-full h-full overflow-visible" viewBox="0 0 220 76" preserveAspectRatio="none" aria-label="Grafik tren kalori 7 hari">
+              <defs>
+                <linearGradient id="overviewAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(96, 165, 250, 0.52)" />
+                  <stop offset="100%" stop-color="rgba(96, 165, 250, 0.0)" />
+                </linearGradient>
+              </defs>
+              <path id="overview-area-path" d="M 0,68 L 220,68 L 220,76 L 0,76 Z" fill="url(#overviewAreaGrad)"></path>
+              <path id="overview-line-path" d="M 0,68 L 220,68" fill="none" stroke="rgba(255,255,255,0.86)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle id="overview-dot-today" cx="220" cy="68" r="3.5" fill="#ffffff" stroke="rgba(56,189,248,0.9)" stroke-width="2"></circle>
+            </svg>
           </div>
         </div>
 
-        <!-- Protein Card -->
-        <div class="glass-card rounded-3xl p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-sub">Protein</span>
-            <span id="pro-remaining" class="text-xs font-medium text-sky-500">Sisa 90 g</span>
+        <div class="w-full glass-bar-track rounded-full overflow-hidden p-[1px]">
+          <div id="cal-bar" class="h-full glass-bar-cal rounded-full" style="width: 0%"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-1 border-t border-white/10">
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-medium text-main">
+                Protein
+                <span id="pro-total" class="font-semibold ml-1">0</span><span id="pro-target-label" class="text-dim font-normal"> / 90 g</span>
+              </span>
+              <span id="pro-remaining" class="text-[11px] font-medium text-sky-500">Sisa 90 g</span>
+            </div>
+            <div class="w-full glass-bar-track rounded-full overflow-hidden p-[1px]">
+              <div id="pro-bar" class="h-full glass-bar-pro rounded-full" style="width: 0%"></div>
+            </div>
           </div>
-          <div class="flex items-baseline gap-1.5">
-            <span id="pro-total" class="text-2xl font-semibold tracking-tight text-main">0</span>
-            <span id="pro-target-label" class="text-xs text-dim">/ 90 g</span>
-          </div>
-          <div class="w-full h-2 track-bar rounded-full overflow-hidden">
-            <div id="pro-bar" class="h-full bg-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
+          <button id="overview-history-btn" type="button" title="Lihat grafik & riwayat lengkap" aria-label="Lihat riwayat lengkap" class="glass-chip w-9 h-9 rounded-full inline-flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17l5.5-5.5 4 4L20 9"></path>
+              <path d="M15 9h5v5"></path>
+            </svg>
+          </button>
         </div>
       </div>
 
       <!-- Secondary Macros Row -->
       <div class="grid grid-cols-3 gap-2">
         <div class="glass-subtle rounded-2xl px-3.5 py-2.5">
-          <p class="text-[11px] text-dim">Karbohidrat</p>
+          <p class="text-[11px] text-dim" data-i18n="lbl_carbs_full">Karbohidrat</p>
           <p class="text-sm font-semibold text-main mt-0.5">
             <span id="carb-total">0</span><span id="carb-target-label" class="text-xs font-normal text-dim"> / 220g</span>
           </p>
         </div>
         <div class="glass-subtle rounded-2xl px-3.5 py-2.5">
-          <p class="text-[11px] text-dim">Lemak</p>
+          <p class="text-[11px] text-dim" data-i18n="lbl_fat">Lemak</p>
           <p class="text-sm font-semibold text-main mt-0.5">
             <span id="fat-total">0</span><span id="fat-target-label" class="text-xs font-normal text-dim"> / 65g</span>
           </p>
         </div>
         <div class="glass-subtle rounded-2xl px-3.5 py-2.5">
-          <p class="text-[11px] text-dim">Serat</p>
+          <p class="text-[11px] text-dim" data-i18n="lbl_fiber">Serat</p>
           <p class="text-sm font-semibold text-main mt-0.5">
             <span id="fiber-total">0</span><span class="text-xs font-normal text-dim"> g</span>
           </p>
         </div>
       </div>
 
-      <!-- Hydration (Liquid Rising Fill) & Creatine (Side-by-Side) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <!-- Air Card with Bottom-to-Top Liquid Fill -->
-        <div class="glass-subtle water-card rounded-[1.5rem] px-3.5 py-3 flex flex-col justify-between gap-2.5">
-          <div id="water-liquid-fill" class="water-liquid" aria-hidden="true"></div>
-          <div class="relative z-10 flex items-center justify-between gap-2">
-            <span class="text-xs font-medium text-sub">Air</span>
-            <button id="water-target-btn" type="button" title="Klik buat ubah target air" class="text-xs font-semibold text-sky-400 hover:underline active:scale-95"><span id="water-total">0.0 / 2.7L</span></button>
-          </div>
-          <div class="relative z-10 flex items-center gap-1.5">
-            <button id="water-add-250" type="button" class="glass-chip flex-1 text-[11px] font-medium py-1 rounded-full">+250ml</button>
-            <button id="water-add-500" type="button" class="glass-chip flex-1 text-[11px] font-medium py-1 rounded-full">+500ml</button>
-            <button id="water-reset-btn" type="button" title="Reset air hari ini" aria-label="Reset air" class="glass-chip w-7 h-7 inline-flex items-center justify-center rounded-full text-dim hover:text-rose-400 shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
-                <path d="M3 3v5h5"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Creatine Card with Apple Blue Switch & Unified Segmented Dose Pill -->
-        <div class="glass-subtle rounded-[1.5rem] px-3.5 py-3 flex flex-col justify-between gap-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-medium text-main">Creatine <span id="creatine-label-g" class="text-sky-400 font-semibold">5g</span></span>
-            <label class="inline-flex items-center cursor-pointer select-none" aria-label="Tandai sudah minum creatine">
-              <input id="creatine-check" type="checkbox" class="ios-switch-input sr-only" />
-              <span class="ios-switch" aria-hidden="true"></span>
-            </label>
-          </div>
-          <div id="creatine-gram-scroller" class="dose-segmented" role="radiogroup" aria-label="Pilih atau ketik gramasi creatine">
-            <span id="dose-sliding-thumb" class="dose-thumb" aria-hidden="true"></span>
-            <button type="button" data-creatine-g="3" class="dose-opt-btn">3g</button>
-            <button type="button" data-creatine-g="5" class="dose-opt-btn">5g</button>
-            <button type="button" data-creatine-g="10" class="dose-opt-btn">10g</button>
-            <button type="button" data-creatine-g="15" class="dose-opt-btn">15g</button>
-            <input id="creatine-custom-input" type="number" min="0.5" max="50" step="0.5" inputmode="decimal" placeholder="g" title="Isi dosis custom (gram)" aria-label="Dosis creatine custom dalam gram" class="dose-custom-input" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Add 1-Tap Chips -->
-    <section class="space-y-1.5">
-      <div class="flex items-center justify-between px-1">
-        <span class="text-[11px] font-medium uppercase tracking-wider text-dim">Quick Add (1 Tap)</span>
-        <span class="text-[10px] text-dim">Pin ★ di Database</span>
-      </div>
-      <div id="quick-add-row" class="flex flex-wrap gap-1.5"></div>
     </section>
 
     <!-- Smart Input Form -->
@@ -775,7 +938,7 @@
       <form id="meal-form" class="space-y-3">
         <div class="relative">
           <div class="flex items-center justify-between mb-1.5">
-            <label for="meal-name" class="text-xs font-medium text-sub">Ketik Makanan atau Foto</label>
+            <label for="meal-name" class="text-xs font-medium text-sub" data-i18n="lbl_food_input">Ketik Makanan atau Foto</label>
             <span id="match-badge" class="hidden text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400"></span>
           </div>
           <div class="flex gap-1.5">
@@ -783,6 +946,7 @@
               id="meal-name"
               type="text"
               autocomplete="off"
+              data-i18n-placeholder="ph_food_input"
               placeholder='Cth: "2 telur rebus", "pecel ayam dada"'
               required
               class="glass-input flex-1 min-w-0 rounded-2xl px-3.5 py-2.5 text-sm"
@@ -796,14 +960,14 @@
                 aria-expanded="false"
                 class="glass-chip inline-flex items-center justify-center text-xs font-medium px-3 py-2.5 rounded-2xl active:scale-95"
               >
-                Foto
+  <span data-i18n="btn_photo">Foto</span>
               </button>
               <div
                 id="foto-menu-popover"
                 class="hidden absolute right-0 mt-1.5 w-36 glass-modal rounded-2xl p-1.5 z-30 space-y-1 shadow-xl"
               >
-                <button id="pick-camera-btn" type="button" class="w-full text-left text-xs font-medium text-main px-3 py-2 rounded-xl hover:bg-white/10 transition-colors">Ambil Kamera</button>
-                <button id="pick-gallery-btn" type="button" class="w-full text-left text-xs font-medium text-main px-3 py-2 rounded-xl hover:bg-white/10 transition-colors">Pilih Galeri</button>
+                <button id="pick-camera-btn" type="button" data-i18n="pick_camera" class="w-full text-left text-xs font-medium text-main px-3 py-2 rounded-xl hover:bg-white/10 transition-colors">Ambil Kamera</button>
+                <button id="pick-gallery-btn" type="button" data-i18n="pick_gallery" class="w-full text-left text-xs font-medium text-main px-3 py-2 rounded-xl hover:bg-white/10 transition-colors">Pilih Galeri</button>
               </div>
               <input id="food-camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
               <input id="food-gallery-input" type="file" accept="image/*" class="hidden" />
@@ -839,7 +1003,7 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div>
-            <label for="meal-cal" class="block text-[11px] font-medium text-sub mb-1">Kalori (kcal)</label>
+            <label for="meal-cal" class="block text-[11px] font-medium text-sub mb-1" data-i18n="lbl_cal_kcal">Kalori (kcal)</label>
             <input id="meal-cal" type="number" min="0" step="1" placeholder="156" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
@@ -847,40 +1011,106 @@
             <input id="meal-pro" type="number" min="0" step="0.1" placeholder="12.6" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label for="meal-carb" class="block text-[11px] font-medium text-sub mb-1">Karbo (g)</label>
+            <label for="meal-carb" class="block text-[11px] font-medium text-sub mb-1" data-i18n="lbl_carbs_short">Karbo (g)</label>
             <input id="meal-carb" type="number" min="0" step="0.1" placeholder="1.2" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
           <div>
-            <label for="meal-fat" class="block text-[11px] font-medium text-sub mb-1">Lemak (g)</label>
+            <label for="meal-fat" class="block text-[11px] font-medium text-sub mb-1" data-i18n="lbl_fat_g">Lemak (g)</label>
             <input id="meal-fat" type="number" min="0" step="0.1" placeholder="10.6" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
           </div>
         </div>
         <input id="meal-fiber" type="hidden" value="0" />
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <label class="inline-flex items-center gap-2 text-xs text-sub cursor-pointer select-none">
-            <input id="save-to-db-check" type="checkbox" class="rounded accent-emerald-400 w-3.5 h-3.5" />
-            <span>Simpan juga ke Database Gua</span>
+          <label class="inline-flex items-center gap-2.5 text-xs text-sub cursor-pointer select-none">
+            <input id="save-to-db-check" type="checkbox" class="ios-switch-input sr-only" />
+            <span class="ios-switch" aria-hidden="true"></span>
+            <span data-i18n="lbl_save_db">Simpan juga ke Database Gua</span>
           </label>
-          <button id="open-bridge-btn" type="button" class="text-[11px] font-medium text-sky-400 hover:opacity-80 transition-opacity">
+          <button id="open-bridge-btn" type="button" data-i18n="btn_gemini_chat" class="text-[11px] font-medium text-sky-400 hover:opacity-80 transition-opacity">
             Pakai Gemini Chat (Gratis)
           </button>
         </div>
 
-        <button type="submit" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5 active:scale-[0.99]">
+        <button type="submit" data-i18n="btn_add_log" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5 active:scale-[0.99]">
           + Tambah ke Log
         </button>
       </form>
+    </section>
+
+    <!-- Hydration & Creatine -->
+    <section class="space-y-2.5">
+      <!-- Hydration (Liquid Rising Fill) & Creatine (Side-by-Side) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <!-- Air Card with Bottom-to-Top Liquid Fill -->
+        <div class="glass-subtle water-card rounded-[1.5rem] px-3.5 py-3 flex flex-col justify-between gap-2.5">
+          <div id="water-liquid-fill" class="water-liquid" aria-hidden="true">
+            <svg class="water-wave-svg" viewBox="0 0 240 16" preserveAspectRatio="none">
+              <path d="M0,8 Q30,1 60,8 T120,8 Q150,1 180,8 T240,8 L240,16 L0,16 Z"></path>
+            </svg>
+          </div>
+          <div class="relative z-10 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-sub">
+              <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8s6.5 7.2 6.5 11.7a6.5 6.5 0 0 1-13 0C5.5 10 12 2.8 12 2.8z"/></svg>
+              <span data-i18n="lbl_water">Air</span>
+            </span>
+            <button id="water-target-btn" type="button" title="Klik buat ubah target air" class="text-xs font-semibold text-sky-400 hover:underline active:scale-95"><span id="water-total">0.0 / 2.7L</span></button>
+          </div>
+          <div class="relative z-10 flex items-center gap-1">
+            <button id="water-sub-250" type="button" title="Kurangi 250ml" class="glass-chip text-[11px] font-medium px-2 py-1 rounded-full text-rose-400 shrink-0">−250</button>
+            <button id="water-add-250" type="button" class="glass-chip flex-1 text-[11px] font-medium py-1 rounded-full">+250</button>
+            <button id="water-add-500" type="button" class="glass-chip flex-1 text-[11px] font-medium py-1 rounded-full">+500</button>
+            <button id="water-reset-btn" type="button" title="Reset air hari ini" aria-label="Reset air" class="glass-chip w-6 h-6 inline-flex items-center justify-center rounded-full text-dim hover:text-rose-400 shrink-0">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="relative z-10 flex items-center gap-1.5">
+            <input id="water-custom-input" type="number" min="10" max="5000" step="10" inputmode="numeric" placeholder="Custom ml" class="glass-input flex-1 min-w-0 text-[11px] px-2.5 py-1 rounded-full" />
+            <button id="water-custom-add-btn" type="button" data-i18n="water_add" class="glass-chip text-[11px] font-medium text-sky-400 px-2.5 py-1 rounded-full shrink-0">+ Tambah</button>
+          </div>
+        </div>
+
+        <!-- Creatine Card with Apple Blue Switch & Unified Segmented Dose Pill -->
+        <div class="glass-subtle rounded-[1.5rem] px-3.5 py-3 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-main">Creatine <span id="creatine-label-g" class="text-sky-400 font-semibold">5g</span></span>
+            <label class="inline-flex items-center cursor-pointer select-none" aria-label="Tandai sudah minum creatine">
+              <input id="creatine-check" type="checkbox" class="ios-switch-input sr-only" />
+              <span class="ios-switch" aria-hidden="true"></span>
+            </label>
+          </div>
+          <div id="creatine-gram-scroller" class="dose-segmented" role="radiogroup" aria-label="Pilih atau ketik gramasi creatine">
+            <span id="dose-sliding-thumb" class="dose-thumb" aria-hidden="true"></span>
+            <button type="button" data-creatine-g="3" class="dose-opt-btn">3g</button>
+            <button type="button" data-creatine-g="5" class="dose-opt-btn">5g</button>
+            <button type="button" data-creatine-g="10" class="dose-opt-btn">10g</button>
+            <button type="button" data-creatine-g="15" class="dose-opt-btn">15g</button>
+            <input id="creatine-custom-input" type="number" min="0.5" max="50" step="0.5" inputmode="decimal" placeholder="g" title="Isi dosis custom (gram)" aria-label="Dosis creatine custom dalam gram" class="dose-custom-input" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Add 1-Tap Chips -->
+    <section class="space-y-1.5">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-[11px] font-medium uppercase tracking-wider text-dim" data-i18n="quick_add_title">Quick Add (1 Tap)</span>
+        <button id="toggle-quick-edit-btn" type="button" class="text-[11px] font-medium text-sky-400 hover:opacity-80 transition-opacity">Edit</button>
+      </div>
+      <div id="quick-add-row" class="flex flex-wrap gap-1.5"></div>
     </section>
 
     <!-- Meal Log List -->
     <section class="space-y-2.5 pb-6">
       <div class="flex items-center justify-between px-1">
         <div class="flex items-center gap-2">
-          <h2 id="log-heading" class="text-xs font-medium uppercase tracking-wider text-dim">Log Hari Ini</h2>
+          <h2 id="log-heading" data-i18n="log_today" class="text-xs font-medium uppercase tracking-wider text-dim">Log Hari Ini</h2>
           <span id="meal-count" class="text-[11px] text-dim">• 0 item</span>
         </div>
-        <button id="clear-btn" type="button" class="hidden text-xs text-dim hover:text-rose-400 transition-colors">
+        <button id="clear-btn" type="button" data-i18n="btn_reset_all" class="hidden text-xs text-dim hover:text-rose-400 transition-colors">
           Reset semua
         </button>
       </div>
@@ -1135,6 +1365,79 @@
     </div>
   </div>
 
+  <!-- Modal: Simpan / Update Item Log ke Database -->
+  <div id="save-db-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-sm overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-main">Simpan ke Database</h3>
+          <p id="save-db-subtitle" class="text-[11px] text-dim mt-0.5">Simpan biar gampang dipakai lagi</p>
+        </div>
+        <button id="close-save-db-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div id="save-db-dup-banner" class="hidden glass-subtle rounded-2xl p-3 text-xs text-sky-400 border border-sky-400/30 leading-relaxed">
+          Nama ini udah ada di database (<strong id="save-db-dup-name" class="text-main"></strong>). Pilih mau <b>Update</b> datanya atau <b>Buat Baru</b> pakai nama custom.
+        </div>
+        <div>
+          <label for="save-db-name-input" class="block text-xs text-sub mb-1">Nama Item di Database</label>
+          <input id="save-db-name-input" type="text" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <p id="save-db-macro-summary" class="text-xs text-sub glass-subtle rounded-2xl px-3 py-2"></p>
+        <div id="save-db-actions" class="flex flex-col gap-2 pt-1">
+          <button id="save-db-update-btn" type="button" class="hidden accent-btn w-full font-medium text-sm rounded-2xl py-2.5">Update Database yang Ada</button>
+          <button id="save-db-create-btn" type="button" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5">Simpan sebagai Baru</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Detail Makro & Mikro Nutrisi -->
+  <div id="food-detail-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-sm max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-soft flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="detail-food-name" class="text-sm font-semibold text-main leading-snug">Detail Menu</h3>
+          <p id="detail-food-serving" class="text-[11px] text-dim mt-0.5">Per 1 porsi</p>
+        </div>
+        <button id="close-food-detail-btn" type="button" class="glass-chip shrink-0 text-xs px-2.5 py-1 rounded-xl">Tutup</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3.5">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-dim mb-2">Makronutrisi</p>
+          <div id="detail-macros-grid" class="grid grid-cols-2 gap-2"></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-dim">Mikronutrisi</p>
+            <span class="text-[10px] text-dim">Estimasi per porsi</span>
+          </div>
+          <div id="detail-micros-grid" class="glass-subtle rounded-2xl p-3 space-y-2 text-xs"></div>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button id="detail-pin-btn" type="button" class="glass-chip inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3.5 py-2.5 rounded-full shrink-0"></button>
+          <button id="detail-use-btn" type="button" class="flex-1 accent-btn font-medium text-sm py-2.5 rounded-full">Pakai ke Form</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Pilih Warna Tema Kustom (Apple Liquid Glass Palettes) -->
+  <div id="custom-theme-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-sm overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-main">Warna Tema Kustom</h3>
+          <p class="text-[11px] text-dim mt-0.5">Palet khas Apple Liquid Glass</p>
+        </div>
+        <button id="close-custom-theme-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
+      </div>
+      <div class="p-4 overflow-y-auto max-h-[65vh] space-y-3">
+        <div id="theme-swatch-grid" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="gemini-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
     <div class="glass-modal rounded-3xl w-full max-w-md overflow-hidden">
       <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
@@ -1363,6 +1666,105 @@
     const PROFILE_KEY = 'macro_tracker_body_profile';
     const CUSTOM_DB_KEY = 'macro_tracker_custom_db';
     const QUICK_PINS_KEY = 'macro_tracker_quick_pins';
+    const LANG_KEY = 'macro_tracker_lang';
+    const I18N_DICT = {
+      id: {
+        log_pill: 'Log',
+        app_title: 'Kalori & Protein',
+        manage_btn: 'Kelola',
+        nav_history: 'Riwayat',
+        nav_db: 'Database',
+        nav_target: 'Target',
+        nav_ai: 'Gemini AI',
+        back_today: 'Kembali ke Hari Ini',
+        lbl_overview: 'Ringkasan',
+        lbl_calories: 'Kalori',
+        lbl_carbs_full: 'Karbohidrat',
+        lbl_fat: 'Lemak',
+        lbl_fiber: 'Serat',
+        lbl_water: 'Air',
+        water_add: '+ Tambah',
+        quick_add_title: 'Quick Add (1 Tap)',
+        lbl_food_input: 'Ketik Makanan atau Foto',
+        ph_food_input: 'Cth: "2 telur rebus", "pecel ayam dada"',
+        btn_photo: 'Foto',
+        pick_camera: 'Ambil Kamera',
+        pick_gallery: 'Pilih Galeri',
+        lbl_cal_kcal: 'Kalori (kcal)',
+        lbl_carbs_short: 'Karbo (g)',
+        lbl_fat_g: 'Lemak (g)',
+        lbl_save_db: 'Simpan juga ke Database Gua',
+        btn_gemini_chat: 'Pakai Gemini Chat (Gratis)',
+        btn_add_log: '+ Tambah ke Log',
+        log_today: 'Log Hari Ini',
+        btn_reset_all: 'Reset semua',
+        rem_prefix: 'Sisa',
+        over_prefix: 'Lebih',
+        target_reached: 'Target tercapai!'
+      },
+      en: {
+        log_pill: 'Log',
+        app_title: 'Calories & Protein',
+        manage_btn: 'Manage',
+        nav_history: 'History',
+        nav_db: 'Database',
+        nav_target: 'Targets',
+        nav_ai: 'Gemini AI',
+        back_today: 'Back to Today',
+        lbl_overview: 'Overview',
+        lbl_calories: 'Calories',
+        lbl_carbs_full: 'Carbs',
+        lbl_fat: 'Fat',
+        lbl_fiber: 'Fiber',
+        lbl_water: 'Water',
+        water_add: '+ Add',
+        quick_add_title: 'Quick Add (1 Tap)',
+        lbl_food_input: 'Type Food or Photo',
+        ph_food_input: 'e.g. "2 boiled eggs", "grilled chicken"',
+        btn_photo: 'Photo',
+        pick_camera: 'Take Photo',
+        pick_gallery: 'Choose Gallery',
+        lbl_cal_kcal: 'Calories (kcal)',
+        lbl_carbs_short: 'Carbs (g)',
+        lbl_fat_g: 'Fat (g)',
+        lbl_save_db: 'Save to My Database',
+        btn_gemini_chat: 'Use Gemini Chat (Free)',
+        btn_add_log: '+ Add to Log',
+        log_today: "Today's Log",
+        btn_reset_all: 'Reset all',
+        rem_prefix: 'Left',
+        over_prefix: 'Over',
+        target_reached: 'Goal reached!'
+      }
+    };
+    let currentLang = (localStorage.getItem(LANG_KEY) === 'en') ? 'en' : 'id';
+    function t(key) {
+      return (I18N_DICT[currentLang] && I18N_DICT[currentLang][key]) || I18N_DICT.id[key] || key;
+    }
+    function applyLanguage(lang, persist = true) {
+      currentLang = (lang === 'en') ? 'en' : 'id';
+      if (persist) {
+        try { localStorage.setItem(LANG_KEY, currentLang); } catch (_) {}
+      }
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        const val = t(key);
+        if (val) el.textContent = val;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        const val = t(key);
+        if (val) el.setAttribute('placeholder', val);
+      });
+      document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-lang-choice') === currentLang);
+      });
+      if (typeof render === 'function' && typeof calRemainingEl !== 'undefined' && calRemainingEl) {
+        try { render(); } catch (_) {}
+      }
+    }
+
     const THEME_KEY = 'macro_tracker_theme';
     const GEMINI_KEY_STORAGE = 'macro_tracker_gemini_key';
     const GEMINI_MODEL_STORAGE = 'macro_tracker_gemini_model';
@@ -1451,33 +1853,143 @@
     // ==========================================
     const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
+    const CUSTOM_THEME_KEY = 'macro_tracker_custom_theme';
+    const APPLE_PALETTES = [
+      // 10 Dark Apple Liquid Glass Palettes
+      { id: 'ocean', name: 'Ocean Glass', mode: 'dark', bg: '#040914', orb1: 'rgba(10, 132, 255, 0.48)', orb2: 'rgba(56, 189, 248, 0.38)', preview: 'linear-gradient(135deg, #0a84ff, #38bdf8, #040914)' },
+      { id: 'midnight', name: 'Midnight Indigo', mode: 'dark', bg: '#07061a', orb1: 'rgba(94, 92, 230, 0.48)', orb2: 'rgba(191, 90, 242, 0.34)', preview: 'linear-gradient(135deg, #5e5ce6, #bf5af2, #07061a)' },
+      { id: 'graphite', name: 'Space Obsidian', mode: 'dark', bg: '#09090d', orb1: 'rgba(148, 163, 184, 0.30)', orb2: 'rgba(71, 85, 105, 0.34)', preview: 'linear-gradient(135deg, #94a3b8, #334155, #09090d)' },
+      { id: 'emerald', name: 'Emerald Mint', mode: 'dark', bg: '#040d0a', orb1: 'rgba(48, 209, 88, 0.40)', orb2: 'rgba(100, 210, 255, 0.30)', preview: 'linear-gradient(135deg, #30d158, #64d2ff, #040d0a)' },
+      { id: 'teal-abyss', name: 'Pacific Teal', mode: 'dark', bg: '#041013', orb1: 'rgba(0, 199, 190, 0.44)', orb2: 'rgba(10, 132, 255, 0.34)', preview: 'linear-gradient(135deg, #00c7be, #0a84ff, #041013)' },
+      { id: 'sunset', name: 'Sunset Coral', mode: 'dark', bg: '#13070b', orb1: 'rgba(255, 55, 95, 0.40)', orb2: 'rgba(255, 159, 10, 0.34)', preview: 'linear-gradient(135deg, #ff375f, #ff9f0a, #13070b)' },
+      { id: 'aurora-violet', name: 'Nebula Violet', mode: 'dark', bg: '#0d0614', orb1: 'rgba(191, 90, 242, 0.44)', orb2: 'rgba(100, 210, 255, 0.30)', preview: 'linear-gradient(135deg, #bf5af2, #64d2ff, #0d0614)' },
+      { id: 'titanium', name: 'Desert Titanium', mode: 'dark', bg: '#120f0b', orb1: 'rgba(214, 179, 132, 0.34)', orb2: 'rgba(148, 128, 106, 0.30)', preview: 'linear-gradient(135deg, #d6b384, #7c6f5e, #120f0b)' },
+      { id: 'forest', name: 'Deep Pine', mode: 'dark', bg: '#050e08', orb1: 'rgba(52, 199, 89, 0.34)', orb2: 'rgba(0, 199, 190, 0.28)', preview: 'linear-gradient(135deg, #34c759, #00c7be, #050e08)' },
+      { id: 'crimson', name: 'Product Berry', mode: 'dark', bg: '#140509', orb1: 'rgba(255, 69, 58, 0.38)', orb2: 'rgba(191, 90, 242, 0.30)', preview: 'linear-gradient(135deg, #ff453a, #bf5af2, #140509)' },
+      // 10 Light Apple Liquid Glass Palettes
+      { id: 'sky-frost', name: 'Sky Frost', mode: 'light', bg: '#e6f2ff', orb1: 'rgba(100, 210, 255, 0.50)', orb2: 'rgba(10, 132, 255, 0.26)', preview: 'linear-gradient(135deg, #bae6fd, #60a5fa, #e6f2ff)' },
+      { id: 'lavender', name: 'Lavender Mist', mode: 'light', bg: '#f1ecff', orb1: 'rgba(191, 160, 255, 0.48)', orb2: 'rgba(244, 114, 182, 0.28)', preview: 'linear-gradient(135deg, #ddd6fe, #c4b5fd, #fce7f3)' },
+      { id: 'peach', name: 'Peach Blossom', mode: 'light', bg: '#fff1eb', orb1: 'rgba(255, 184, 128, 0.48)', orb2: 'rgba(255, 130, 155, 0.30)', preview: 'linear-gradient(135deg, #fed7aa, #fda4af, #fff1eb)' },
+      { id: 'sage', name: 'Sage Pearl', mode: 'light', bg: '#e9f7f2', orb1: 'rgba(52, 211, 153, 0.42)', orb2: 'rgba(100, 210, 255, 0.36)', preview: 'linear-gradient(135deg, #a7f3d0, #bae6fd, #e9f7f2)' },
+      { id: 'starlight', name: 'Starlight Silk', mode: 'light', bg: '#f5f2eb', orb1: 'rgba(232, 213, 181, 0.52)', orb2: 'rgba(191, 219, 254, 0.38)', preview: 'linear-gradient(135deg, #f3e8d2, #dbeafe, #f5f2eb)' },
+      { id: 'glacier', name: 'Glacier Aqua', mode: 'light', bg: '#e6faf9', orb1: 'rgba(0, 199, 190, 0.38)', orb2: 'rgba(56, 189, 248, 0.34)', preview: 'linear-gradient(135deg, #99f6e4, #bae6fd, #e6faf9)' },
+      { id: 'sakura', name: 'Sakura Glass', mode: 'light', bg: '#fff0f6', orb1: 'rgba(255, 153, 200, 0.44)', orb2: 'rgba(196, 181, 253, 0.32)', preview: 'linear-gradient(135deg, #fbcfe8, #ddd6fe, #fff0f6)' },
+      { id: 'periwinkle', name: 'Periwinkle Air', mode: 'light', bg: '#edf0ff', orb1: 'rgba(129, 140, 248, 0.40)', orb2: 'rgba(125, 211, 252, 0.36)', preview: 'linear-gradient(135deg, #c7d2fe, #bae6fd, #edf0ff)' },
+      { id: 'lemon', name: 'Citrus Breeze', mode: 'light', bg: '#f8fae8', orb1: 'rgba(234, 240, 130, 0.48)', orb2: 'rgba(110, 231, 183, 0.34)', preview: 'linear-gradient(135deg, #fef08a, #a7f3d0, #f8fae8)' },
+      { id: 'silver', name: 'Silver Frost', mode: 'light', bg: '#edf1f5', orb1: 'rgba(203, 213, 225, 0.56)', orb2: 'rgba(147, 197, 253, 0.34)', preview: 'linear-gradient(135deg, #e2e8f0, #bfdbfe, #edf1f5)' }
+    ];
+    let customPaletteId = 'ocean';
+    try {
+      const savedPal = localStorage.getItem(CUSTOM_THEME_KEY);
+      if (savedPal && APPLE_PALETTES.some((p) => p.id === savedPal)) customPaletteId = savedPal;
+    } catch {}
+
+    let themeVeilEl = null;
+    let themeVeilTimer = null;
+    let isFirstThemeApply = true;
+
+    function getThemeVeil() {
+      if (!themeVeilEl) {
+        themeVeilEl = document.getElementById('theme-veil');
+        if (!themeVeilEl) {
+          themeVeilEl = document.createElement('div');
+          themeVeilEl.id = 'theme-veil';
+          themeVeilEl.className = 'theme-veil';
+          themeVeilEl.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(themeVeilEl);
+        }
+      }
+      return themeVeilEl;
+    }
+
+    function runSmoothThemeSwap(swapFn) {
+      if (isFirstThemeApply) {
+        isFirstThemeApply = false;
+        swapFn();
+        return;
+      }
+      const root = document.documentElement;
+      const oldBg = getComputedStyle(root).getPropertyValue('--bg-base').trim() ||
+        (root.getAttribute('data-theme') === 'dark' ? '#04070d' : '#e7eef7');
+      const veil = getThemeVeil();
+      if (themeVeilTimer) { clearTimeout(themeVeilTimer); themeVeilTimer = null; }
+
+      // Paint old base color over screen instantly, swap CSS vars cleanly underneath, then fade veil smoothly
+      veil.style.transition = 'none';
+      veil.style.backgroundColor = oldBg;
+      veil.style.opacity = '0.96';
+      void veil.offsetWidth;
+
+      root.classList.add('theme-snapping');
+      swapFn();
+      void root.offsetWidth;
+
+      requestAnimationFrame(() => {
+        root.classList.remove('theme-snapping');
+        veil.style.transition = 'opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1)';
+        veil.style.opacity = '0';
+        themeVeilTimer = setTimeout(() => {
+          veil.style.backgroundColor = 'transparent';
+        }, 520);
+      });
+    }
+
+    function clearCustomPaletteVars() {
+      document.documentElement.style.removeProperty('--bg-base');
+      document.documentElement.style.removeProperty('--orb-1');
+      document.documentElement.style.removeProperty('--orb-2');
+      document.documentElement.style.removeProperty('--orb-3');
+      document.documentElement.style.removeProperty('--orb-4');
+    }
+
+    function applyCustomPalette(palId) {
+      const pal = APPLE_PALETTES.find((p) => p.id === palId) || APPLE_PALETTES[0];
+      customPaletteId = pal.id;
+      try { localStorage.setItem(CUSTOM_THEME_KEY, pal.id); } catch {}
+      document.documentElement.style.setProperty('--bg-base', pal.bg);
+      document.documentElement.style.setProperty('--orb-1', pal.orb1);
+      document.documentElement.style.setProperty('--orb-2', pal.orb2);
+      document.documentElement.style.setProperty('--orb-3', pal.orb1);
+      document.documentElement.style.setProperty('--orb-4', pal.orb2);
+      document.documentElement.setAttribute('data-theme', pal.mode);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', pal.bg);
+    }
+
     function applyTheme(choice) {
+      if (choice === 'system') choice = 'custom';
       themeChoice = choice;
       try { localStorage.setItem(THEME_KEY, choice); } catch {}
-      const resolved = choice === 'system' ? (systemDarkQuery.matches ? 'dark' : 'light') : choice;
-      document.documentElement.setAttribute('data-theme', resolved);
+      runSmoothThemeSwap(() => {
+        if (choice === 'custom') {
+          applyCustomPalette(customPaletteId);
+        } else {
+          clearCustomPaletteVars();
+          document.documentElement.setAttribute('data-theme', choice);
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', choice === 'dark' ? '#04070d' : '#e7eef7');
+        }
+      });
 
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#04070d' : '#e7eef7');
-
-      const order = { light: 0, dark: 1, system: 2 };
-      const idx = order[choice] ?? 2;
+      const order = { light: 0, dark: 1, custom: 2 };
+      const idx = order[choice] ?? 1;
       const thumb = document.getElementById('theme-sliding-thumb');
-      if (thumb) thumb.style.transform = `translate3d(${idx * 34}px, 0, 0)`;
+      if (thumb) thumb.style.transform = `translate3d(${idx * 28}px, 0, 0)`;
 
       document.querySelectorAll('.theme-btn').forEach((btn) => {
         const active = btn.getAttribute('data-theme-choice') === choice;
         btn.className = active
-          ? 'theme-btn w-8 h-8 inline-flex items-center justify-center rounded-full is-active'
-          : 'theme-btn w-8 h-8 inline-flex items-center justify-center rounded-full text-sub hover:opacity-90';
+          ? 'theme-btn w-[26px] h-[26px] inline-flex items-center justify-center rounded-full is-active'
+          : 'theme-btn w-[26px] h-[26px] inline-flex items-center justify-center rounded-full text-sub hover:opacity-90';
       });
     }
 
     document.querySelectorAll('.theme-btn').forEach((btn) => {
-      btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme-choice')));
-    });
-    systemDarkQuery.addEventListener('change', () => {
-      if (themeChoice === 'system') applyTheme('system');
+      btn.addEventListener('click', () => {
+        const c = btn.getAttribute('data-theme-choice');
+        applyTheme(c);
+        if (c === 'custom') openCustomThemeModal();
+      });
     });
 
     // ==========================================
@@ -1631,9 +2143,25 @@
       positionDoseThumb(activeBtn);
     }, { passive: true });
 
+    document.getElementById('water-sub-250').addEventListener('click', () => {
+      dailyExtra.waterMl = Math.max(0, (dailyExtra.waterMl || 0) - 250);
+      saveExtra();
+    });
     document.getElementById('water-add-250').addEventListener('click', () => {
       dailyExtra.waterMl = (dailyExtra.waterMl || 0) + 250;
       saveExtra();
+    });
+    const waterCustomInput = document.getElementById('water-custom-input');
+    function addCustomWater() {
+      const val = parseInt(waterCustomInput.value, 10);
+      if (!val || val <= 0) return;
+      dailyExtra.waterMl = Math.max(0, (dailyExtra.waterMl || 0) + val);
+      waterCustomInput.value = '';
+      saveExtra();
+    }
+    document.getElementById('water-custom-add-btn').addEventListener('click', addCustomWater);
+    waterCustomInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); addCustomWater(); }
     });
     document.getElementById('water-add-500').addEventListener('click', () => {
       dailyExtra.waterMl = (dailyExtra.waterMl || 0) + 500;
@@ -1665,7 +2193,17 @@
       });
     }
 
+    let quickEditMode = false;
+    const toggleQuickEditBtn = document.getElementById('toggle-quick-edit-btn');
+
+    function appleStarSvg(filled) {
+      return filled
+        ? `<svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.04l-5.7 3 1.09-6.35-4.61-4.49 6.37-.93L12 2.5z"/></svg>`
+        : `<svg class="w-4 h-4 text-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.04l-5.7 3 1.09-6.35-4.61-4.49 6.37-.93L12 2.5z"/></svg>`;
+    }
+
     function renderQuickAdd() {
+      if (toggleQuickEditBtn) toggleQuickEditBtn.textContent = quickEditMode ? 'Selesai' : 'Edit';
       const all = getAllFoods();
       const validPins = quickPins
         .map((p) => {
@@ -1674,30 +2212,62 @@
         })
         .filter(Boolean);
 
+      const addChip = `<button type="button" data-quick-open-db="true" class="glass-chip text-[11px] font-medium text-sky-400 px-3 py-1.5 rounded-full inline-flex items-center gap-1">+ Tambah</button>`;
+
       if (validPins.length === 0) {
-        quickAddRow.innerHTML = `<span class="text-[11px] text-dim px-1">Belum ada favorit. Buka Database lalu tap ★ buat pin.</span>`;
+        quickAddRow.innerHTML = `<span class="text-[11px] text-dim px-1 self-center">Belum ada favorit.</span>${addChip}`;
         return;
       }
 
-      quickAddRow.innerHTML = validPins.map(({ item, qty }) => {
+      const chipsHtml = validPins.map(({ item, qty }) => {
         const shortName = item.name.split('(')[0].trim();
         const label = item.unit === 'g' || item.unit === 'ml'
           ? `+${qty}${item.unit} ${shortName}`
           : `+${qty} ${shortName}`;
+        if (quickEditMode) {
+          return `
+            <span class="glass-chip inline-flex items-center gap-1.5 text-[11px] font-medium pl-3 pr-1.5 py-1 rounded-full">
+              <span>${escapeHtml(label)}</span>
+              <button type="button" data-quick-remove="${item.id}" aria-label="Hapus ${escapeHtml(shortName)}" class="w-4 h-4 rounded-full bg-rose-500/20 text-rose-400 inline-flex items-center justify-center text-[10px] hover:bg-rose-500/35">×</button>
+            </span>
+          `;
+        }
         return `
           <button
             type="button"
             data-quick-id="${item.id}"
             data-quick-qty="${qty}"
-            class="glass-chip text-[11px] font-medium px-2.5 py-1.5 rounded-xl active:scale-95"
+            class="glass-chip text-[11px] font-medium px-3 py-1.5 rounded-full"
           >
             ${escapeHtml(label)}
           </button>
         `;
       }).join('');
+
+      quickAddRow.innerHTML = chipsHtml + (quickEditMode ? addChip : '');
+    }
+
+    if (toggleQuickEditBtn) {
+      toggleQuickEditBtn.addEventListener('click', () => {
+        quickEditMode = !quickEditMode;
+        renderQuickAdd();
+      });
     }
 
     quickAddRow.addEventListener('click', (e) => {
+      const openDbBtn = e.target.closest('[data-quick-open-db]');
+      if (openDbBtn) {
+        document.getElementById('open-db-btn').click();
+        return;
+      }
+      const remBtn = e.target.closest('[data-quick-remove]');
+      if (remBtn) {
+        const rid = remBtn.getAttribute('data-quick-remove');
+        quickPins = quickPins.filter((p) => p.id !== rid);
+        safeSet(getQuickPinsKey(), quickPins);
+        renderQuickAdd();
+        return;
+      }
       const btn = e.target.closest('[data-quick-id]');
       if (!btn) return;
       const item = getAllFoods().find((f) => f.id === btn.getAttribute('data-quick-id'));
@@ -1828,20 +2398,38 @@
       let bestMatch = null;
       let bestScore = 0;
 
+      const queryIsLiquid = qtyUnit === 'ml';
+      const queryIsSolidGram = ['g', 'gr', 'gram'].includes(qtyUnit);
+
       for (const item of foods) {
+        const itemIsLiquid = item.unit === 'ml' || item.cat === 'minuman';
+        const itemIsSolidGram = item.unit === 'g' && item.cat !== 'minuman';
+        // Guard: jangan cocokkan minuman (ml) ke makanan padat (g) atau sebaliknya!
+        if (queryIsLiquid && itemIsSolidGram) continue;
+        if (queryIsSolidGram && item.cat === 'minuman') continue;
+
         const itemText = (item.name + ' ' + item.keywords.join(' ')).toLowerCase();
-        for (const kw of item.keywords) {
+        for (const kwRaw of item.keywords) {
+          const kw = kwRaw.toLowerCase().trim();
+          if (!kw) continue;
           if (cleanedQuery === kw) {
             bestMatch = item;
             bestScore = 1000;
             break;
           }
-          if (cleanedQuery.includes(kw)) {
+          // Hanya cocokkan keyword yang menutup >= 60% teks query (mencegah "chocolate high almond" -> "almond"!)
+          const coverage = kw.length / cleanedQuery.length;
+          const escapedKw = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const wordBoundRe = new RegExp(`(^|\\s)${escapedKw}(\\s|$)`, 'i');
+          if (wordBoundRe.test(cleanedQuery) && coverage >= 0.6) {
             const score = 500 + kw.length;
             if (score > bestScore) { bestScore = score; bestMatch = item; }
-          } else if (kw.includes(cleanedQuery)) {
-            const score = 300 + (cleanedQuery.length / kw.length) * 100;
-            if (score > bestScore) { bestScore = score; bestMatch = item; }
+          } else if (kw.includes(cleanedQuery) && cleanedQuery.length >= 3) {
+            const revCoverage = cleanedQuery.length / kw.length;
+            if (revCoverage >= 0.45) {
+              const score = 300 + revCoverage * 100;
+              if (score > bestScore) { bestScore = score; bestMatch = item; }
+            }
           }
         }
         if (bestScore < 300 && queryWords.length >= 2) {
@@ -2173,20 +2761,20 @@ Berikan JSON valid persis:
       proBarEl.style.width = Math.min((totalPro / Math.max(target.protein, 1)) * 100, 100) + '%';
 
       if (remCal < 0) {
-        calRemainingEl.textContent = `Lebih ${Math.abs(Math.round(remCal))} kcal`;
+        calRemainingEl.textContent = `${t('over_prefix')} ${Math.abs(Math.round(remCal))} kcal`;
         calRemainingEl.className = 'text-xs font-medium text-rose-400';
         calBarEl.className = 'h-full bg-rose-400 rounded-full transition-all duration-300';
       } else {
-        calRemainingEl.textContent = `Sisa ${Math.round(remCal)} kcal`;
+        calRemainingEl.textContent = `${t('rem_prefix')} ${Math.round(remCal)} kcal`;
         calRemainingEl.className = 'text-xs font-medium text-emerald-500';
         calBarEl.className = 'h-full bg-emerald-400 rounded-full transition-all duration-300';
       }
 
       if (remPro <= 0) {
-        proRemainingEl.textContent = 'Target tercapai!';
+        proRemainingEl.textContent = t('target_reached');
         proRemainingEl.className = 'text-xs font-medium text-emerald-500';
       } else {
-        proRemainingEl.textContent = `Sisa ${formatNum(remPro)} g`;
+        proRemainingEl.textContent = `${t('rem_prefix')} ${formatNum(remPro)} g`;
         proRemainingEl.className = 'text-xs font-medium text-sky-500';
       }
 
@@ -2194,10 +2782,11 @@ Berikan JSON valid persis:
       clearBtn.classList.toggle('hidden', meals.length === 0);
 
       geminiDot.className = geminiKey
-        ? 'w-1.5 h-1.5 rounded-full bg-emerald-400'
-        : 'w-1.5 h-1.5 rounded-full bg-zinc-500';
+        ? 'w-1.5 h-1.5 rounded-full bg-emerald-400 absolute top-1.5 right-2'
+        : 'w-1.5 h-1.5 rounded-full bg-zinc-500 absolute top-1.5 right-2';
 
       renderExtra();
+      renderOverviewTrend(target.calories || 2000);
 
       if (meals.length === 0) {
         mealListEl.innerHTML = `
@@ -2216,9 +2805,14 @@ Berikan JSON valid persis:
               <span class="text-main font-medium">${meal.calories} kcal</span> • P ${meal.protein}g • K ${meal.carbs || 0}g • L ${meal.fat || 0}g
             </p>
           </div>
-          <button type="button" data-delete-id="${meal.id}" aria-label="Hapus ${escapeHtml(meal.name)}" class="text-xs text-dim hover:text-rose-400 px-2 py-1 rounded-xl hover:bg-rose-500/10 transition-colors shrink-0">
-            Hapus
-          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-save-db-id="${meal.id}" title="Simpan atau update ke Database Gua" class="text-[11px] font-medium text-sky-400 hover:bg-sky-500/15 px-2 py-1 rounded-xl transition-colors">
+              + DB
+            </button>
+            <button type="button" data-delete-id="${meal.id}" aria-label="Hapus ${escapeHtml(meal.name)}" class="text-xs text-dim hover:text-rose-400 px-2 py-1 rounded-xl hover:bg-rose-500/10 transition-colors">
+              Hapus
+            </button>
+          </div>
         </div>
       `).join('');
     }
@@ -2303,6 +2897,12 @@ Berikan JSON valid persis:
     });
 
     mealListEl.addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('[data-save-db-id]');
+      if (saveBtn) {
+        const meal = meals.find((m) => m.id === saveBtn.getAttribute('data-save-db-id'));
+        if (meal) openSaveDbModal(meal);
+        return;
+      }
       const btn = e.target.closest('[data-delete-id]');
       if (!btn) return;
       meals = meals.filter((m) => m.id !== btn.getAttribute('data-delete-id'));
@@ -2374,6 +2974,64 @@ Berikan JSON valid persis:
           </button>
         `;
       }).join('');
+    }
+
+    function renderOverviewTrend(targetCal) {
+      const areaEl = document.getElementById('overview-area-path');
+      const lineEl = document.getElementById('overview-line-path');
+      const dotEl = document.getElementById('overview-dot-today');
+      if (!areaEl || !lineEl || !dotEl) return;
+
+      const prefix = getLogPrefix();
+      const base = new Date();
+      const pts = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(base);
+        d.setDate(base.getDate() - i);
+        const key = `${prefix}${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        let sum = 0;
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) sum = arr.reduce((a, m) => a + (Number(m.calories) || 0), 0);
+          }
+        } catch {}
+        pts.push(sum);
+      }
+
+      const maxVal = Math.max(targetCal, ...pts, 100);
+      const W = 220, H = 76, topPad = 8, botPad = 68;
+      const step = W / (pts.length - 1);
+      const coords = pts.map((v, idx) => ({
+        x: +(idx * step).toFixed(2),
+        y: +(botPad - (Math.min(v / maxVal, 1.05) * (botPad - topPad))).toFixed(2)
+      }));
+
+      let lineD = `M ${coords[0].x},${coords[0].y}`;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const p0 = coords[i];
+        const p1 = coords[i + 1];
+        const cx = ((p0.x + p1.x) / 2).toFixed(2);
+        lineD += ` C ${cx},${p0.y} ${cx},${p1.y} ${p1.x},${p1.y}`;
+      }
+      const areaD = `${lineD} L ${W},${H} L 0,${H} Z`;
+      lineEl.setAttribute('d', lineD);
+      areaEl.setAttribute('d', areaD);
+
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      lineEl.setAttribute('stroke', isLight ? 'rgba(15, 23, 42, 0.72)' : 'rgba(255, 255, 255, 0.88)');
+      const last = coords[coords.length - 1];
+      dotEl.setAttribute('cx', last.x);
+      dotEl.setAttribute('cy', last.y);
+      dotEl.setAttribute('fill', isLight ? '#0ea5e9' : '#ffffff');
+    }
+
+    const overviewHistoryBtn = document.getElementById('overview-history-btn');
+    if (overviewHistoryBtn) {
+      overviewHistoryBtn.addEventListener('click', () => {
+        document.getElementById('open-history-btn').click();
+      });
     }
 
     document.getElementById('open-history-btn').addEventListener('click', () => {
@@ -2550,7 +3208,7 @@ Berikan JSON valid persis:
                 title="${isPinned ? 'Hapus dari Quick Add' : 'Pin ke Quick Add'}"
                 class="text-sm px-1.5 py-1 rounded-lg hover:bg-white/10 transition-colors ${isPinned ? 'text-amber-400' : 'text-dim'}"
               >
-                ${isPinned ? '★' : '☆'}
+                ${appleStarSvg(isPinned)}
               </button>
               ${item.isCustom ? `
                 <button
@@ -2618,14 +3276,7 @@ Berikan JSON valid persis:
       if (!pickBtn) return;
       const item = getAllFoods().find((f) => f.id === pickBtn.getAttribute('data-db-pick'));
       if (!item) return;
-
-      nameInput.value = `${item.baseQty} ${item.unit} ${item.name}`;
-      applyNutritionToInputs(
-        { cal: item.cal, pro: item.pro, carb: item.carb, fat: item.fat, fiber: item.fiber },
-        `DB: ${item.baseQty} ${item.unit}`
-      );
-      closeModal(dbModal);
-      nameInput.focus();
+      openFoodDetailModal(item);
     });
 
     // Target Modal (Kalkulator + Manual)
@@ -2993,11 +3644,252 @@ Berikan JSON valid persis:
       closeModal(profilesModal);
     });
 
+    // ==========================================
+    // 12. SAVE/UPDATE LOG TO DB & FOOD DETAIL MODAL
+    // ==========================================
+    const saveDbModal = document.getElementById('save-db-modal');
+    const saveDbDupBanner = document.getElementById('save-db-dup-banner');
+    const saveDbDupName = document.getElementById('save-db-dup-name');
+    const saveDbNameInput = document.getElementById('save-db-name-input');
+    const saveDbMacroSummary = document.getElementById('save-db-macro-summary');
+    const saveDbUpdateBtn = document.getElementById('save-db-update-btn');
+    const saveDbCreateBtn = document.getElementById('save-db-create-btn');
+    let pendingMealForDb = null;
+    let matchedCustomForUpdate = null;
+
+    function normalizeDbName(str) {
+      return String(str || '').replace(/\s*\(Custom\)$/i, '').trim().toLowerCase();
+    }
+
+    function openSaveDbModal(meal) {
+      pendingMealForDb = meal;
+      const cleanName = meal.name.replace(/\s*\(Custom\)$/i, '').trim();
+      saveDbNameInput.value = cleanName;
+      saveDbMacroSummary.textContent = `${meal.calories} kcal • P ${meal.protein}g • K ${meal.carbs || 0}g • L ${meal.fat || 0}g • Serat ${meal.fiber || 0}g`;
+
+      const norm = normalizeDbName(cleanName);
+      matchedCustomForUpdate = customFoods.find((f) => normalizeDbName(f.name) === norm) || null;
+      const baseDup = !matchedCustomForUpdate ? BASE_FOOD_DB.find((f) => normalizeDbName(f.name) === norm) : null;
+
+      if (matchedCustomForUpdate) {
+        saveDbDupName.textContent = matchedCustomForUpdate.name;
+        saveDbDupBanner.classList.remove('hidden');
+        saveDbUpdateBtn.classList.remove('hidden');
+        saveDbCreateBtn.textContent = 'Buat Database Baru (Nama Custom)';
+      } else if (baseDup) {
+        saveDbDupName.textContent = baseDup.name;
+        saveDbDupBanner.classList.remove('hidden');
+        saveDbUpdateBtn.classList.add('hidden');
+        saveDbCreateBtn.textContent = 'Buat Database Baru';
+      } else {
+        saveDbDupBanner.classList.add('hidden');
+        saveDbUpdateBtn.classList.add('hidden');
+        saveDbCreateBtn.textContent = 'Simpan ke Database';
+      }
+      openModal(saveDbModal);
+    }
+
+    saveDbUpdateBtn.addEventListener('click', () => {
+      if (!pendingMealForDb || !matchedCustomForUpdate) return;
+      matchedCustomForUpdate.cal = Math.round(pendingMealForDb.calories);
+      matchedCustomForUpdate.pro = round1(pendingMealForDb.protein);
+      matchedCustomForUpdate.carb = round1(pendingMealForDb.carbs || 0);
+      matchedCustomForUpdate.fat = round1(pendingMealForDb.fat || 0);
+      matchedCustomForUpdate.fiber = round1(pendingMealForDb.fiber || 0);
+      safeSet(CUSTOM_DB_KEY, customFoods);
+      closeModal(saveDbModal);
+      showStatus(`Database "${matchedCustomForUpdate.name}" berhasil di-update!`, 'success');
+      renderQuickAdd();
+    });
+
+    saveDbCreateBtn.addEventListener('click', () => {
+      if (!pendingMealForDb) return;
+      const rawName = saveDbNameInput.value.trim();
+      if (!rawName) return;
+      const unitRe = /(\d+(?:[.,]\d+)?)\s*(g|gr|gram|ml|butir|biji|sdm|porsi|potong|gelas|mangkok|ekor|scoop|bungkus|cup|botol|kotak|kaleng|sachet|x)\b/i;
+      const mUnit = rawName.match(unitRe);
+      let savedUnit = 'porsi';
+      let savedBaseQty = 1;
+      if (mUnit) {
+        const rawQty = parseFloat(mUnit[1].replace(',', '.'));
+        const rawU = mUnit[2].toLowerCase();
+        if (['g', 'gr', 'gram'].includes(rawU) && rawQty > 0) { savedUnit = 'g'; savedBaseQty = rawQty; }
+        else if (rawU === 'ml' && rawQty > 0) { savedUnit = 'ml'; savedBaseQty = rawQty; }
+      }
+      const cleanTitle = rawName.replace(unitRe, ' ').replace(/\s*\(\s*\)\s*/g, ' ').replace(/\s+/g, ' ').trim() || rawName;
+      customFoods.unshift({
+        id: 'custom-' + Date.now(),
+        cat: 'custom',
+        name: cleanTitle,
+        keywords: Array.from(new Set([cleanTitle.toLowerCase(), rawName.toLowerCase()])),
+        unit: savedUnit,
+        baseQty: savedBaseQty,
+        cal: Math.round(pendingMealForDb.calories),
+        pro: round1(pendingMealForDb.protein),
+        carb: round1(pendingMealForDb.carbs || 0),
+        fat: round1(pendingMealForDb.fat || 0),
+        fiber: round1(pendingMealForDb.fiber || 0)
+      });
+      safeSet(CUSTOM_DB_KEY, customFoods);
+      closeModal(saveDbModal);
+      showStatus(`"${cleanTitle}" tersimpan ke Database Gua!`, 'success');
+      renderQuickAdd();
+    });
+    document.getElementById('close-save-db-btn').addEventListener('click', () => closeModal(saveDbModal));
+
+    // Food Nutrition Detail Modal (Macros + Micronutrient Estimates)
+    const foodDetailModal = document.getElementById('food-detail-modal');
+    const detailFoodName = document.getElementById('detail-food-name');
+    const detailFoodServing = document.getElementById('detail-food-serving');
+    const detailMacrosGrid = document.getElementById('detail-macros-grid');
+    const detailMicrosGrid = document.getElementById('detail-micros-grid');
+    const detailPinBtn = document.getElementById('detail-pin-btn');
+    const detailUseBtn = document.getElementById('detail-use-btn');
+    let activeDetailItem = null;
+
+    function estimateMicros(item) {
+      const n = (item.name || '').toLowerCase();
+      const cal = item.cal || 0;
+      const pro = item.pro || 0;
+      const fiber = item.fiber || 0;
+      const cat = item.cat || 'custom';
+
+      let na = Math.round(cal * 1.4);
+      let k = Math.round(pro * 12 + fiber * 45 + 60);
+      let ca = Math.round(cal * 0.16);
+      let fe = round1(pro * 0.08 + fiber * 0.25);
+      let vitC = 0;
+      let caffeine = null;
+
+      if (cat === 'protein') {
+        na = n.includes('goreng') || n.includes('bakar') || n.includes('pecel') ? 380 : 95;
+        k = Math.round(pro * 10 + 110);
+        ca = n.includes('tahu') || n.includes('tempe') || n.includes('ikan') ? 140 : 25;
+        fe = round1(n.includes('hati') ? 6.5 : n.includes('sapi') ? 2.6 : n.includes('tempe') ? 2.7 : 1.1);
+      } else if (cat === 'karbo') {
+        na = n.includes('mie') || n.includes('goreng') ? 680 : 25;
+        k = Math.round(fiber * 55 + 85);
+        ca = n.includes('oat') || n.includes('roti') ? 55 : 15;
+        fe = round1(n.includes('kacang') ? 2.4 : 0.8);
+      } else if (cat === 'minuman') {
+        na = n.includes('isotonik') ? 145 : n.includes('susu') ? 110 : n.includes('air putih') ? 2 : 35;
+        k = n.includes('kelapa') ? 600 : n.includes('alpukat') ? 480 : n.includes('susu') ? 340 : 95;
+        ca = n.includes('susu') ? 260 : n.includes('latte') || n.includes('kopi susu') ? 115 : n.includes('yakult') ? 70 : 12;
+        fe = round1(n.includes('coklat') || n.includes('milo') ? 1.2 : 0.2);
+        vitC = n.includes('jeruk') ? 48 : n.includes('lemon') ? 18 : n.includes('jus') ? 28 : 0;
+        if (n.includes('kopi') || n.includes('americano') || n.includes('latte') || n.includes('cappuccino') || n.includes('espresso')) {
+          caffeine = n.includes('sachet') ? 55 : 95;
+        } else if (n.includes('teh') || n.includes('tea') || n.includes('matcha')) {
+          caffeine = n.includes('matcha') ? 65 : 35;
+        }
+      } else if (cat === 'sayur' || n.includes('buah') || n.includes('apel') || n.includes('pisang') || n.includes('alpukat')) {
+        na = 20;
+        k = Math.round(fiber * 70 + 210);
+        ca = 45;
+        fe = round1(0.9);
+        vitC = 18;
+      }
+
+      const rows = [
+        { label: 'Natrium (Na)', val: `${na} mg` },
+        { label: 'Kalium (K)', val: `${k} mg` },
+        { label: 'Kalsium (Ca)', val: `${ca} mg` },
+        { label: 'Zat Besi (Fe)', val: `${fe} mg` }
+      ];
+      if (vitC > 0) rows.push({ label: 'Vitamin C', val: `${vitC} mg` });
+      if (caffeine !== null) rows.push({ label: 'Kafein', val: `~${caffeine} mg` });
+      return rows;
+    }
+
+    function openFoodDetailModal(item) {
+      activeDetailItem = item;
+      detailFoodName.textContent = item.name;
+      detailFoodServing.textContent = `Per ${item.baseQty} ${item.unit}${item.isCustom ? ' • Custom' : ''}`;
+
+      const macros = [
+        { label: 'Kalori', val: `${item.cal} kcal`, accent: 'text-emerald-400' },
+        { label: 'Protein', val: `${item.pro} g`, accent: 'text-sky-400' },
+        { label: 'Karbohidrat', val: `${item.carb} g`, accent: 'text-main' },
+        { label: 'Lemak', val: `${item.fat} g`, accent: 'text-main' },
+        { label: 'Serat', val: `${item.fiber || 0} g`, accent: 'text-main' }
+      ];
+      detailMacrosGrid.innerHTML = macros.map((m) => `
+        <div class="glass-subtle rounded-2xl px-3 py-2">
+          <p class="text-[10px] text-dim">${m.label}</p>
+          <p class="text-sm font-semibold ${m.accent} mt-0.5">${m.val}</p>
+        </div>
+      `).join('');
+
+      const micros = estimateMicros(item);
+      detailMicrosGrid.innerHTML = micros.map((mi) => `
+        <div class="flex items-center justify-between">
+          <span class="text-sub">${mi.label}</span>
+          <span class="font-medium text-main">${mi.val}</span>
+        </div>
+      `).join('');
+
+      const isPinned = quickPins.some((p) => p.id === item.id);
+      detailPinBtn.innerHTML = `${appleStarSvg(isPinned)}<span>${isPinned ? 'Di Quick Add' : 'Favorit'}</span>`;
+      openModal(foodDetailModal);
+    }
+
+    detailPinBtn.addEventListener('click', () => {
+      if (!activeDetailItem) return;
+      const idx = quickPins.findIndex((p) => p.id === activeDetailItem.id);
+      if (idx >= 0) quickPins.splice(idx, 1);
+      else quickPins.push({ id: activeDetailItem.id, qty: activeDetailItem.baseQty });
+      safeSet(getQuickPinsKey(), quickPins);
+      const isPinned = quickPins.some((p) => p.id === activeDetailItem.id);
+      detailPinBtn.innerHTML = `${appleStarSvg(isPinned)}<span>${isPinned ? 'Di Quick Add' : 'Favorit'}</span>`;
+      renderQuickAdd();
+      renderDbList(dbSearch.value);
+    });
+
+    detailUseBtn.addEventListener('click', () => {
+      if (!activeDetailItem) return;
+      const item = activeDetailItem;
+      nameInput.value = `${item.baseQty} ${item.unit} ${item.name}`;
+      applyNutritionToInputs(
+        { cal: item.cal, pro: item.pro, carb: item.carb, fat: item.fat, fiber: item.fiber },
+        `DB: ${item.baseQty} ${item.unit}`
+      );
+      closeModal(foodDetailModal);
+      closeModal(dbModal);
+      nameInput.focus();
+    });
+
+    document.getElementById('close-food-detail-btn').addEventListener('click', () => closeModal(foodDetailModal));
+
     // Changelog / Update Logs
     const APP_CHANGELOG = [
       {
-        version: 'v5.1.1',
+        version: 'v5.2',
         tag: 'Terbaru',
+        title: 'Detail Makro/Mikro, Simpan Log ke DB & Liquid Polish',
+        items: [
+          'Switch "Simpan juga ke Database Gua" sekarang pakai toggle biru Apple iOS.',
+          'Tombol "+ DB" di Log Hari Ini buat simpan/update item (otomatis deteksi nama duplikat: Update atau Buat Baru).',
+          'Efek ombak SVG fluid di card Air & progress bar Kalori/Protein model kapsul kaca mengilap ala Apple.',
+          'Mode Edit Quick Add (hapus × atau + Tambah) & ikon bintang favorit minimalis SVG.',
+          'Tap item di Database sekarang membuka modal Detail Makro & estimasi Mikronutrisi (Na, K, Ca, Fe, Vit C, Kafein).',
+          'Ombak animasi Air diperbaiki jadi seamless infinite loop tanpa loncatan.',
+          'Tombol tema ke-3 diganti Warna Kustom dengan 8 palet khas Apple Liquid Glass.',
+          'Semua toggle & thumb dosis Creatine sekarang transparan Liquid Glass (tap only biar gak kepencet pas scroll).',
+          'Fix bug fatal matching: minuman "ml" (mis. chocolate high almond 250ml) gak bakal salah cocok ke kacang almond 250g.',
+          'Warna Tema Kustom diperluas jadi 20 palet khas Apple (10 Gelap + 10 Terang) dengan gradient full-screen.',
+          'Card Air ditambah tombol −250ml & input custom ml, plus ikon Apple SVG di tombol menu utama.',
+          'Jarak tab v5.2 • Log ke judul "Kalori & Protein" dilonggarkan biar lega dan gak mepet.',
+          'Menu Riwayat, Database, Target & Gemini AI dirapikan jadi 4 kolom sejajar ala dock Apple.',
+          'Opsi Bahasa UI (ID / EN) ditambahkan di sebelah Kelola (nama menu makanan tetap asli).',
+          'Fix glitch ganti tema warna kustom Gelap ↔ Terang: orb disinkronkan penuh + crossfade GPU veil tanpa flicker.',
+          'Header di-redesain ala referensi Apple Liquid Glass: judul Kalori & Protein lebih dominan, v5.2 • Log jadi subtitle minimalis, switcher tema diperkecil & posisi titik Gemini dirapikan.',
+          'Material Liquid Glass ditingkatkan lebih transparan & refraktif (tanpa bar Search), plus card Overview baru dengan grafik area smooth 7 hari langsung dari data log.',
+          'Header disederhanakan total ala referensi: judul Kalori & Protein besar & lega dengan 1 tombol kaca bulat (≡) untuk Tema, Bahasa & Profil + breathing space lebih luas.',
+          'Form Ketik Makanan / Foto dipindah tepat di bawah Karbo, Lemak, Serat & safe area kiri-kanan dilebarkan biar gak mepet tepi layar.'
+        ]
+      },
+      {
+        version: 'v5.1.1',
         title: 'Liquid Air Bar, Dosis Creatine Unified & Performa Ringan',
         items: [
           'Card Air & Creatine sekarang sebaris: air naik dari bawah ke atas (animasi liquid fill GPU) tiap kali ditambah.',
@@ -3085,13 +3977,92 @@ Berikan JSON valid persis:
       `).join('');
     }
 
+    document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.getAttribute('data-lang-choice'), true);
+      });
+    });
+    const headerMenuBtn = document.getElementById('header-menu-btn');
+    const headerMenuPopover = document.getElementById('header-menu-popover');
+    if (headerMenuBtn && headerMenuPopover) {
+      const closeHeaderMenu = () => {
+        headerMenuPopover.classList.add('hidden');
+        headerMenuBtn.setAttribute('aria-expanded', 'false');
+      };
+      headerMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = headerMenuPopover.classList.contains('hidden');
+        if (willOpen) {
+          headerMenuPopover.classList.remove('hidden');
+          headerMenuBtn.setAttribute('aria-expanded', 'true');
+          if (typeof updateProfileThumb === 'function') {
+            requestAnimationFrame(() => updateProfileThumb());
+          }
+        } else {
+          closeHeaderMenu();
+        }
+      });
+      headerMenuPopover.addEventListener('click', (e) => e.stopPropagation());
+      document.addEventListener('click', closeHeaderMenu);
+      document.getElementById('open-profiles-btn')?.addEventListener('click', closeHeaderMenu);
+      headerMenuPopover.querySelectorAll('[data-theme-choice="custom"]').forEach((b) => {
+        b.addEventListener('click', closeHeaderMenu);
+      });
+    }
+
+    applyLanguage(currentLang, false);
+
     document.getElementById('open-changelog-btn').addEventListener('click', () => {
       renderChangelog();
       openModal(changelogModal);
     });
     document.getElementById('close-changelog-btn').addEventListener('click', () => closeModal(changelogModal));
 
-    [historyModal, dbModal, targetModal, addProfileModal, profilesModal, changelogModal, geminiModal, bridgeModal].forEach((modal) => {
+    const customThemeModal = document.getElementById('custom-theme-modal');
+    const themeSwatchGrid = document.getElementById('theme-swatch-grid');
+
+    function renderThemeSwatches() {
+      const darks = APPLE_PALETTES.filter((p) => p.mode === 'dark');
+      const lights = APPLE_PALETTES.filter((p) => p.mode === 'light');
+      const card = (p) => {
+        const active = p.id === customPaletteId && themeChoice === 'custom';
+        return `
+          <button type="button" data-palette-id="${p.id}" class="glass-subtle rounded-2xl p-2.5 flex items-center gap-2.5 text-left transition-transform active:scale-95 ${active ? 'ring-2 ring-sky-400' : ''}">
+            <span class="w-7 h-7 rounded-full shrink-0 border border-white/35 shadow-inner" style="background:${p.preview}"></span>
+            <span class="block text-xs font-medium text-main truncate">${escapeHtml(p.name)}</span>
+          </button>
+        `;
+      };
+      themeSwatchGrid.innerHTML = `
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-dim mb-2">Gelap (10)</p>
+          <div class="grid grid-cols-2 gap-2">${darks.map(card).join('')}</div>
+        </div>
+        <div class="pt-1">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-dim mb-2">Terang (10)</p>
+          <div class="grid grid-cols-2 gap-2">${lights.map(card).join('')}</div>
+        </div>
+      `;
+    }
+    function openCustomThemeModal() {
+      renderThemeSwatches();
+      openModal(customThemeModal);
+    }
+    themeSwatchGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-palette-id]');
+      if (!btn) return;
+      const nextId = btn.getAttribute('data-palette-id');
+      if (nextId === customPaletteId && themeChoice === 'custom') return;
+      customPaletteId = nextId;
+      applyTheme('custom');
+      themeSwatchGrid.querySelectorAll('[data-palette-id]').forEach((el) => {
+        el.classList.toggle('ring-2', el.getAttribute('data-palette-id') === customPaletteId);
+        el.classList.toggle('ring-sky-400', el.getAttribute('data-palette-id') === customPaletteId);
+      });
+    });
+    document.getElementById('close-custom-theme-btn').addEventListener('click', () => closeModal(customThemeModal));
+
+    [historyModal, dbModal, targetModal, addProfileModal, profilesModal, saveDbModal, foodDetailModal, customThemeModal, changelogModal, geminiModal, bridgeModal].forEach((modal) => {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal(modal);
       });

@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M18 42V22h6l8 12 8-12h6v20h-6V31l-8 11-8-11v11h-6z' fill='%2334d399'/%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Kalori &amp; Protein Tracker — v4.8</title>
+  <title>Kalori &amp; Protein Tracker — v4.9</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -207,7 +207,7 @@
     <header class="space-y-3.5 pt-1">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <div class="min-w-0">
-          <p class="text-[11px] font-medium uppercase tracking-widest text-dim">v4.8 • Fix Autocomplete Porsi</p>
+          <p class="text-[11px] font-medium uppercase tracking-widest text-dim">v4.9 • Target Air Otomatis/Manual</p>
           <h1 class="text-2xl font-semibold tracking-tight text-main mt-0.5">Kalori &amp; Protein</h1>
         </div>
 
@@ -303,7 +303,7 @@
       <div class="glass-subtle rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2">
           <span class="text-xs font-medium text-sub">Air</span>
-          <span id="water-total" class="text-xs font-semibold text-sky-400">0 / 2.5L</span>
+          <button id="water-target-btn" type="button" title="Klik buat ubah target air" class="text-xs font-semibold text-sky-400 hover:underline active:scale-95"><span id="water-total">0 / 2.5L</span></button>
           <button id="water-add-250" type="button" class="glass-chip text-[11px] font-medium px-2 py-0.5 rounded-lg active:scale-95">+250ml</button>
           <button id="water-add-500" type="button" class="glass-chip text-[11px] font-medium px-2 py-0.5 rounded-lg active:scale-95">+500ml</button>
           <button id="water-reset-btn" type="button" title="Reset air hari ini" class="text-[11px] text-dim hover:text-rose-400 px-1">↺</button>
@@ -619,6 +619,10 @@
             <div>
               <label for="target-fat" class="block text-xs text-sub mb-1">Lemak (g)</label>
               <input id="target-fat" type="number" min="0" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="col-span-2">
+              <label for="target-water" class="block text-xs text-sub mb-1">Target Air (ml) <span id="target-water-hint" class="text-dim font-normal"></span></label>
+              <input id="target-water" type="number" min="500" step="100" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
             </div>
           </div>
           <button type="submit" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5">Simpan Target Manual</button>
@@ -1095,9 +1099,25 @@
       renderExtra();
     }
 
+    function calcWaterMlFromWeight(weightKg) {
+      const w = parseFloat(weightKg) || 70;
+      return Math.max(1500, Math.round((w * 35) / 100) * 100);
+    }
+
+    function getWaterTargetMl() {
+      const saved = parseInt(target.waterMl, 10);
+      if (saved && saved >= 500) return saved;
+      return calcWaterMlFromWeight(bodyProfile?.weight);
+    }
+
+    function formatLiters(ml) {
+      const l = (ml || 0) / 1000;
+      return Number.isInteger(l) ? l.toFixed(1) : l.toFixed(l * 10 === Math.round(l * 10) ? 1 : 2);
+    }
+
     function renderExtra() {
-      const liters = (dailyExtra.waterMl || 0) / 1000;
-      waterTotalEl.textContent = `${liters.toFixed(liters % 1 === 0 ? 1 : 2)} / 2.5L`;
+      const targetMl = getWaterTargetMl();
+      waterTotalEl.textContent = `${formatLiters(dailyExtra.waterMl || 0)} / ${formatLiters(targetMl)}L`;
       creatineCheck.checked = Boolean(dailyExtra.creatine);
     }
 
@@ -2106,8 +2126,9 @@ Berikan JSON valid persis:
       const protein = Math.round(w * proPerKg);
       const fat = Math.round((calories * 0.25) / 9);
       const carbs = Math.max(0, Math.round((calories - (protein * 4) - (fat * 9)) / 4));
+      const waterMl = calcWaterMlFromWeight(w);
 
-      return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories, protein, carbs, fat, note };
+      return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories, protein, carbs, fat, waterMl, note: `${note} • Air ~${formatLiters(waterMl)}L/hari` };
     }
 
     function updateCalcPreview() {
@@ -2162,7 +2183,7 @@ Berikan JSON valid persis:
         goal: calcGoal
       };
       safeSet(getBodyProfileKey(), bodyProfile);
-      target = { calories: res.calories, protein: res.protein, carbs: res.carbs, fat: res.fat };
+      target = { calories: res.calories, protein: res.protein, carbs: res.carbs, fat: res.fat, waterMl: res.waterMl };
       safeSet(getTargetKey(), target);
       closeModal(targetModal);
       render();
@@ -2181,10 +2202,18 @@ Berikan JSON valid persis:
       document.getElementById('target-pro').value = target.protein;
       document.getElementById('target-carb').value = target.carbs;
       document.getElementById('target-fat').value = target.fat;
+      document.getElementById('target-water').value = getWaterTargetMl();
+      const waterHintEl = document.getElementById('target-water-hint');
+      if (waterHintEl) waterHintEl.textContent = `(rekomendasi ${formatLiters(calcWaterMlFromWeight(bodyProfile?.weight))}L utk ${bodyProfile?.weight || 70} kg)`;
       const tgtSub = document.getElementById('target-modal-subtitle');
       if (tgtSub) tgtSub.textContent = `Profil aktif: ${getActiveProfile().name} • Hitung otomatis atau manual`;
       switchTargetTab('calc');
       openModal(targetModal);
+    });
+    document.getElementById('water-target-btn').addEventListener('click', () => {
+      document.getElementById('open-target-btn').click();
+      switchTargetTab('manual');
+      setTimeout(() => document.getElementById('target-water').focus(), 50);
     });
     document.getElementById('close-target-btn').addEventListener('click', () => closeModal(targetModal));
     targetForm.addEventListener('submit', (e) => {
@@ -2193,7 +2222,8 @@ Berikan JSON valid persis:
         calories: parseInt(document.getElementById('target-cal').value, 10) || 2000,
         protein: parseInt(document.getElementById('target-pro').value, 10) || 90,
         carbs: parseInt(document.getElementById('target-carb').value, 10) || 220,
-        fat: parseInt(document.getElementById('target-fat').value, 10) || 65
+        fat: parseInt(document.getElementById('target-fat').value, 10) || 65,
+        waterMl: parseInt(document.getElementById('target-water').value, 10) || calcWaterMlFromWeight(bodyProfile?.weight)
       };
       safeSet(getTargetKey(), target);
       closeModal(targetModal);

@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M18 42V22h6l8 12 8-12h6v20h-6V31l-8 11-8-11v11h-6z' fill='%2334d399'/%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Kalori &amp; Protein Tracker — v4.2</title>
+  <title>Kalori &amp; Protein Tracker — v4.3</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -175,7 +175,7 @@
     <header class="space-y-3">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <p class="text-[11px] font-medium uppercase tracking-widest text-dim">v4.2 • Liquid Glass + Vision AI</p>
+          <p class="text-[11px] font-medium uppercase tracking-widest text-dim">v4.5 • Multi-User Dinamis</p>
           <h1 class="text-2xl font-semibold tracking-tight text-main mt-0.5">Kalori &amp; Protein</h1>
         </div>
 
@@ -185,6 +185,12 @@
           <button type="button" data-theme-choice="dark" title="Mode Gelap" class="theme-btn text-[11px] font-medium px-2.5 py-1 rounded-full transition-colors">Gelap</button>
           <button type="button" data-theme-choice="system" title="Ikuti Preferensi Device" class="theme-btn text-[11px] font-medium px-2.5 py-1 rounded-full transition-colors">Sistem</button>
         </div>
+      </div>
+
+      <!-- Profile Switcher (Multi-User) -->
+      <div class="flex items-center justify-between gap-2">
+        <div id="profile-tabs" class="glass-subtle rounded-full p-0.5 inline-flex items-center gap-0.5 flex-wrap max-w-full" role="tablist" aria-label="Pilih profil user"></div>
+        <button id="open-profiles-btn" type="button" title="Kelola atau ubah nama profil" class="glass-chip shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full">✎ Kelola</button>
       </div>
 
       <!-- Nav Actions -->
@@ -397,7 +403,7 @@
       <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
         <div>
           <h3 class="text-sm font-semibold text-main">Riwayat 7 Hari &amp; Backup</h3>
-          <p class="text-[11px] text-dim mt-0.5">Klik hari buat lihat atau edit log tanggal itu</p>
+          <p id="history-modal-subtitle" class="text-[11px] text-dim mt-0.5">Klik hari buat lihat atau edit log tanggal itu</p>
         </div>
         <button id="close-history-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
       </div>
@@ -446,7 +452,8 @@
           <button type="button" data-cat="all" class="cat-tab cat-tab-active text-[11px] font-medium px-2.5 py-1 rounded-xl">Semua</button>
           <button type="button" data-cat="custom" class="cat-tab cat-tab-idle text-[11px] font-medium px-2.5 py-1 rounded-xl">Custom Gua</button>
           <button type="button" data-cat="kakilima" class="cat-tab cat-tab-idle text-[11px] font-medium px-2.5 py-1 rounded-xl">Kaki Lima &amp; Warung</button>
-          <button type="button" data-cat="jajanan" class="cat-tab cat-tab-idle text-[11px] font-medium px-2.5 py-1 rounded-xl">Gorengan &amp; Minuman</button>
+          <button type="button" data-cat="jajanan" class="cat-tab cat-tab-idle text-[11px] font-medium px-2.5 py-1 rounded-xl">Gorengan &amp; Jajanan</button>
+          <button type="button" data-cat="minuman" class="cat-tab cat-tab-idle text-[11px] font-medium px-2.5 py-1 rounded-xl">Minuman</button>
           <button type="button" data-cat="pangan" class="cat-tab cat-tab-idle text-[11px] font-medium px-2.5 py-1 rounded-xl">Pangan Utama &amp; Lauk</button>
         </div>
       </div>
@@ -454,38 +461,171 @@
     </div>
   </div>
 
-  <!-- Modal: Edit Target Harian -->
+  <!-- Modal: Edit Target Harian (Kalkulator + Manual) -->
   <div id="target-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
-    <div class="glass-modal rounded-3xl w-full max-w-sm overflow-hidden">
+    <div class="glass-modal rounded-3xl w-full max-w-md max-h-[88vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
-        <h3 class="text-sm font-semibold text-main">Target Harian</h3>
+        <div>
+          <h3 class="text-sm font-semibold text-main">Target Harian</h3>
+          <p id="target-modal-subtitle" class="text-[11px] text-dim mt-0.5">Hitung otomatis (Mifflin-St Jeor) atau atur manual</p>
+        </div>
         <button id="close-target-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
       </div>
-      <form id="target-form" class="p-4 space-y-3">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="target-cal" class="block text-xs text-sub mb-1">Kalori (kcal)</label>
-            <input id="target-cal" type="number" min="100" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label for="target-pro" class="block text-xs text-sub mb-1">Protein (g)</label>
-            <input id="target-pro" type="number" min="10" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label for="target-carb" class="block text-xs text-sub mb-1">Karbo (g)</label>
-            <input id="target-carb" type="number" min="0" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label for="target-fat" class="block text-xs text-sub mb-1">Lemak (g)</label>
-            <input id="target-fat" type="number" min="0" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
-          </div>
+
+      <!-- Target Modal Tabs -->
+      <div class="px-4 pt-3">
+        <div class="glass-subtle rounded-2xl p-1 grid grid-cols-2 gap-1">
+          <button type="button" id="tab-target-calc" class="cat-tab-active text-xs font-medium py-1.5 rounded-xl transition-colors">Kalkulator Otomatis</button>
+          <button type="button" id="tab-target-manual" class="text-xs font-medium py-1.5 rounded-xl text-sub hover:opacity-80 transition-colors">Manual</button>
         </div>
-        <button type="submit" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5">Simpan Target</button>
-      </form>
+      </div>
+
+      <div class="p-4 overflow-y-auto">
+        <!-- Pane: Kalkulator -->
+        <div id="target-calc-pane" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="calc-weight" class="block text-[11px] text-sub mb-1">Berat Badan (kg)</label>
+              <input id="calc-weight" type="number" min="30" max="250" step="0.1" placeholder="78" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="calc-height" class="block text-[11px] text-sub mb-1">Tinggi Badan (cm)</label>
+              <input id="calc-height" type="number" min="120" max="230" step="1" placeholder="172" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="calc-age" class="block text-[11px] text-sub mb-1">Usia (tahun)</label>
+              <input id="calc-age" type="number" min="14" max="90" step="1" placeholder="26" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="calc-gender" class="block text-[11px] text-sub mb-1">Jenis Kelamin</label>
+              <select id="calc-gender" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+                <option value="male">Laki-laki</option>
+                <option value="female">Perempuan</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="calc-activity" class="block text-[11px] text-sub mb-1">Aktivitas Harian</label>
+            <select id="calc-activity" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+              <option value="1.2">Jarang gerak / kerja duduk (×1.2)</option>
+              <option value="1.375">Ringan — olahraga 1–3x/minggu (×1.375)</option>
+              <option value="1.55" selected>Sedang — olahraga 3–5x/minggu (×1.55)</option>
+              <option value="1.725">Aktif — latihan keras 6–7x/minggu (×1.725)</option>
+            </select>
+          </div>
+
+          <div>
+            <p class="text-[11px] text-sub mb-1.5">Goal</p>
+            <div class="grid grid-cols-3 gap-1.5" id="calc-goal-group">
+              <button type="button" data-goal="cut" class="goal-btn cat-tab-active text-xs font-medium py-2 rounded-xl transition-colors">Cutting</button>
+              <button type="button" data-goal="recomp" class="goal-btn cat-tab-idle text-xs font-medium py-2 rounded-xl transition-colors">Recomp</button>
+              <button type="button" data-goal="bulk" class="goal-btn cat-tab-idle text-xs font-medium py-2 rounded-xl transition-colors">Bulking</button>
+            </div>
+          </div>
+
+          <!-- Live Preview Card -->
+          <div class="glass-subtle rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-dim">BMR: <strong id="prev-bmr" class="text-sub">-</strong></span>
+              <span class="text-dim">TDEE: <strong id="prev-tdee" class="text-sub">-</strong></span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-center pt-1">
+              <div class="rounded-xl py-1.5 px-1 track-bar">
+                <p class="text-[10px] text-dim">Kalori</p>
+                <p id="prev-cal" class="text-xs font-semibold text-emerald-400 mt-0.5">-</p>
+              </div>
+              <div class="rounded-xl py-1.5 px-1 track-bar">
+                <p class="text-[10px] text-dim">Protein</p>
+                <p id="prev-pro" class="text-xs font-semibold text-sky-400 mt-0.5">-</p>
+              </div>
+              <div class="rounded-xl py-1.5 px-1 track-bar">
+                <p class="text-[10px] text-dim">Karbo</p>
+                <p id="prev-carb" class="text-xs font-semibold text-main mt-0.5">-</p>
+              </div>
+              <div class="rounded-xl py-1.5 px-1 track-bar">
+                <p class="text-[10px] text-dim">Lemak</p>
+                <p id="prev-fat" class="text-xs font-semibold text-main mt-0.5">-</p>
+              </div>
+            </div>
+            <p id="prev-note" class="text-[10px] text-dim text-center">Defisit -400 kcal • Protein 2.0 g/kg BB</p>
+          </div>
+
+          <button id="apply-calc-target-btn" type="button" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5">
+            Terapkan Target Ini
+          </button>
+        </div>
+
+        <!-- Pane: Manual -->
+        <form id="target-form" class="hidden space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="target-cal" class="block text-xs text-sub mb-1">Kalori (kcal)</label>
+              <input id="target-cal" type="number" min="100" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="target-pro" class="block text-xs text-sub mb-1">Protein (g)</label>
+              <input id="target-pro" type="number" min="10" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="target-carb" class="block text-xs text-sub mb-1">Karbo (g)</label>
+              <input id="target-carb" type="number" min="0" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="target-fat" class="block text-xs text-sub mb-1">Lemak (g)</label>
+              <input id="target-fat" type="number" min="0" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <button type="submit" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5">Simpan Target Manual</button>
+        </form>
+      </div>
     </div>
   </div>
 
   <!-- Modal: Gemini API Key Setup (Free Tier) -->
+  <!-- Add New User Modal -->
+  <div id="add-profile-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-sm overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-main">Tambah User Baru</h3>
+          <p class="text-[11px] text-dim mt-0.5">Punya log, target &amp; air sendiri</p>
+        </div>
+        <button id="close-add-profile-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
+      </div>
+      <form id="add-profile-form" class="p-4 space-y-3">
+        <div>
+          <label for="new-profile-name" class="block text-xs text-sub mb-1">Nama Tab / User</label>
+          <input id="new-profile-name" type="text" maxlength="20" required placeholder="Cth: Budi, Pasangan, Adik" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <button type="submit" class="accent-btn w-full font-medium text-sm rounded-2xl py-2.5">+ Tambah User</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profiles Manage Modal -->
+  <div id="profiles-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-modal rounded-3xl w-full max-w-sm max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-main">Kelola Profil User</h3>
+          <p class="text-[11px] text-dim mt-0.5">Ubah nama atau hapus profil tambahan</p>
+        </div>
+        <button id="close-profiles-btn" type="button" class="glass-chip text-xs px-2.5 py-1 rounded-xl">Tutup</button>
+      </div>
+      <form id="profiles-form" class="p-4 overflow-y-auto space-y-3">
+        <div id="profiles-manage-list" class="space-y-2.5"></div>
+        <p class="text-[11px] text-dim leading-relaxed">
+          Database makanan custom, tema tampilan, dan Gemini API Key dipakai bareng semua user.
+        </p>
+        <div class="flex gap-2">
+          <button id="manage-add-profile-btn" type="button" class="glass-chip text-xs font-medium px-3 py-2.5 rounded-2xl shrink-0">+ User</button>
+          <button type="submit" class="flex-1 accent-btn font-medium text-sm rounded-2xl py-2.5">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="gemini-modal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
     <div class="glass-modal rounded-3xl w-full max-w-md overflow-hidden">
       <div class="px-4 py-3.5 border-b border-soft flex items-center justify-between">
@@ -615,9 +755,31 @@
       { id: 'martabak-manis', cat: 'jajanan', name: 'Martabak Manis Coklat Keju', keywords: ['martabak manis', 'terang bulan'], unit: 'potong', baseQty: 1, cal: 260, pro: 4.5, carb: 34, fat: 12, fiber: 1 },
       { id: 'roti-bakar-ck', cat: 'jajanan', name: 'Roti Bakar Coklat Keju (1 Porsi)', keywords: ['roti bakar'], unit: 'porsi', baseQty: 1, cal: 460, pro: 11, carb: 58, fat: 20, fiber: 2 },
       { id: 'bubur-kacang-hijau', cat: 'jajanan', name: 'Bubur Kacang Hijau (dg Santan & Gula)', keywords: ['bubur kacang hijau', 'burjo', 'bubur burjo'], unit: 'mangkok', baseQty: 1, cal: 290, pro: 8, carb: 48, fat: 7.5, fiber: 5 },
-      { id: 'kopi-susu-aren', cat: 'jajanan', name: 'Es Kopi Susu Gula Aren', keywords: ['kopi susu', 'kopi susu gula aren', 'es kopi susu'], unit: 'gelas', baseQty: 1, cal: 190, pro: 3.5, carb: 28, fat: 7, fiber: 0 },
-      { id: 'es-teh-manis', cat: 'jajanan', name: 'Es Teh Manis', keywords: ['es teh manis', 'teh manis'], unit: 'gelas', baseQty: 1, cal: 90, pro: 0, carb: 22, fat: 0, fiber: 0 },
-      { id: 'americano', cat: 'jajanan', name: 'Kopi Hitam / Americano (Tanpa Gula)', keywords: ['americano', 'kopi hitam', 'espresso'], unit: 'gelas', baseQty: 1, cal: 5, pro: 0.3, carb: 0.8, fat: 0, fiber: 0 },
+      // --- MINUMAN UMUM & KOPI ---
+      { id: 'kopi-susu-aren', cat: 'minuman', name: 'Es Kopi Susu Gula Aren', keywords: ['kopi susu', 'kopi susu gula aren', 'es kopi susu', 'kopsus'], unit: 'gelas', baseQty: 1, cal: 190, pro: 3.5, carb: 28, fat: 7, fiber: 0 },
+      { id: 'kopi-susu-less-sugar', cat: 'minuman', name: 'Es Kopi Susu Less Sugar', keywords: ['kopi susu less sugar', 'kopsus less sugar'], unit: 'gelas', baseQty: 1, cal: 130, pro: 3.5, carb: 15, fat: 6, fiber: 0 },
+      { id: 'americano', cat: 'minuman', name: 'Americano / Kopi Hitam (Tanpa Gula)', keywords: ['americano', 'iced americano', 'kopi hitam', 'espresso', 'long black'], unit: 'gelas', baseQty: 1, cal: 5, pro: 0.3, carb: 0.8, fat: 0, fiber: 0 },
+      { id: 'cafe-latte-unsweet', cat: 'minuman', name: 'Cafe Latte / Cappuccino (Tanpa Gula)', keywords: ['cafe latte', 'latte', 'cappuccino', 'flat white'], unit: 'gelas', baseQty: 1, cal: 120, pro: 6.5, carb: 9.5, fat: 6.5, fiber: 0 },
+      { id: 'kopi-sachet', cat: 'minuman', name: 'Kopi Sachet Instan (3-in-1)', keywords: ['kopi sachet', 'kopi kapal api', 'kopi mix', 'good day', 'torabika'], unit: 'sachet', baseQty: 1, cal: 95, pro: 0.5, carb: 17, fat: 2.5, fiber: 0 },
+      { id: 'es-teh-tawar', cat: 'minuman', name: 'Es Teh Tawar / Teh Hangat Tawar', keywords: ['es teh tawar', 'teh tawar', 'teh hijau tawar', 'ocha'], unit: 'gelas', baseQty: 1, cal: 2, pro: 0, carb: 0.5, fat: 0, fiber: 0 },
+      { id: 'es-teh-manis', cat: 'minuman', name: 'Es Teh Manis / Teh Hangat Manis', keywords: ['es teh manis', 'teh manis', 'es teh'], unit: 'gelas', baseQty: 1, cal: 90, pro: 0, carb: 22, fat: 0, fiber: 0 },
+      { id: 'lemon-tea', cat: 'minuman', name: 'Es Lemon Tea / Lychee Tea', keywords: ['lemon tea', 'es lemon tea', 'lychee tea'], unit: 'gelas', baseQty: 1, cal: 110, pro: 0, carb: 27, fat: 0, fiber: 0 },
+      { id: 'teh-tarik', cat: 'minuman', name: 'Teh Tarik (Dingin/Hangat)', keywords: ['teh tarik', 'thai tea'], unit: 'gelas', baseQty: 1, cal: 210, pro: 3, carb: 34, fat: 6.5, fiber: 0 },
+      { id: 'matcha-latte', cat: 'minuman', name: 'Matcha Latte (Manis Normal)', keywords: ['matcha latte', 'green tea latte', 'matcha'], unit: 'gelas', baseQty: 1, cal: 210, pro: 6, carb: 30, fat: 7.5, fiber: 0 },
+      { id: 'es-coklat', cat: 'minuman', name: 'Es Coklat / Chocolate Drink', keywords: ['es coklat', 'coklat', 'milo', 'chocolate'], unit: 'gelas', baseQty: 1, cal: 220, pro: 5.5, carb: 33, fat: 7.5, fiber: 1.5 },
+      { id: 'milk-tea-boba', cat: 'minuman', name: 'Brown Sugar Milk Tea / Boba (Normal Sugar)', keywords: ['boba', 'milk tea', 'brown sugar', 'bubble tea'], unit: 'cup', baseQty: 1, cal: 340, pro: 4, carb: 64, fat: 8, fiber: 0.5 },
+      { id: 'es-jeruk', cat: 'minuman', name: 'Es Jeruk Peras (Gula Normal)', keywords: ['es jeruk', 'jeruk peras', 'jeruk hangat'], unit: 'gelas', baseQty: 1, cal: 110, pro: 1, carb: 26, fat: 0.2, fiber: 0.5 },
+      { id: 'air-kelapa', cat: 'minuman', name: 'Air Kelapa Muda Murni (Tanpa Gula)', keywords: ['air kelapa', 'kelapa muda', 'degan'], unit: 'gelas', baseQty: 1, cal: 46, pro: 1.7, carb: 9, fat: 0.5, fiber: 2.6 },
+      { id: 'jus-alpukat', cat: 'minuman', name: 'Jus Alpukat (Susu Kental Manis/Coklat)', keywords: ['jus alpukat', 'es alpukat'], unit: 'gelas', baseQty: 1, cal: 320, pro: 4, carb: 34, fat: 19, fiber: 6 },
+      { id: 'jus-jambu-mangga', cat: 'minuman', name: 'Jus Buah Manis (Mangga / Jambu / Jeruk)', keywords: ['jus mangga', 'jus jambu', 'jus buah'], unit: 'gelas', baseQty: 1, cal: 165, pro: 1.5, carb: 38, fat: 0.5, fiber: 2.5 },
+      { id: 'susu-uht-fullcream-kotak', cat: 'minuman', name: 'Susu UHT Full Cream (Kotak 250ml)', keywords: ['susu uht', 'susu kotak', 'ultra milk full cream'], unit: 'kotak', baseQty: 1, cal: 150, pro: 8, carb: 12, fat: 8, fiber: 0 },
+      { id: 'susu-uht-lowfat-kotak', cat: 'minuman', name: 'Susu UHT Low Fat (Kotak 250ml)', keywords: ['susu uht low fat', 'ultra milk low fat'], unit: 'kotak', baseQty: 1, cal: 105, pro: 8.5, carb: 12.5, fat: 2.5, fiber: 0 },
+      { id: 'susu-uht-coklat-kotak', cat: 'minuman', name: 'Susu UHT Coklat (Kotak 250ml)', keywords: ['susu coklat', 'susu uht coklat'], unit: 'kotak', baseQty: 1, cal: 185, pro: 7.5, carb: 26, fat: 6, fiber: 1 },
+      { id: 'yakult', cat: 'minuman', name: 'Minuman Probiotik (Yakult 65ml)', keywords: ['yakult'], unit: 'botol', baseQty: 1, cal: 50, pro: 0.8, carb: 12, fat: 0, fiber: 0 },
+      { id: 'isotonik', cat: 'minuman', name: 'Minuman Isotonik (Pocari 350ml)', keywords: ['pocari', 'isotonik', 'pocari sweat', 'mizone'], unit: 'botol', baseQty: 1, cal: 85, pro: 0, carb: 21, fat: 0, fiber: 0 },
+      { id: 'cola-kaleng', cat: 'minuman', name: 'Soda / Cola Regular (Kaleng 330ml)', keywords: ['coca cola', 'cola', 'soda', 'sprite', 'fanta'], unit: 'kaleng', baseQty: 1, cal: 140, pro: 0, carb: 35, fat: 0, fiber: 0 },
+      { id: 'cola-zero', cat: 'minuman', name: 'Soda Zero Sugar (Kaleng 330ml)', keywords: ['coke zero', 'cola zero', 'sprite zero', 'zero sugar'], unit: 'kaleng', baseQty: 1, cal: 0, pro: 0, carb: 0, fat: 0, fiber: 0 },
+      { id: 'air-putih', cat: 'minuman', name: 'Air Putih / Mineral', keywords: ['air putih', 'air mineral', 'aqua'], unit: 'gelas', baseQty: 1, cal: 0, pro: 0, carb: 0, fat: 0, fiber: 0 },
 
       // --- PANGAN UTAMA & BAHAN POKOK ---
       { id: 'telur-rebus-butir', cat: 'pangan', name: 'Telur Rebus Utuh', keywords: ['telur rebus', 'telor rebus', 'telur', 'telor', 'egg'], unit: 'butir', baseQty: 1, cal: 78, pro: 6.3, carb: 0.6, fat: 5.3, fiber: 0 },
@@ -684,9 +846,12 @@
     // ==========================================
     // 2. STATE & STORAGE HELPERS
     // ==========================================
+    const PROFILES_LIST_KEY = 'macro_tracker_profiles';
+    const ACTIVE_PROFILE_KEY = 'macro_tracker_active_profile';
     const LOG_PREFIX = 'macro_tracker_logs_';
     const DAILY_EXTRA_PREFIX = 'macro_tracker_extra_';
     const TARGET_KEY = 'macro_tracker_target';
+    const PROFILE_KEY = 'macro_tracker_body_profile';
     const CUSTOM_DB_KEY = 'macro_tracker_custom_db';
     const QUICK_PINS_KEY = 'macro_tracker_quick_pins';
     const THEME_KEY = 'macro_tracker_theme';
@@ -694,6 +859,10 @@
     const GEMINI_MODEL_STORAGE = 'macro_tracker_gemini_model';
 
     const DEFAULT_TARGET = { calories: 2000, protein: 90, carbs: 220, fat: 65 };
+    const DEFAULT_BODY_PROFILE = { weight: 78, height: 172, age: 26, gender: 'male', activity: 1.55, goal: 'cut' };
+    const DEFAULT_PROFILES = [
+      { id: 'u1', name: 'User 1' }
+    ];
 
     function getTodayDateStr() {
       const d = new Date();
@@ -715,13 +884,42 @@
       } catch {}
     }
 
+    let profiles = safeGet(PROFILES_LIST_KEY, DEFAULT_PROFILES);
+    if (!Array.isArray(profiles) || profiles.length < 1) profiles = [...DEFAULT_PROFILES];
+    let activeProfileId = 'u1';
+    try {
+      const savedPid = localStorage.getItem(ACTIVE_PROFILE_KEY);
+      if (savedPid && profiles.some((p) => p.id === savedPid)) activeProfileId = savedPid;
+    } catch {}
+
+    // u1 preserves exact legacy keys so existing data is never lost
+    function getLogPrefix(pid = activeProfileId) {
+      return pid === 'u1' ? LOG_PREFIX : `macro_tracker_${pid}_logs_`;
+    }
+    function getExtraPrefix(pid = activeProfileId) {
+      return pid === 'u1' ? DAILY_EXTRA_PREFIX : `macro_tracker_${pid}_extra_`;
+    }
+    function getTargetKey(pid = activeProfileId) {
+      return pid === 'u1' ? TARGET_KEY : `macro_tracker_${pid}_target`;
+    }
+    function getBodyProfileKey(pid = activeProfileId) {
+      return pid === 'u1' ? PROFILE_KEY : `macro_tracker_${pid}_body_profile`;
+    }
+    function getQuickPinsKey(pid = activeProfileId) {
+      return pid === 'u1' ? QUICK_PINS_KEY : `macro_tracker_${pid}_quick_pins`;
+    }
+    function getActiveProfile() {
+      return profiles.find((p) => p.id === activeProfileId) || profiles[0];
+    }
+
     const todayStr = getTodayDateStr();
     let activeDateStr = todayStr;
-    let target = safeGet(TARGET_KEY, DEFAULT_TARGET);
-    let meals = safeGet(LOG_PREFIX + activeDateStr, []);
-    let dailyExtra = safeGet(DAILY_EXTRA_PREFIX + activeDateStr, { waterMl: 0, creatine: false });
+    let target = safeGet(getTargetKey(), DEFAULT_TARGET);
+    let bodyProfile = safeGet(getBodyProfileKey(), { ...DEFAULT_BODY_PROFILE });
+    let meals = safeGet(getLogPrefix() + activeDateStr, []);
+    let dailyExtra = safeGet(getExtraPrefix() + activeDateStr, { waterMl: 0, creatine: false });
     let customFoods = safeGet(CUSTOM_DB_KEY, []);
-    let quickPins = safeGet(QUICK_PINS_KEY, DEFAULT_QUICK_PINS);
+    let quickPins = safeGet(getQuickPinsKey(), DEFAULT_QUICK_PINS);
     let activeDbCategory = 'all';
     let themeChoice = 'system';
     let geminiKey = '';
@@ -843,7 +1041,7 @@
     // 5. WATER & CREATINE + QUICK ADD
     // ==========================================
     function saveExtra() {
-      safeSet(DAILY_EXTRA_PREFIX + activeDateStr, dailyExtra);
+      safeSet(getExtraPrefix() + activeDateStr, dailyExtra);
       renderExtra();
     }
 
@@ -919,7 +1117,7 @@
         fat: round1(item.fat * ratio),
         fiber: round1(item.fiber * ratio)
       });
-      safeSet(LOG_PREFIX + activeDateStr, meals);
+      safeSet(getLogPrefix() + activeDateStr, meals);
       render();
     });
 
@@ -985,7 +1183,7 @@
       const text = rawText.trim().toLowerCase();
       if (!text) return null;
 
-      const qtyMatch = text.match(/(\d+(?:[.,]\d+)?)\s*(g|gr|gram|ml|butir|biji|sdm|porsi|potong|gelas|mangkok|ekor|scoop|bungkus|x)?/i);
+      const qtyMatch = text.match(/(\d+(?:[.,]\d+)?)\s*(g|gr|gram|ml|butir|biji|sdm|porsi|potong|gelas|mangkok|ekor|scoop|bungkus|cup|botol|kotak|kaleng|sachet|x)?/i);
       let qty = null;
       let cleanedQuery = text;
 
@@ -1439,7 +1637,7 @@ Berikan JSON valid persis:
         safeSet(CUSTOM_DB_KEY, customFoods);
       }
 
-      safeSet(LOG_PREFIX + activeDateStr, meals);
+      safeSet(getLogPrefix() + activeDateStr, meals);
       form.reset();
       fiberInput.value = '0';
       clearPhoto();
@@ -1454,20 +1652,20 @@ Berikan JSON valid persis:
       const btn = e.target.closest('[data-delete-id]');
       if (!btn) return;
       meals = meals.filter((m) => m.id !== btn.getAttribute('data-delete-id'));
-      safeSet(LOG_PREFIX + activeDateStr, meals);
+      safeSet(getLogPrefix() + activeDateStr, meals);
       render();
     });
 
     clearBtn.addEventListener('click', () => {
       meals = [];
-      safeSet(LOG_PREFIX + activeDateStr, meals);
+      safeSet(getLogPrefix() + activeDateStr, meals);
       render();
     });
 
     document.getElementById('back-today-btn').addEventListener('click', () => {
       activeDateStr = todayStr;
-      meals = safeGet(LOG_PREFIX + activeDateStr, []);
-      dailyExtra = safeGet(DAILY_EXTRA_PREFIX + activeDateStr, { waterMl: 0, creatine: false });
+      meals = safeGet(getLogPrefix() + activeDateStr, []);
+      dailyExtra = safeGet(getExtraPrefix() + activeDateStr, { waterMl: 0, creatine: false });
       render();
     });
 
@@ -1482,7 +1680,7 @@ Berikan JSON valid persis:
         const d = new Date();
         d.setDate(d.getDate() - i);
         const dateKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        const dayMeals = safeGet(LOG_PREFIX + dateKey, []);
+        const dayMeals = safeGet(getLogPrefix() + dateKey, []);
         const cal = dayMeals.reduce((s, x) => s + x.calories, 0);
         const pro = dayMeals.reduce((s, x) => s + x.protein, 0);
 
@@ -1501,6 +1699,8 @@ Berikan JSON valid persis:
         });
       }
 
+      const histSub = document.getElementById('history-modal-subtitle');
+      if (histSub) histSub.textContent = `Ringkasan 7 hari • ${getActiveProfile().name} • Klik hari buat lihat log`;
       avgCal7dEl.textContent = loggedDaysCount ? `${Math.round(sumCal7 / loggedDaysCount)} kcal` : '0 kcal';
       avgPro7dEl.textContent = loggedDaysCount ? `${formatNum(round1(sumPro7 / loggedDaysCount))} g` : '0 g';
 
@@ -1533,8 +1733,8 @@ Berikan JSON valid persis:
       const btn = e.target.closest('[data-history-date]');
       if (!btn) return;
       activeDateStr = btn.getAttribute('data-history-date');
-      meals = safeGet(LOG_PREFIX + activeDateStr, []);
-      dailyExtra = safeGet(DAILY_EXTRA_PREFIX + activeDateStr, { waterMl: 0, creatine: false });
+      meals = safeGet(getLogPrefix() + activeDateStr, []);
+      dailyExtra = safeGet(getExtraPrefix() + activeDateStr, { waterMl: 0, creatine: false });
       closeModal(historyModal);
       render();
     });
@@ -1542,14 +1742,25 @@ Berikan JSON valid persis:
     document.getElementById('export-data-btn').addEventListener('click', () => {
       const logs = {};
       const extras = {};
+      const profilesData = {};
+      profiles.forEach((p) => {
+        profilesData[p.id] = {
+          target: safeGet(getTargetKey(p.id), DEFAULT_TARGET),
+          bodyProfile: safeGet(getBodyProfileKey(p.id), { ...DEFAULT_BODY_PROFILE }),
+          quickPins: safeGet(getQuickPinsKey(p.id), DEFAULT_QUICK_PINS)
+        };
+      });
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k && k.startsWith(LOG_PREFIX)) logs[k] = safeGet(k, []);
-          if (k && k.startsWith(DAILY_EXTRA_PREFIX)) extras[k] = safeGet(k, {});
+          if (!k) continue;
+          const isLog = profiles.some((p) => k.startsWith(getLogPrefix(p.id)));
+          const isExtra = profiles.some((p) => k.startsWith(getExtraPrefix(p.id)));
+          if (isLog) logs[k] = safeGet(k, []);
+          if (isExtra) extras[k] = safeGet(k, {});
         }
       } catch {}
-      const payload = { version: 4.2, target, customFoods, quickPins, logs, extras };
+      const payload = { version: 4.5, profiles, activeProfileId, profilesData, target, customFoods, quickPins, logs, extras };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1568,21 +1779,33 @@ Berikan JSON valid persis:
       reader.onload = () => {
         try {
           const data = JSON.parse(String(reader.result));
-          if (data.target) { target = data.target; safeSet(TARGET_KEY, target); }
+          if (Array.isArray(data.profiles) && data.profiles.length >= 1) {
+            profiles = data.profiles;
+            safeSet(PROFILES_LIST_KEY, profiles);
+          }
+          if (data.profilesData && typeof data.profilesData === 'object') {
+            for (const [pid, pdata] of Object.entries(data.profilesData)) {
+              if (pdata.target) safeSet(getTargetKey(pid), pdata.target);
+              if (pdata.bodyProfile) safeSet(getBodyProfileKey(pid), pdata.bodyProfile);
+              if (Array.isArray(pdata.quickPins)) safeSet(getQuickPinsKey(pid), pdata.quickPins);
+            }
+          } else {
+            if (data.target) safeSet(getTargetKey('u1'), data.target);
+            if (Array.isArray(data.quickPins)) safeSet(getQuickPinsKey('u1'), data.quickPins);
+          }
           if (Array.isArray(data.customFoods)) { customFoods = data.customFoods; safeSet(CUSTOM_DB_KEY, customFoods); }
-          if (Array.isArray(data.quickPins)) { quickPins = data.quickPins; safeSet(QUICK_PINS_KEY, quickPins); }
           if (data.logs && typeof data.logs === 'object') {
             for (const [k, v] of Object.entries(data.logs)) {
-              if (k.startsWith(LOG_PREFIX) && Array.isArray(v)) safeSet(k, v);
+              if (k.startsWith('macro_tracker_') && k.includes('_logs_') && Array.isArray(v)) safeSet(k, v);
             }
           }
           if (data.extras && typeof data.extras === 'object') {
             for (const [k, v] of Object.entries(data.extras)) {
-              if (k.startsWith(DAILY_EXTRA_PREFIX) && v) safeSet(k, v);
+              if (k.startsWith('macro_tracker_') && k.includes('_extra_') && v) safeSet(k, v);
             }
           }
-          meals = safeGet(LOG_PREFIX + activeDateStr, []);
-          dailyExtra = safeGet(DAILY_EXTRA_PREFIX + activeDateStr, { waterMl: 0, creatine: false });
+          loadProfileState();
+          renderProfileTabs();
           renderQuickAdd();
           renderHistoryModal();
           render();
@@ -1686,7 +1909,7 @@ Berikan JSON valid persis:
         customFoods = customFoods.filter((f) => f.id !== id);
         quickPins = quickPins.filter((p) => p.id !== id);
         safeSet(CUSTOM_DB_KEY, customFoods);
-        safeSet(QUICK_PINS_KEY, quickPins);
+        safeSet(getQuickPinsKey(), quickPins);
         renderQuickAdd();
         renderDbList(dbSearch.value);
         return;
@@ -1699,7 +1922,7 @@ Berikan JSON valid persis:
         const idx = quickPins.findIndex((p) => p.id === id);
         if (idx >= 0) quickPins.splice(idx, 1);
         else quickPins.push({ id, qty });
-        safeSet(QUICK_PINS_KEY, quickPins);
+        safeSet(getQuickPinsKey(), quickPins);
         renderQuickAdd();
         renderDbList(dbSearch.value);
         return;
@@ -1719,12 +1942,141 @@ Berikan JSON valid persis:
       nameInput.focus();
     });
 
-    // Target Modal
+    // Target Modal (Kalkulator + Manual)
+    const tabTargetCalc = document.getElementById('tab-target-calc');
+    const tabTargetManual = document.getElementById('tab-target-manual');
+    const targetCalcPane = document.getElementById('target-calc-pane');
+    const calcWeight = document.getElementById('calc-weight');
+    const calcHeight = document.getElementById('calc-height');
+    const calcAge = document.getElementById('calc-age');
+    const calcGender = document.getElementById('calc-gender');
+    const calcActivity = document.getElementById('calc-activity');
+    let calcGoal = bodyProfile.goal || 'cut';
+
+    function switchTargetTab(tab) {
+      const isCalc = tab === 'calc';
+      targetCalcPane.classList.toggle('hidden', !isCalc);
+      targetForm.classList.toggle('hidden', isCalc);
+      tabTargetCalc.className = isCalc
+        ? 'cat-tab-active text-xs font-medium py-1.5 rounded-xl transition-colors'
+        : 'text-xs font-medium py-1.5 rounded-xl text-sub hover:opacity-80 transition-colors';
+      tabTargetManual.className = !isCalc
+        ? 'cat-tab-active text-xs font-medium py-1.5 rounded-xl transition-colors'
+        : 'text-xs font-medium py-1.5 rounded-xl text-sub hover:opacity-80 transition-colors';
+    }
+
+    function computeTargets() {
+      const w = parseFloat(calcWeight.value) || 0;
+      const h = parseFloat(calcHeight.value) || 0;
+      const a = parseFloat(calcAge.value) || 0;
+      const g = calcGender.value;
+      const act = parseFloat(calcActivity.value) || 1.55;
+
+      if (w <= 0 || h <= 0 || a <= 0) return null;
+
+      // Mifflin-St Jeor Equation
+      const bmr = (10 * w) + (6.25 * h) - (5 * a) + (g === 'male' ? 5 : -161);
+      const tdee = bmr * act;
+
+      let calAdj = 0;
+      let proPerKg = 2.0;
+      let note = '';
+      if (calcGoal === 'cut') {
+        calAdj = -400;
+        proPerKg = 2.0;
+        note = 'Defisit -400 kcal • Protein 2.0 g/kg BB (jaga otot)';
+      } else if (calcGoal === 'recomp') {
+        calAdj = 0;
+        proPerKg = 2.0;
+        note = 'Maintenance (TDEE) • Protein 2.0 g/kg BB (body recomp)';
+      } else {
+        calAdj = 300;
+        proPerKg = 1.8;
+        note = 'Surplus +300 kcal • Protein 1.8 g/kg BB (lean bulk)';
+      }
+
+      const calories = Math.max(1200, Math.round(tdee + calAdj));
+      const protein = Math.round(w * proPerKg);
+      const fat = Math.round((calories * 0.25) / 9);
+      const carbs = Math.max(0, Math.round((calories - (protein * 4) - (fat * 9)) / 4));
+
+      return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories, protein, carbs, fat, note };
+    }
+
+    function updateCalcPreview() {
+      document.querySelectorAll('.goal-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-goal') === calcGoal;
+        btn.className = `goal-btn text-xs font-medium py-2 rounded-xl transition-colors ${active ? 'cat-tab-active' : 'cat-tab-idle'}`;
+      });
+      const res = computeTargets();
+      if (!res) {
+        document.getElementById('prev-bmr').textContent = '-';
+        document.getElementById('prev-tdee').textContent = '-';
+        document.getElementById('prev-cal').textContent = '-';
+        document.getElementById('prev-pro').textContent = '-';
+        document.getElementById('prev-carb').textContent = '-';
+        document.getElementById('prev-fat').textContent = '-';
+        document.getElementById('prev-note').textContent = 'Isi berat, tinggi, dan usia buat lihat hasil';
+        return;
+      }
+      document.getElementById('prev-bmr').textContent = `${res.bmr} kcal`;
+      document.getElementById('prev-tdee').textContent = `${res.tdee} kcal`;
+      document.getElementById('prev-cal').textContent = `${res.calories}`;
+      document.getElementById('prev-pro').textContent = `${res.protein}g`;
+      document.getElementById('prev-carb').textContent = `${res.carbs}g`;
+      document.getElementById('prev-fat').textContent = `${res.fat}g`;
+      document.getElementById('prev-note').textContent = res.note;
+    }
+
+    tabTargetCalc.addEventListener('click', () => switchTargetTab('calc'));
+    tabTargetManual.addEventListener('click', () => switchTargetTab('manual'));
+
+    [calcWeight, calcHeight, calcAge, calcGender, calcActivity].forEach((el) => {
+      el.addEventListener('input', updateCalcPreview);
+      el.addEventListener('change', updateCalcPreview);
+    });
+
+    document.getElementById('calc-goal-group').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-goal]');
+      if (!btn) return;
+      calcGoal = btn.getAttribute('data-goal');
+      updateCalcPreview();
+    });
+
+    document.getElementById('apply-calc-target-btn').addEventListener('click', () => {
+      const res = computeTargets();
+      if (!res) return;
+      bodyProfile = {
+        weight: parseFloat(calcWeight.value) || 78,
+        height: parseFloat(calcHeight.value) || 172,
+        age: parseFloat(calcAge.value) || 26,
+        gender: calcGender.value,
+        activity: parseFloat(calcActivity.value) || 1.55,
+        goal: calcGoal
+      };
+      safeSet(getBodyProfileKey(), bodyProfile);
+      target = { calories: res.calories, protein: res.protein, carbs: res.carbs, fat: res.fat };
+      safeSet(getTargetKey(), target);
+      closeModal(targetModal);
+      render();
+    });
+
     document.getElementById('open-target-btn').addEventListener('click', () => {
+      calcWeight.value = bodyProfile.weight || '';
+      calcHeight.value = bodyProfile.height || '';
+      calcAge.value = bodyProfile.age || '';
+      calcGender.value = bodyProfile.gender || 'male';
+      calcActivity.value = String(bodyProfile.activity || 1.55);
+      calcGoal = bodyProfile.goal || 'cut';
+      updateCalcPreview();
+
       document.getElementById('target-cal').value = target.calories;
       document.getElementById('target-pro').value = target.protein;
       document.getElementById('target-carb').value = target.carbs;
       document.getElementById('target-fat').value = target.fat;
+      const tgtSub = document.getElementById('target-modal-subtitle');
+      if (tgtSub) tgtSub.textContent = `Profil aktif: ${getActiveProfile().name} • Hitung otomatis atau manual`;
+      switchTargetTab('calc');
       openModal(targetModal);
     });
     document.getElementById('close-target-btn').addEventListener('click', () => closeModal(targetModal));
@@ -1736,7 +2088,7 @@ Berikan JSON valid persis:
         carbs: parseInt(document.getElementById('target-carb').value, 10) || 220,
         fat: parseInt(document.getElementById('target-fat').value, 10) || 65
       };
-      safeSet(TARGET_KEY, target);
+      safeSet(getTargetKey(), target);
       closeModal(targetModal);
       render();
     });
@@ -1771,13 +2123,161 @@ Berikan JSON valid persis:
       render();
     });
 
-    [historyModal, dbModal, targetModal, geminiModal, bridgeModal].forEach((modal) => {
+    // Profile Switcher (Multi-User Dinamis)
+    const profileTabsEl = document.getElementById('profile-tabs');
+    const addProfileModal = document.getElementById('add-profile-modal');
+    const addProfileForm = document.getElementById('add-profile-form');
+    const newProfileNameInput = document.getElementById('new-profile-name');
+    const profilesModal = document.getElementById('profiles-modal');
+    const profilesForm = document.getElementById('profiles-form');
+    const profilesManageList = document.getElementById('profiles-manage-list');
+
+    function loadProfileState() {
+      target = safeGet(getTargetKey(), DEFAULT_TARGET);
+      bodyProfile = safeGet(getBodyProfileKey(), { ...DEFAULT_BODY_PROFILE });
+      meals = safeGet(getLogPrefix() + activeDateStr, []);
+      dailyExtra = safeGet(getExtraPrefix() + activeDateStr, { waterMl: 0, creatine: false });
+      quickPins = safeGet(getQuickPinsKey(), DEFAULT_QUICK_PINS);
+    }
+
+    function renderProfileTabs() {
+      if (!profileTabsEl) return;
+      const tabsHtml = profiles.map((p) => {
+        const active = p.id === activeProfileId;
+        return `<button type="button" role="tab" aria-selected="${active}" data-profile-id="${escapeHtml(p.id)}" class="text-xs font-medium px-3 py-1 rounded-full transition-colors ${active ? 'cat-tab-active' : 'text-sub hover:opacity-80'}">${escapeHtml(p.name)}</button>`;
+      }).join('');
+      const addBtnHtml = `<button type="button" data-add-profile="true" title="Tambah User Baru" aria-label="Tambah user baru" class="text-xs font-semibold px-2.5 py-1 rounded-full text-sub hover:text-main hover:opacity-100 transition-colors">+</button>`;
+      profileTabsEl.innerHTML = tabsHtml + addBtnHtml;
+    }
+
+    function openAddProfileModal() {
+      newProfileNameInput.value = '';
+      openModal(addProfileModal);
+      setTimeout(() => newProfileNameInput.focus(), 50);
+    }
+
+    function switchProfile(pid) {
+      if (pid === activeProfileId || !profiles.some((p) => p.id === pid)) return;
+      activeProfileId = pid;
+      try { localStorage.setItem(ACTIVE_PROFILE_KEY, pid); } catch {}
+      loadProfileState();
+      renderProfileTabs();
+      renderQuickAdd();
+      render();
+    }
+
+    function renderProfilesManageList() {
+      profilesManageList.innerHTML = profiles.map((p, idx) => {
+        const isPrimary = p.id === 'u1';
+        const canDelete = !isPrimary && profiles.length > 1;
+        return `
+          <div class="flex items-center gap-2">
+            <div class="flex-1 min-w-0">
+              <label class="block text-[11px] text-dim mb-1">${isPrimary ? `Profil ${idx + 1} (utama / data lama)` : `Profil ${idx + 1}`}</label>
+              <input type="text" data-rename-id="${escapeHtml(p.id)}" value="${escapeHtml(p.name)}" maxlength="20" required class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            ${canDelete ? `<button type="button" data-delete-profile-id="${escapeHtml(p.id)}" class="mt-5 text-xs text-rose-400 hover:opacity-80 glass-chip px-2.5 py-2 rounded-xl shrink-0">Hapus</button>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteProfileData(pid) {
+      try {
+        const logPfx = getLogPrefix(pid);
+        const extraPfx = getExtraPrefix(pid);
+        const keysToRemove = [getTargetKey(pid), getBodyProfileKey(pid), getQuickPinsKey(pid)];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && (k.startsWith(logPfx) || k.startsWith(extraPfx))) keysToRemove.push(k);
+        }
+        keysToRemove.forEach((k) => localStorage.removeItem(k));
+      } catch {}
+    }
+
+    profileTabsEl.addEventListener('click', (e) => {
+      if (e.target.closest('[data-add-profile]')) {
+        openAddProfileModal();
+        return;
+      }
+      const btn = e.target.closest('[data-profile-id]');
+      if (!btn) return;
+      switchProfile(btn.getAttribute('data-profile-id'));
+    });
+
+    document.getElementById('close-add-profile-btn').addEventListener('click', () => closeModal(addProfileModal));
+    addProfileForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = newProfileNameInput.value.trim();
+      if (!name) return;
+      const newId = `u_${Date.now().toString(36)}`;
+      profiles.push({ id: newId, name });
+      safeSet(PROFILES_LIST_KEY, profiles);
+      closeModal(addProfileModal);
+      switchProfile(newId);
+    });
+
+    document.getElementById('open-profiles-btn').addEventListener('click', () => {
+      renderProfilesManageList();
+      openModal(profilesModal);
+    });
+    document.getElementById('manage-add-profile-btn').addEventListener('click', () => {
+      closeModal(profilesModal);
+      openAddProfileModal();
+    });
+    document.getElementById('close-profiles-btn').addEventListener('click', () => closeModal(profilesModal));
+
+    profilesManageList.addEventListener('click', (e) => {
+      const delBtn = e.target.closest('[data-delete-profile-id]');
+      if (!delBtn) return;
+      const pid = delBtn.getAttribute('data-delete-profile-id');
+      const targetProf = profiles.find((p) => p.id === pid);
+      if (!targetProf || pid === 'u1') return;
+      if (delBtn.getAttribute('data-confirm') !== 'yes') {
+        delBtn.setAttribute('data-confirm', 'yes');
+        delBtn.textContent = 'Yakin?';
+        setTimeout(() => {
+          if (delBtn.isConnected && delBtn.getAttribute('data-confirm') === 'yes') {
+            delBtn.removeAttribute('data-confirm');
+            delBtn.textContent = 'Hapus';
+          }
+        }, 3000);
+        return;
+      }
+      deleteProfileData(pid);
+      profiles = profiles.filter((p) => p.id !== pid);
+      safeSet(PROFILES_LIST_KEY, profiles);
+      if (activeProfileId === pid) {
+        activeProfileId = profiles[0].id;
+        try { localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId); } catch {}
+        loadProfileState();
+      }
+      renderProfilesManageList();
+      renderProfileTabs();
+      renderQuickAdd();
+      render();
+    });
+
+    profilesForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      profilesManageList.querySelectorAll('[data-rename-id]').forEach((inp) => {
+        const pid = inp.getAttribute('data-rename-id');
+        const prof = profiles.find((p) => p.id === pid);
+        if (prof) prof.name = inp.value.trim() || prof.name;
+      });
+      safeSet(PROFILES_LIST_KEY, profiles);
+      renderProfileTabs();
+      closeModal(profilesModal);
+    });
+
+    [historyModal, dbModal, targetModal, addProfileModal, profilesModal, geminiModal, bridgeModal].forEach((modal) => {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal(modal);
       });
     });
 
     applyTheme(themeChoice);
+    renderProfileTabs();
     renderQuickAdd();
     render();
 

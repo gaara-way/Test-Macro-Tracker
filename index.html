@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M18 42V22h6l8 12 8-12h6v20h-6V31l-8 11-8-11v11h-6z' fill='%2334d399'/%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Kalori &amp; Protein Tracker — v4.7</title>
+  <title>Kalori &amp; Protein Tracker — v4.8</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -95,6 +95,18 @@
       backdrop-filter: blur(18px) saturate(150%);
       -webkit-backdrop-filter: blur(18px) saturate(150%);
       box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+    }
+
+    .glass-dropdown {
+      background: rgba(15, 20, 30, 0.96);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      box-shadow: inset 0 1px 0 0 var(--glass-highlight), 0 24px 54px -16px rgba(0, 0, 0, 0.55);
+    }
+    html[data-theme="light"] .glass-dropdown {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.9), 0 18px 40px -12px rgba(15, 23, 42, 0.18);
     }
 
     .glass-modal {
@@ -195,7 +207,7 @@
     <header class="space-y-3.5 pt-1">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <div class="min-w-0">
-          <p class="text-[11px] font-medium uppercase tracking-widest text-dim">v4.7 • Fix Porsi + Galeri Foto</p>
+          <p class="text-[11px] font-medium uppercase tracking-widest text-dim">v4.8 • Fix Autocomplete Porsi</p>
           <h1 class="text-2xl font-semibold tracking-tight text-main mt-0.5">Kalori &amp; Protein</h1>
         </div>
 
@@ -361,7 +373,7 @@
           </div>
           <div
             id="autocomplete-list"
-            class="hidden absolute z-20 left-0 right-0 mt-1.5 glass-modal rounded-2xl max-h-56 overflow-y-auto divide-y border-soft"
+            class="hidden absolute z-20 left-0 right-0 mt-1.5 glass-dropdown rounded-2xl max-h-60 overflow-y-auto divide-y border-soft"
           ></div>
         </div>
 
@@ -1295,18 +1307,21 @@
         if (bestScore === 1000) break;
       }
 
-      if (!bestMatch || bestScore < 150) return { match: null, qty, query: cleanedQuery };
+      const validExplicitQty = (qty !== null && !Number.isNaN(qty) && qty > 0) ? qty : null;
+      if (!bestMatch || bestScore < 150) return { match: null, qty: validExplicitQty, explicitQty: validExplicitQty, explicitUnit: qtyUnit, query: cleanedQuery };
 
       const isWeightUnit = ['g', 'gr', 'gram', 'ml'].includes(qtyUnit);
       const isMatchPortion = bestMatch.unit !== 'g' && bestMatch.unit !== 'ml';
       // Guard: jangan kalikan makanan per-porsi dengan angka gram/ml (mis. "100g ayam cabe hijau" -> 1 porsi, bukan 100 porsi)
-      const isAccidentalGramOnPortion = isMatchPortion && (isWeightUnit || (bestMatch.isCustom && qty !== null && qty >= 20 && !qtyUnit));
-      const finalQty = (qty !== null && !Number.isNaN(qty) && !isAccidentalGramOnPortion) ? qty : bestMatch.baseQty;
+      const isAccidentalGramOnPortion = isMatchPortion && (isWeightUnit || (validExplicitQty !== null && validExplicitQty >= 20 && !qtyUnit));
+      const finalQty = (validExplicitQty !== null && !isAccidentalGramOnPortion) ? validExplicitQty : bestMatch.baseQty;
       const ratio = finalQty / bestMatch.baseQty;
 
       return {
         match: bestMatch,
         qty: finalQty,
+        explicitQty: validExplicitQty,
+        explicitUnit: qtyUnit,
         query: cleanedQuery,
         nutrition: {
           cal: Math.round(bestMatch.cal * ratio),
@@ -1372,12 +1387,15 @@
       }).slice(0, 7);
 
       if (suggestions.length > 0 && parsed.query.length >= 2 && (!parsed.match || suggestions.length > 1)) {
-        const qtyPrefix = parsed.qty ? `${parsed.qty}` : null;
+        const isExplicitWeight = ['g', 'gr', 'gram', 'ml'].includes(parsed.explicitUnit || '');
         autocompleteList.innerHTML = suggestions.map((item) => {
-          const displayQty = qtyPrefix ? `${qtyPrefix} ${item.unit}` : `${item.baseQty} ${item.unit}`;
-          const ratio = (qtyPrefix ? parseFloat(qtyPrefix) : item.baseQty) / item.baseQty;
+          const isItemPortion = item.unit !== 'g' && item.unit !== 'ml';
+          const blockOverride = isItemPortion && (isExplicitWeight || (parsed.explicitQty !== null && parsed.explicitQty >= 20 && !parsed.explicitUnit));
+          const useQty = (parsed.explicitQty !== null && !blockOverride) ? parsed.explicitQty : item.baseQty;
+          const displayQty = `${useQty} ${item.unit}`;
+          const ratio = useQty / item.baseQty;
           return `
-            <button type="button" data-pick-id="${item.id}" data-pick-qty="${qtyPrefix || item.baseQty}" class="w-full text-left px-3.5 py-2.5 hover:bg-white/10 transition-colors flex items-center justify-between gap-2">
+            <button type="button" data-pick-id="${item.id}" data-pick-qty="${useQty}" class="w-full text-left px-3.5 py-2.5 hover:bg-white/10 transition-colors flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <p class="text-xs font-medium text-main truncate">${escapeHtml(item.name)}</p>
                 <p class="text-[11px] text-dim">Per ${displayQty}: ${Math.round(item.cal * ratio)} kcal • ${round1(item.pro * ratio)}g P • ${round1(item.carb * ratio)}g K • ${round1(item.fat * ratio)}g L</p>

@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M18 42V22h6l8 12 8-12h6v20h-6V31l-8 11-8-11v11h-6z' fill='%2334d399'/%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Kalori &amp; Protein Tracker — v5.3</title>
+  <title>Kalori &amp; Protein Tracker — v5.4</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
@@ -382,6 +382,73 @@
       text-overflow: ellipsis;
     }
 
+    /* v5.4 Infographic Sub-Menu Tabs & Utility Pills */
+    .subtab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+    }
+    .subtab-btn {
+      padding: 7px 8px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.14s ease;
+      cursor: pointer;
+    }
+    .subtab-btn.is-active {
+      background: rgba(10, 132, 255, 0.22);
+      color: #0a84ff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    html[data-theme="dark"] .subtab-btn.is-active {
+      background: rgba(56, 189, 248, 0.24);
+      color: #7dd3fc;
+    }
+    .subtab-btn:active { transform: scale(0.95); }
+    .mult-chip {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--glass-border-soft);
+      color: var(--text-sub);
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .mult-chip:hover { color: var(--text-main); background: rgba(56,189,248,0.18); }
+    .mult-chip:active { transform: scale(0.92); }
+    .slot-pill {
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--glass-border-soft);
+      background: transparent;
+      color: var(--text-sub);
+      transition: all 0.2s ease;
+    }
+    .slot-pill.is-active {
+      background: rgba(56,189,248,0.22);
+      border-color: rgba(56,189,248,0.5);
+      color: #38bdf8;
+      font-weight: 600;
+    }
+    .ring-track { fill: none; stroke: var(--track-bg); stroke-width: 7; }
+    .ring-fill { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.55s cubic-bezier(0.22,1,0.36,1); }
+    .v54-mic-listening {
+      background: rgba(244, 63, 94, 0.25) !important;
+      color: #fb7185 !important;
+      animation: pulseMic 1s ease-in-out infinite;
+    }
+    @keyframes pulseMic {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
     .theme-switcher {
       position: relative;
       display: inline-grid;
@@ -473,9 +540,19 @@
       position: relative;
       overflow: hidden;
     }
+    .water-gyro-wrap {
+      position: absolute;
+      inset: -14% -24%;
+      z-index: 0;
+      pointer-events: none;
+      transform-origin: center center;
+      transform: rotate(var(--gyro-tilt, 0deg));
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
     .water-liquid {
       position: absolute;
-      inset: 0;
+      inset: 14% 0 0 0;
       z-index: 0;
       pointer-events: none;
       transform-origin: bottom center;
@@ -734,7 +811,7 @@
           <h1 id="app-main-title" data-i18n="app_title" class="apple-title text-[36px] sm:text-[42px] font-bold text-main tracking-[-0.035em] leading-[1.06]">Kalori &amp; Protein</h1>
           <div class="mt-2 flex items-center gap-2 text-[13px] text-sub">
             <button id="open-changelog-btn" type="button" title="Lihat log perubahan versi" class="inline-flex items-center gap-1.5 font-medium text-sub hover:text-main transition-colors">
-              <span>v5.3</span>
+              <span>v5.4</span>
               <span class="opacity-45">•</span>
               <span data-i18n="log_pill">Log</span>
             </button>
@@ -873,6 +950,13 @@
           <span class="nav-label" data-i18n="nav_ai">Gemini AI</span>
         </button>
       </nav>
+
+      <!-- v5.4 Clean Apple Sub-Menu Tabs -->
+      <div class="glass-subtle subtab-bar" role="tablist" aria-label="Sub-menu aplikasi">
+        <button type="button" class="subtab-btn is-active" data-v54-tab="today" role="tab" aria-selected="true">Hari Ini</button>
+        <button type="button" class="subtab-btn" data-v54-tab="progress" role="tab" aria-selected="false">Progres</button>
+        <button type="button" class="subtab-btn" data-v54-tab="tools" role="tab" aria-selected="false">Alat</button>
+      </div>
     </header>
 
     <!-- Active Date Banner (shown when viewing past date) -->
@@ -880,6 +964,17 @@
       <span id="date-banner-label">Melihat log tanggal lain</span>
       <button id="back-today-btn" type="button" data-i18n="back_today" class="font-medium underline hover:opacity-80">Kembali ke Hari Ini</button>
     </div>
+
+    <!-- v5.4 VIEW: HARI INI -->
+    <div id="v54-view-today" class="space-y-5">
+      <!-- Mode Hari Latihan vs Rest Day Bar (A3) -->
+      <div class="flex items-center justify-between gap-2 px-1">
+        <div class="glass-subtle rounded-full p-0.5 inline-flex items-center gap-0.5">
+          <button type="button" id="mode-rest-btn" class="px-3 py-1 rounded-full text-[11px] font-semibold transition-all text-sub">Rest Day</button>
+          <button type="button" id="mode-train-btn" class="px-3 py-1 rounded-full text-[11px] font-semibold transition-all text-sub">Workout Day</button>
+        </div>
+        <span id="day-mode-badge" class="text-[11px] text-dim font-medium">Target normal</span>
+      </div>
 
     <!-- Summary Progress Cards -->
     <section class="space-y-3.5">
@@ -1011,12 +1106,30 @@
               <input id="food-gallery-input" type="file" accept="image/*" class="hidden" />
             </div>
             <button
+              id="voice-log-btn"
+              type="button"
+              title="Input suara (Voice Log)"
+              aria-label="Input suara"
+              class="glass-chip shrink-0 w-10 h-[38px] inline-flex items-center justify-center rounded-2xl active:scale-95"
+            >
+              <svg class="w-4 h-4 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <button
+              id="scan-label-btn"
+              type="button"
+              title="Scan Tabel Nilai Gizi kemasan"
+              aria-label="Scan Tabel Gizi"
+              class="glass-chip shrink-0 w-10 h-[38px] inline-flex items-center justify-center rounded-2xl active:scale-95"
+            >
+              <svg class="w-4 h-4 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/><line x1="7" y1="17" x2="11" y2="17"/></svg>
+            </button>
+            <button
               id="gemini-calc-btn"
               type="button"
               title="Hitung pakai Gemini AI (Teks atau Foto)"
               class="glass-chip shrink-0 text-xs font-medium px-3 py-2.5 rounded-2xl active:scale-95 disabled:opacity-50"
             >
-              ✦ Gemini
+              ✦ AI
             </button>
           </div>
           <div
@@ -1058,6 +1171,19 @@
           </div>
         </div>
         <input id="meal-fiber" type="hidden" value="0" />
+        <!-- v5.4 Meal Slot + Kafein & Gula (Opsional) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div id="meal-slot-picker" class="flex flex-wrap gap-1" role="group" aria-label="Waktu makan">
+            <button type="button" data-slot="Pagi" class="slot-pill">Pagi</button>
+            <button type="button" data-slot="Siang" class="slot-pill is-active">Siang</button>
+            <button type="button" data-slot="Malam" class="slot-pill">Malam</button>
+            <button type="button" data-slot="Snack" class="slot-pill">Snack</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input id="meal-caffeine" type="number" min="0" step="1" placeholder="Kafein mg" class="glass-input w-[84px] rounded-xl px-2 py-1 text-[11px]" />
+            <input id="meal-sugar" type="number" min="0" step="0.5" placeholder="Gula g" class="glass-input w-[68px] rounded-xl px-2 py-1 text-[11px]" />
+          </div>
+        </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
           <label class="inline-flex items-center gap-2.5 text-xs text-sub cursor-pointer select-none">
@@ -1082,10 +1208,12 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <!-- Air Card with Bottom-to-Top Liquid Fill -->
         <div class="glass-subtle water-card rounded-[1.5rem] px-3.5 py-3 flex flex-col justify-between gap-2.5">
-          <div id="water-liquid-fill" class="water-liquid" aria-hidden="true">
-            <svg class="water-wave-svg" viewBox="0 0 240 16" preserveAspectRatio="none">
-              <path d="M0,8 Q30,1 60,8 T120,8 Q150,1 180,8 T240,8 L240,16 L0,16 Z"></path>
-            </svg>
+          <div id="water-gyro-wrap" class="water-gyro-wrap" aria-hidden="true">
+            <div id="water-liquid-fill" class="water-liquid">
+              <svg class="water-wave-svg" viewBox="0 0 240 16" preserveAspectRatio="none">
+                <path d="M0,8 Q30,1 60,8 T120,8 Q150,1 180,8 T240,8 L240,16 L0,16 Z"></path>
+              </svg>
+            </div>
           </div>
           <div class="relative z-10 flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 text-xs font-medium text-sub">
@@ -1132,6 +1260,23 @@
       </div>
     </section>
 
+    <!-- v5.4 Quick Productivity Strip (B1 Copy Kemarin, Template, B3 Saran Sisa Target) -->
+    <section class="grid grid-cols-3 gap-2">
+      <button id="copy-yesterday-btn" type="button" class="glass-chip rounded-2xl py-2 px-2 text-[11px] font-medium inline-flex items-center justify-center gap-1.5">
+        <svg class="w-3.5 h-3.5 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span class="truncate">Copy Kemarin</span>
+      </button>
+      <button id="open-templates-btn" type="button" class="glass-chip rounded-2xl py-2 px-2 text-[11px] font-medium inline-flex items-center justify-center gap-1.5">
+        <svg class="w-3.5 h-3.5 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span class="truncate">Template</span>
+      </button>
+      <button id="suggest-remaining-btn" type="button" class="glass-chip rounded-2xl py-2 px-2 text-[11px] font-medium text-sky-400 inline-flex items-center justify-center gap-1.5">
+        <svg class="w-3.5 h-3.5 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/></svg>
+        <span class="truncate">Saran Menu</span>
+      </button>
+    </section>
+    <div id="suggest-remaining-box" class="hidden glass-card rounded-3xl p-3.5 space-y-2"></div>
+
     <!-- Quick Add 1-Tap Chips -->
     <section class="space-y-1.5">
       <div class="flex items-center justify-between px-1">
@@ -1154,6 +1299,158 @@
       </div>
       <div id="meal-list" class="space-y-2"></div>
     </section>
+    </div><!-- /#v54-view-today -->
+
+    <!-- v5.4 VIEW: PROGRES (Infographic Dashboard) -->
+    <div id="v54-view-progress" class="hidden space-y-4 pb-8">
+      <!-- Streak & KPI Strip (C2) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="glass-card rounded-3xl p-3.5 text-center space-y-0.5">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-dim">Streak</p>
+          <p id="stat-streak" class="apple-title text-2xl font-bold text-amber-400">0d</p>
+        </div>
+        <div class="glass-card rounded-3xl p-3.5 text-center space-y-0.5">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-dim">Avg 7d Kcal</p>
+          <p id="stat-avg-cal" class="apple-title text-2xl font-bold text-main">0</p>
+        </div>
+        <div class="glass-card rounded-3xl p-3.5 text-center space-y-0.5">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-dim">Avg 7d Pro</p>
+          <p id="stat-avg-pro" class="apple-title text-2xl font-bold text-sky-400">0g</p>
+        </div>
+        <div class="glass-card rounded-3xl p-3.5 text-center space-y-0.5">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-dim">Hit Goal</p>
+          <p id="stat-hit-rate" class="apple-title text-2xl font-bold text-emerald-400">0%</p>
+        </div>
+      </div>
+
+      <!-- 7-Day Calories Infographic Bar Chart (C2) -->
+      <div class="glass-card rounded-[28px] p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-main">Grafik Kalori 7 Hari</span>
+          <span id="stat-avg-30d" class="text-[11px] text-dim">Avg 30d: —</span>
+        </div>
+        <div id="weekly-bar-chart" class="h-[110px] grid grid-cols-7 gap-2 items-end pt-4"></div>
+      </div>
+
+      <!-- Weight Tracker + 7-Day Moving Avg Chart (A1) -->
+      <div class="glass-card rounded-[28px] p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold text-main">Berat Badan &amp; Rata-rata 7 Hari</p>
+            <p id="weight-delta-label" class="text-[11px] text-dim mt-0.5">Belum ada catatan BB</p>
+          </div>
+          <span id="weight-latest-val" class="apple-title text-xl font-bold text-main">—</span>
+        </div>
+        <div class="h-[88px] w-full">
+          <svg id="weight-trend-svg" class="w-full h-full overflow-visible" viewBox="0 0 260 88" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="flex gap-2">
+          <input id="weight-input" type="number" step="0.1" min="20" max="250" placeholder="Cth: 70.5 kg" class="glass-input flex-1 rounded-2xl px-3 py-2 text-xs" />
+          <button id="weight-save-btn" type="button" class="accent-btn text-xs font-semibold px-4 py-2 rounded-2xl">Simpan BB</button>
+        </div>
+      </div>
+
+      <!-- Protein per Meal Distribution Bars (A4) -->
+      <div class="glass-card rounded-[28px] p-4 space-y-3">
+        <p class="text-xs font-semibold text-main">Distribusi Protein per Meal (Hari Ini)</p>
+        <div id="protein-meal-bars" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Caffeine & Sugar Infographic Rings (A5) -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="glass-card rounded-[26px] p-4 flex items-center gap-3">
+          <svg class="w-14 h-14 shrink-0 -rotate-90" viewBox="0 0 64 64">
+            <circle class="ring-track" cx="32" cy="32" r="24"/>
+            <circle id="ring-caffeine" class="ring-fill" cx="32" cy="32" r="24" stroke="#f59e0b" stroke-dasharray="150.8" stroke-dashoffset="150.8"/>
+          </svg>
+          <div class="min-w-0">
+            <p class="text-[11px] text-dim">Kafein</p>
+            <p id="stat-caffeine" class="text-sm font-bold text-main">0 mg</p>
+            <p class="text-[10px] text-dim">/ 400 mg</p>
+          </div>
+        </div>
+        <div class="glass-card rounded-[26px] p-4 flex items-center gap-3">
+          <svg class="w-14 h-14 shrink-0 -rotate-90" viewBox="0 0 64 64">
+            <circle class="ring-track" cx="32" cy="32" r="24"/>
+            <circle id="ring-sugar" class="ring-fill" cx="32" cy="32" r="24" stroke="#f472b6" stroke-dasharray="150.8" stroke-dashoffset="150.8"/>
+          </svg>
+          <div class="min-w-0">
+            <p class="text-[11px] text-dim">Gula</p>
+            <p id="stat-sugar" class="text-sm font-bold text-main">0 g</p>
+            <p class="text-[10px] text-dim">/ 50 g</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shareable Daily Card Generator (C3) -->
+      <div class="glass-card rounded-[26px] p-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-main">Kartu Ringkasan Harian</p>
+          <p class="text-[11px] text-dim mt-0.5">Download ringkasan harian dalam format PNG</p>
+        </div>
+        <button id="share-card-btn" type="button" class="accent-btn text-xs font-semibold px-4 py-2 rounded-2xl shrink-0">Buat PNG</button>
+      </div>
+    </div><!-- /#v54-view-progress -->
+
+    <!-- v5.4 VIEW: ALAT & PENGATURAN -->
+    <div id="v54-view-tools" class="hidden space-y-4 pb-8">
+      <!-- Mode Workout Day Offset (A3) -->
+      <div class="glass-card rounded-[26px] p-4 space-y-3">
+        <p class="text-xs font-semibold text-main">Bonus Target Hari Latihan (Workout Day)</p>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] text-dim mb-1">Tambahan Kalori (kcal)</label>
+            <input id="gym-bonus-cal" type="number" min="0" max="1500" step="10" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-dim mb-1">Tambahan Karbo (g)</label>
+            <input id="gym-bonus-carb" type="number" min="0" max="300" step="5" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <button id="save-gym-bonus-btn" type="button" class="glass-chip text-xs font-semibold text-sky-400 px-4 py-2 rounded-2xl">Simpan Bonus Workout Day</button>
+      </div>
+
+      <!-- Daily Reminders (C4) -->
+      <div class="glass-card rounded-[26px] p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-semibold text-main">Pengingat Harian (Notifikasi Browser)</p>
+          <button id="req-notif-perm-btn" type="button" class="text-[11px] font-medium text-sky-400 hover:opacity-80">Izinkan</button>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-sub cursor-pointer">
+              <input id="rem-water-on" type="checkbox" class="ios-switch-input sr-only" />
+              <span class="ios-switch"></span><span>Minum Air</span>
+            </label>
+            <input id="rem-water-time" type="time" value="10:00" class="glass-input rounded-xl px-2.5 py-1 text-xs" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-sub cursor-pointer">
+              <input id="rem-creatine-on" type="checkbox" class="ios-switch-input sr-only" />
+              <span class="ios-switch"></span><span>Creatine</span>
+            </label>
+            <input id="rem-creatine-time" type="time" value="19:00" class="glass-input rounded-xl px-2.5 py-1 text-xs" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-sub cursor-pointer">
+              <input id="rem-log-on" type="checkbox" class="ios-switch-input sr-only" />
+              <span class="ios-switch"></span><span>Catat Makan</span>
+            </label>
+            <input id="rem-log-time" type="time" value="20:30" class="glass-input rounded-xl px-2.5 py-1 text-xs" />
+          </div>
+        </div>
+        <p id="notif-status-note" class="text-[10px] text-dim">Notifikasi jalan selama tab/PWA aktif di background browser.</p>
+      </div>
+
+      <!-- Saved Meal Templates Manager (B1) -->
+      <div class="glass-card rounded-[26px] p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-semibold text-main">Template Paket Makan</p>
+          <button id="save-current-template-btn" type="button" class="glass-chip text-[11px] font-semibold text-emerald-400 px-3 py-1 rounded-full">+ Simpan Log Hari Ini</button>
+        </div>
+        <div id="meal-templates-list" class="space-y-2 text-xs text-sub"></div>
+      </div>
+    </div><!-- /#v54-view-tools -->
   </main>
 
   <!-- Modal: Riwayat 7 Hari & Backup -->
@@ -2836,20 +3133,30 @@ Berikan JSON valid persis:
       }
 
       mealListEl.innerHTML = meals.map((meal) => `
-        <div class="glass-subtle rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
-          <div class="min-w-0 pr-2">
-            <p class="text-sm font-medium text-main truncate">${escapeHtml(meal.name)}</p>
-            <p class="text-xs text-sub mt-0.5">
-              <span class="text-main font-medium">${meal.calories} kcal</span> • P ${meal.protein}g • K ${meal.carbs || 0}g • L ${meal.fat || 0}g
-            </p>
+        <div class="glass-subtle rounded-2xl px-4 py-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0 pr-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[9.5px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400 shrink-0">${escapeHtml(meal.slot || 'Makan')}</span>
+                <p class="text-sm font-medium text-main truncate">${escapeHtml(meal.name)}</p>
+              </div>
+              <p class="text-xs text-sub mt-0.5">
+                <span class="text-main font-medium">${meal.calories} kcal</span> • P ${meal.protein}g • K ${meal.carbs || 0}g • L ${meal.fat || 0}g
+              </p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-save-db-id="${meal.id}" title="Simpan atau update ke Database Gua" class="text-[11px] font-medium text-sky-400 hover:bg-sky-500/15 px-2 py-1 rounded-xl transition-colors">+ DB</button>
+              <button type="button" data-delete-id="${meal.id}" aria-label="Hapus ${escapeHtml(meal.name)}" class="text-xs text-dim hover:text-rose-400 px-2 py-1 rounded-xl hover:bg-rose-500/10 transition-colors">Hapus</button>
+            </div>
           </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" data-save-db-id="${meal.id}" title="Simpan atau update ke Database Gua" class="text-[11px] font-medium text-sky-400 hover:bg-sky-500/15 px-2 py-1 rounded-xl transition-colors">
-              + DB
-            </button>
-            <button type="button" data-delete-id="${meal.id}" aria-label="Hapus ${escapeHtml(meal.name)}" class="text-xs text-dim hover:text-rose-400 px-2 py-1 rounded-xl hover:bg-rose-500/10 transition-colors">
-              Hapus
-            </button>
+          <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-white/10">
+            <span class="text-[10px] text-dim">Ubah porsi:</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-mult-id="${meal.id}" data-mult="0.5" class="mult-chip">0.5×</button>
+              <button type="button" data-mult-id="${meal.id}" data-mult="1" class="mult-chip">1×</button>
+              <button type="button" data-mult-id="${meal.id}" data-mult="1.5" class="mult-chip">1.5×</button>
+              <button type="button" data-mult-id="${meal.id}" data-mult="2" class="mult-chip">2×</button>
+            </div>
           </div>
         </div>
       `).join('');
@@ -3901,8 +4208,21 @@ Berikan JSON valid persis:
     // Changelog / Update Logs
     const APP_CHANGELOG = [
       {
-        version: 'v5.3',
+        version: 'v5.4',
         tag: 'Terbaru',
+        title: 'Infografik Sub-Menu, Progres Lengkap & Realtime Sync',
+        items: [
+          'Sub-menu bersih: Hari Ini | Progres | Alat biar dashboard utama tetap lega & minim teks.',
+          'Tab Progres: Streak, Avg 7/30 hari, grafik batang kalori 7 hari, Berat Badan + moving average 7 hari, distribusi Protein per meal, ring Kafein & Gula, dan Kartu Share PNG.',
+          'Mode Workout Day vs Rest Day (bonus kalori/karbo otomatis saat latihan).',
+          'Input cepat: Voice Log mic, Scan Tabel Nilai Gizi, tag Pagi/Siang/Malam/Snack, Kafein/Gula opsional.',
+          'Copy Log Kemarin, Template Paket Makan, Saran Menu Sisa Target, dan ubah porsi cepat (0.5×/1×/1.5×/2×).',
+          'Pengingat Harian (Air, Creatine, Catat Makan) via notifikasi browser + Realtime Cloud Sync (onSnapshot).',
+          'Label "Workout Day" & deskripsi Kartu Ringkasan dibuat lebih universal, plus animasi air ikut miring pakai gyro HP.'
+        ]
+      },
+      {
+        version: 'v5.3',
         title: 'Cloud Sync Firebase & Login Google 1-Tap',
         items: [
           'Login Google 1-Tap di menu kaca kanan atas (≡) biar data otomatis nyambung di semua HP & browser.',
@@ -4254,7 +4574,7 @@ Berikan JSON valid persis:
           await docRef.set({
             items: collectSyncData(),
             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-            appVersion: 'v5.3'
+            appVersion: 'v5.4'
           }, { merge: true });
           setStatus('ok', 'Tersinkron');
           showAuthError('');
@@ -4270,25 +4590,35 @@ Berikan JSON valid persis:
         setStatus('syncing', 'Sinkronisasi...');
         try {
           const docRef = db.collection('users').doc(user.uid).collection('data').doc('snapshot');
-          const snap = await docRef.get();
-          if (snap.exists && snap.data() && snap.data().items) {
-            const remoteItems = snap.data().items;
-            const localItems = collectSyncData();
-            const hasNewLocalOnly = Object.keys(localItems).some((k) => !(k in remoteItems));
-            const changed = applyCloudData(remoteItems);
-            if (hasNewLocalOnly) {
+          if (window.__v54UnsubCloud) { try { window.__v54UnsubCloud(); } catch {} window.__v54UnsubCloud = null; }
+          let firstSnap = true;
+          window.__v54UnsubCloud = docRef.onSnapshot(async (snap) => {
+            if (snap.metadata && snap.metadata.hasPendingWrites) return;
+            if (snap.exists && snap.data() && snap.data().items) {
+              const remoteItems = snap.data().items;
+              const localItems = collectSyncData();
+              const hasNewLocalOnly = firstSnap && Object.keys(localItems).some((k) => !(k in remoteItems));
+              const changed = applyCloudData(remoteItems);
+              if (hasNewLocalOnly) {
+                await pushToCloud(false);
+              } else {
+                setStatus('ok', 'Live Sync');
+              }
+              if (changed) {
+                if (typeof window.__v54RefreshAll === 'function') {
+                  window.__v54RefreshAll();
+                } else {
+                  setTimeout(() => location.reload(), 180);
+                }
+              }
+            } else if (firstSnap) {
               await pushToCloud(false);
-            } else {
-              setStatus('ok', 'Tersinkron');
             }
-            if (changed) {
-              // Refresh UI smoothly with synced cloud data
-              setTimeout(() => location.reload(), 200);
-            }
-          } else {
-            // First login on this Google account: migrate local data to cloud automatically
-            await pushToCloud(false);
-          }
+            firstSnap = false;
+          }, (err) => {
+            console.warn('Realtime sync error:', err);
+            setStatus('err', 'Offline');
+          });
         } catch (err) {
           console.warn('Cloud pull error:', err);
           setStatus('err', 'Gagal sync');
@@ -4377,6 +4707,560 @@ Berikan JSON valid persis:
       } else {
         window.addEventListener('load', bootFirebase);
       }
+    })();
+  </script>
+  <script>
+    // ==========================================
+    // v5.4 INFOGRAPHIC SUB-MENUS & POWER SUITE
+    // ==========================================
+    (function initV54Suite() {
+      const WEIGHT_KEY = 'macro_tracker_weights';
+      const DAY_MODE_KEY = 'macro_tracker_day_mode';
+      const GYM_BONUS_KEY = 'macro_tracker_gym_bonus';
+      const TEMPLATES_KEY = 'macro_tracker_templates';
+      const REMINDERS_KEY = 'macro_tracker_reminders';
+      const EXTRA_MICRO_PREFIX = 'macro_tracker_micro_';
+
+      let activeMealSlot = 'Siang';
+      let dayMode = localStorage.getItem(DAY_MODE_KEY) === 'gym' ? 'gym' : 'rest';
+
+      function getGymBonus() {
+        try { return JSON.parse(localStorage.getItem(GYM_BONUS_KEY)) || { cal: 150, carb: 30 }; }
+        catch { return { cal: 150, carb: 30 }; }
+      }
+      function getWeights() {
+        try { return JSON.parse(localStorage.getItem(WEIGHT_KEY)) || []; }
+        catch { return []; }
+      }
+      function getTemplates() {
+        try { return JSON.parse(localStorage.getItem(TEMPLATES_KEY)) || []; }
+        catch { return []; }
+      }
+      function getReminders() {
+        try {
+          return JSON.parse(localStorage.getItem(REMINDERS_KEY)) || {
+            waterOn: false, waterTime: '10:00',
+            creatineOn: false, creatineTime: '19:00',
+            logOn: false, logTime: '20:30'
+          };
+        } catch {
+          return { waterOn: false, waterTime: '10:00', creatineOn: false, creatineTime: '19:00', logOn: false, logTime: '20:30' };
+        }
+      }
+      function todayStr(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function activeLogKey(dateStr) {
+        const p = (typeof getLogPrefix === 'function') ? getLogPrefix() : 'macro_tracker_logs_';
+        return p + dateStr;
+      }
+      function readMealsFor(dateStr) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(activeLogKey(dateStr)) || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch { return []; }
+      }
+      function writeMealsFor(dateStr, arr) {
+        localStorage.setItem(activeLogKey(dateStr), JSON.stringify(arr));
+      }
+
+      // 1. Sub-Menu Tab Switcher (Hari Ini | Progres | Alat)
+      const tabViews = {
+        today: document.getElementById('v54-view-today'),
+        progress: document.getElementById('v54-view-progress'),
+        tools: document.getElementById('v54-view-tools')
+      };
+      function switchSubTab(name) {
+        Object.keys(tabViews).forEach((k) => {
+          tabViews[k]?.classList.toggle('hidden', k !== name);
+        });
+        document.querySelectorAll('[data-v54-tab]').forEach((btn) => {
+          const act = btn.getAttribute('data-v54-tab') === name;
+          btn.classList.toggle('is-active', act);
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        if (name === 'progress') renderProgressDashboard();
+        if (name === 'tools') renderToolsView();
+      }
+      document.querySelectorAll('[data-v54-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchSubTab(btn.getAttribute('data-v54-tab')));
+      });
+
+      // 2. Workout Day vs Rest Day Mode (A3)
+      function syncDayModeUI() {
+        const restBtn = document.getElementById('mode-rest-btn');
+        const gymBtn = document.getElementById('mode-train-btn');
+        const badge = document.getElementById('day-mode-badge');
+        const bonus = getGymBonus();
+        if (restBtn && gymBtn) {
+          restBtn.className = dayMode === 'rest'
+            ? 'px-3 py-1 rounded-full text-[11px] font-semibold bg-white/25 text-main shadow-sm'
+            : 'px-3 py-1 rounded-full text-[11px] font-semibold text-sub';
+          gymBtn.className = dayMode === 'gym'
+            ? 'px-3 py-1 rounded-full text-[11px] font-semibold bg-sky-500/30 text-sky-400 shadow-sm'
+            : 'px-3 py-1 rounded-full text-[11px] font-semibold text-sub';
+        }
+        if (badge) {
+          badge.textContent = dayMode === 'gym' ? `+${bonus.cal} kcal • +${bonus.carb}g K` : 'Target normal';
+        }
+      }
+      document.getElementById('mode-rest-btn')?.addEventListener('click', () => {
+        dayMode = 'rest'; localStorage.setItem(DAY_MODE_KEY, 'rest'); syncDayModeUI();
+      });
+      document.getElementById('mode-train-btn')?.addEventListener('click', () => {
+        dayMode = 'gym'; localStorage.setItem(DAY_MODE_KEY, 'gym'); syncDayModeUI();
+      });
+
+      // 3. Meal Slot Picker (A4)
+      document.querySelectorAll('#meal-slot-picker [data-slot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMealSlot = btn.getAttribute('data-slot');
+          document.querySelectorAll('#meal-slot-picker [data-slot]').forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+          });
+        });
+      });
+
+      // Tag newly added meals with slot, caffeine, sugar right after form submit
+      const mealForm = document.getElementById('meal-form');
+      mealForm?.addEventListener('submit', () => {
+        const caf = Number(document.getElementById('meal-caffeine')?.value) || 0;
+        const sug = Number(document.getElementById('meal-sugar')?.value) || 0;
+        const slot = activeMealSlot;
+        setTimeout(() => {
+          const d = (typeof activeDate !== 'undefined' && activeDate) ? activeDate : todayStr(0);
+          const list = readMealsFor(d);
+          if (list.length > 0) {
+            const last = list[0]; // newest inserted at front or check last
+            const targetItem = (list[list.length - 1] && !list[list.length - 1].slot) ? list[list.length - 1] : (!last.slot ? last : null);
+            if (targetItem) {
+              targetItem.slot = slot;
+              if (caf > 0) targetItem.caffeine = caf;
+              if (sug > 0) targetItem.sugar = sug;
+              writeMealsFor(d, list);
+              if (typeof render === 'function') render();
+            }
+          }
+          const cEl = document.getElementById('meal-caffeine');
+          const sEl = document.getElementById('meal-sugar');
+          if (cEl) cEl.value = '';
+          if (sEl) sEl.value = '';
+        }, 40);
+      });
+
+      // 4. Quick Portion Multiplier (0.5x / 1x / 1.5x / 2x) on Meal Log List (B5)
+      document.getElementById('meal-list')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-mult-id]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-mult-id');
+        const mult = parseFloat(btn.getAttribute('data-mult'));
+        const d = (typeof activeDate !== 'undefined' && activeDate) ? activeDate : todayStr(0);
+        const list = readMealsFor(d);
+        const item = list.find((m) => String(m.id) === String(id));
+        if (!item || !mult) return;
+        if (!item._base) {
+          item._base = {
+            calories: Number(item.calories) || 0,
+            protein: Number(item.protein) || 0,
+            carbs: Number(item.carbs) || 0,
+            fat: Number(item.fat) || 0,
+            fiber: Number(item.fiber) || 0,
+            caffeine: Number(item.caffeine) || 0,
+            sugar: Number(item.sugar) || 0
+          };
+        }
+        item.calories = Math.round(item._base.calories * mult);
+        item.protein = +(item._base.protein * mult).toFixed(1);
+        item.carbs = +(item._base.carbs * mult).toFixed(1);
+        item.fat = +(item._base.fat * mult).toFixed(1);
+        item.fiber = +(item._base.fiber * mult).toFixed(1);
+        item.caffeine = Math.round(item._base.caffeine * mult);
+        item.sugar = +(item._base.sugar * mult).toFixed(1);
+        writeMealsFor(d, list);
+        if (typeof render === 'function') render();
+      });
+
+      function v54Toast(msg) {
+        let el = document.getElementById('v54-toast');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'v54-toast';
+          el.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[9998] glass-modal px-4 py-2 rounded-full text-xs font-medium text-main shadow-xl pointer-events-none transition-opacity duration-300';
+          el.style.opacity = '0';
+          document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.style.opacity = '1';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.opacity = '0'; }, 2400);
+      }
+      // 5. Voice Log (Web Speech API) (B2)
+      const voiceBtn = document.getElementById('voice-log-btn');
+      const nameInput = document.getElementById('meal-name');
+      voiceBtn?.addEventListener('click', () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          v54Toast('Browser ini belum mendukung Voice Input.');
+          return;
+        }
+        const rec = new SR();
+        rec.lang = (document.documentElement.lang === 'en') ? 'en-US' : 'id-ID';
+        rec.interimResults = false;
+        voiceBtn.classList.add('v54-mic-listening');
+        rec.onresult = (ev) => {
+          const text = ev.results?.[0]?.[0]?.transcript || '';
+          if (text && nameInput) {
+            nameInput.value = text;
+            nameInput.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        };
+        rec.onend = () => voiceBtn.classList.remove('v54-mic-listening');
+        rec.onerror = () => voiceBtn.classList.remove('v54-mic-listening');
+        rec.start();
+      });
+
+      // 6. Scan Tabel Nilai Gizi shortcut (B4)
+      document.getElementById('scan-label-btn')?.addEventListener('click', () => {
+        if (nameInput && !nameInput.value.trim()) {
+          nameInput.value = 'Baca tabel nilai gizi dari foto ini';
+        }
+        document.getElementById('food-camera-input')?.click();
+      });
+
+      // 7. Copy Log Kemarin (B1)
+      document.getElementById('copy-yesterday-btn')?.addEventListener('click', () => {
+        const yMeals = readMealsFor(todayStr(-1));
+        if (!yMeals.length) {
+          v54Toast('Belum ada log makanan kemarin.');
+          return;
+        }
+        const curDate = (typeof activeDate !== 'undefined' && activeDate) ? activeDate : todayStr(0);
+        const curMeals = readMealsFor(curDate);
+        const cloned = yMeals.map((m, i) => ({ ...m, id: Date.now() + i }));
+        writeMealsFor(curDate, [...curMeals, ...cloned]);
+        if (typeof render === 'function') render();
+      });
+
+      // 8. Templates Shortcut -> Alat tab (B1)
+      document.getElementById('open-templates-btn')?.addEventListener('click', () => switchSubTab('tools'));
+
+      // 9. Smart Suggestion for Remaining Target (B3)
+      const suggestBtn = document.getElementById('suggest-remaining-btn');
+      const suggestBox = document.getElementById('suggest-remaining-box');
+      suggestBtn?.addEventListener('click', () => {
+        if (!suggestBox) return;
+        if (!suggestBox.classList.contains('hidden')) {
+          suggestBox.classList.add('hidden');
+          return;
+        }
+        const curMeals = readMealsFor(todayStr(0));
+        const sumCal = curMeals.reduce((a, m) => a + (Number(m.calories) || 0), 0);
+        const sumPro = curMeals.reduce((a, m) => a + (Number(m.protein) || 0), 0);
+        const t = (typeof target !== 'undefined' && target) ? target : { calories: 2000, protein: 90 };
+        const remCal = Math.max(0, Math.round(t.calories - sumCal));
+        const remPro = Math.max(0, +(t.protein - sumPro).toFixed(1));
+        const picks = [
+          { name: '2 Telur Rebus', cal: 156, pro: 12.6 },
+          { name: 'Dada Ayam Panggang 100g', cal: 165, pro: 31 },
+          { name: 'Greek Yogurt 150g', cal: 120, pro: 15 },
+          { name: 'Whey Protein 1 Scoop', cal: 120, pro: 24 },
+          { name: 'Tahu / Tempe Bacem 100g', cal: 150, pro: 14 },
+          { name: 'Edamame Rebus 100g', cal: 122, pro: 11 }
+        ].filter((p) => p.cal <= Math.max(remCal, 180)).slice(0, 3);
+        suggestBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold text-main">Saran Sisa Target (${remCal} kcal • P ${remPro}g)</p>
+            <button type="button" onclick="this.closest('#suggest-remaining-box').classList.add('hidden')" class="text-[11px] text-dim hover:text-main">Tutup</button>
+          </div>
+          <div class="grid grid-cols-1 gap-1.5">
+            ${picks.map((p) => `
+              <button type="button" data-quick-suggest='${JSON.stringify(p)}' class="glass-subtle rounded-2xl px-3 py-2 flex items-center justify-between text-left hover:bg-white/10">
+                <span class="text-xs font-medium text-main">${p.name}</span>
+                <span class="text-[11px] text-sky-400">+ ${p.cal} kcal · P ${p.pro}g</span>
+              </button>
+            `).join('')}
+          </div>`;
+        suggestBox.classList.remove('hidden');
+      });
+      suggestBox?.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-quick-suggest]');
+        if (!b) return;
+        const p = JSON.parse(b.getAttribute('data-quick-suggest'));
+        const d = todayStr(0);
+        const list = readMealsFor(d);
+        list.push({ id: Date.now(), name: p.name, calories: p.cal, protein: p.pro, carbs: 4, fat: 3, fiber: 0, slot: activeMealSlot });
+        writeMealsFor(d, list);
+        suggestBox.classList.add('hidden');
+        if (typeof render === 'function') render();
+      });
+
+      // 10. Render Infographic Progress Dashboard
+      function renderProgressDashboard() {
+        const t = (typeof target !== 'undefined' && target) ? target : { calories: 2000, protein: 90 };
+        const days7 = [];
+        let streak = 0, countingStreak = true;
+        let hitDays = 0, sumCal7 = 0, sumPro7 = 0, logged7 = 0;
+
+        for (let i = 0; i < 30; i++) {
+          const ds = todayStr(-i);
+          const arr = readMealsFor(ds);
+          const cal = arr.reduce((a, m) => a + (Number(m.calories) || 0), 0);
+          const pro = arr.reduce((a, m) => a + (Number(m.protein) || 0), 0);
+          if (countingStreak && arr.length > 0) streak++;
+          else if (i > 0) countingStreak = false;
+          if (i < 7) {
+            days7.unshift({ ds, label: ['Min','Sen','Sel','Rab','Kam','Jum','Sab'][new Date(ds+'T00:00:00').getDay()], cal, pro, has: arr.length > 0 });
+            if (arr.length > 0) {
+              logged7++;
+              sumCal7 += cal;
+              sumPro7 += pro;
+              if (pro >= t.protein * 0.9) hitDays++;
+            }
+          }
+        }
+        const avgCal7 = logged7 ? Math.round(sumCal7 / logged7) : 0;
+        const avgPro7 = logged7 ? Math.round(sumPro7 / logged7) : 0;
+        const hitPct = logged7 ? Math.round((hitDays / logged7) * 100) : 0;
+
+        document.getElementById('stat-streak').textContent = `${streak}d`;
+        document.getElementById('stat-avg-cal').textContent = avgCal7;
+        document.getElementById('stat-avg-pro').textContent = `${avgPro7}g`;
+        document.getElementById('stat-hit-rate').textContent = `${hitPct}%`;
+
+        // 7-day bar chart
+        const maxCal = Math.max(t.calories, ...days7.map((d) => d.cal), 500);
+        const barWrap = document.getElementById('weekly-bar-chart');
+        if (barWrap) {
+          barWrap.innerHTML = days7.map((d) => {
+            const h = Math.max(6, Math.round((d.cal / maxCal) * 100));
+            const color = d.cal > t.calories ? 'bg-rose-400/80' : 'bg-gradient-to-t from-sky-500/80 to-emerald-400/80';
+            return `
+              <div class="flex flex-col items-center gap-1 h-full justify-end">
+                <div class="w-full rounded-t-xl ${d.has ? color : 'bg-white/10'}" style="height:${d.has ? h : 8}%"></div>
+                <span class="text-[10px] text-dim">${d.label}</span>
+              </div>`;
+          }).join('');
+        }
+
+        // Weight Tracker + Moving Avg 7d (A1)
+        const ws = getWeights().slice().sort((a, b) => a.date.localeCompare(b.date));
+        const wLatest = document.getElementById('weight-latest-val');
+        const wDelta = document.getElementById('weight-delta-label');
+        const wSvg = document.getElementById('weight-trend-svg');
+        if (ws.length) {
+          const last = ws[ws.length - 1];
+          wLatest.textContent = `${last.kg} kg`;
+          if (ws.length > 1) {
+            const diff = +(last.kg - ws[0].kg).toFixed(1);
+            wDelta.textContent = `${diff >= 0 ? '+' : ''}${diff} kg sejak ${ws[0].date}`;
+          } else {
+            wDelta.textContent = `Dicatat ${last.date}`;
+          }
+          const slice = ws.slice(-14);
+          const minW = Math.min(...slice.map((x) => x.kg)) - 0.5;
+          const maxW = Math.max(...slice.map((x) => x.kg)) + 0.5;
+          const pts = slice.map((x, i) => ({
+            x: slice.length === 1 ? 130 : +(i * (240 / (slice.length - 1)) + 10).toFixed(1),
+            y: +(76 - ((x.kg - minW) / Math.max(maxW - minW, 1)) * 64).toFixed(1),
+            avg: slice.slice(Math.max(0, i - 6), i + 1).reduce((a, z) => a + z.kg, 0) / Math.min(i + 1, 7)
+          }));
+          const avgLine = pts.map((p, i) => {
+            const ay = +(76 - ((p.avg - minW) / Math.max(maxW - minW, 1)) * 64).toFixed(1);
+            return `${i === 0 ? 'M' : 'L'} ${p.x},${ay}`;
+          }).join(' ');
+          wSvg.innerHTML = `
+            <path d="${avgLine}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+            ${pts.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>`).join('')}`;
+        }
+
+        // Protein per Meal distribution bars (A4)
+        const todayMeals = readMealsFor(todayStr(0));
+        const slotMap = { Pagi: 0, Siang: 0, Malam: 0, Snack: 0 };
+        let totalCaf = 0, totalSug = 0;
+        todayMeals.forEach((m) => {
+          const s = slotMap[m.slot] !== undefined ? m.slot : 'Siang';
+          slotMap[s] += Number(m.protein) || 0;
+          totalCaf += Number(m.caffeine) || 0;
+          totalSug += Number(m.sugar) || 0;
+        });
+        const maxSlot = Math.max(...Object.values(slotMap), 25);
+        document.getElementById('protein-meal-bars').innerHTML = Object.entries(slotMap).map(([k, v]) => `
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-sub">${k}</span><span class="font-semibold text-main">${Math.round(v)}g</span></div>
+            <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-sky-400" style="width:${Math.min(100, (v/maxSlot)*100)}%"></div></div>
+          </div>`).join('');
+
+        // Caffeine & Sugar Rings (A5)
+        const C = 150.8;
+        document.getElementById('stat-caffeine').textContent = `${Math.round(totalCaf)} mg`;
+        document.getElementById('ring-caffeine').style.strokeDashoffset = Math.max(0, C - (Math.min(totalCaf, 400) / 400) * C);
+        document.getElementById('stat-sugar').textContent = `${Math.round(totalSug)} g`;
+        document.getElementById('ring-sugar').style.strokeDashoffset = Math.max(0, C - (Math.min(totalSug, 50) / 50) * C);
+      }
+
+      // Weight save handler
+      document.getElementById('weight-save-btn')?.addEventListener('click', () => {
+        const val = parseFloat(document.getElementById('weight-input').value);
+        if (!val || val < 20 || val > 250) return;
+        const arr = getWeights().filter((x) => x.date !== todayStr(0));
+        arr.push({ date: todayStr(0), kg: +val.toFixed(1) });
+        localStorage.setItem(WEIGHT_KEY, JSON.stringify(arr));
+        document.getElementById('weight-input').value = '';
+        renderProgressDashboard();
+      });
+
+      // Shareable Daily Summary PNG Card (C3)
+      document.getElementById('share-card-btn')?.addEventListener('click', () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 720; canvas.height = 900;
+        const ctx = canvas.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 720, 900);
+        g.addColorStop(0, '#071326'); g.addColorStop(0.5, '#0c2748'); g.addColorStop(1, '#083344');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 720, 900);
+        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        ctx.beginPath(); ctx.roundRect(54, 90, 612, 720, 48); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2; ctx.stroke();
+        const meals = readMealsFor(todayStr(0));
+        const cal = Math.round(meals.reduce((a, m) => a + (Number(m.calories) || 0), 0));
+        const pro = Math.round(meals.reduce((a, m) => a + (Number(m.protein) || 0), 0));
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 46px sans-serif'; ctx.fillText('MacroTracker', 100, 195);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.font = '24px sans-serif'; ctx.fillText(todayStr(0) + ' • v5.4', 100, 238);
+        ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 108px sans-serif'; ctx.fillText(`${cal}`, 100, 420);
+        ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = '32px sans-serif'; ctx.fillText('kcal total hari ini', 100, 470);
+        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 76px sans-serif'; ctx.fillText(`${pro}g`, 100, 610);
+        ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = '30px sans-serif'; ctx.fillText('Protein', 100, 654);
+        ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = '22px sans-serif'; ctx.fillText(`Streak: ${document.getElementById('stat-streak').textContent} • ${meals.length} menu dicatat`, 100, 745);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `macro-summary-${todayStr(0)}.png`;
+        a.click();
+      });
+
+      // Tools View: Gym Bonus, Reminders & Meal Templates
+      function renderToolsView() {
+        const b = getGymBonus();
+        document.getElementById('gym-bonus-cal').value = b.cal;
+        document.getElementById('gym-bonus-carb').value = b.carb;
+        const r = getReminders();
+        document.getElementById('rem-water-on').checked = !!r.waterOn;
+        document.getElementById('rem-water-time').value = r.waterTime;
+        document.getElementById('rem-creatine-on').checked = !!r.creatineOn;
+        document.getElementById('rem-creatine-time').value = r.creatineTime;
+        document.getElementById('rem-log-on').checked = !!r.logOn;
+        document.getElementById('rem-log-time').value = r.logTime;
+        const tpls = getTemplates();
+        const wrap = document.getElementById('meal-templates-list');
+        wrap.innerHTML = tpls.length ? tpls.map((tp, i) => `
+          <div class="glass-subtle rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+            <span class="truncate font-medium text-main">${tp.name} (${tp.items.length} menu)</span>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" data-use-tpl="${i}" class="glass-chip text-[11px] text-sky-400 px-2.5 py-1 rounded-full">Pakai</button>
+              <button type="button" data-del-tpl="${i}" class="text-[11px] text-rose-400 px-1.5">Hapus</button>
+            </div>
+          </div>`).join('') : '<p class="text-[11px] text-dim">Belum ada template. Catat makan dulu lalu tap "+ Simpan Log Hari Ini".</p>';
+      }
+      document.getElementById('save-gym-bonus-btn')?.addEventListener('click', () => {
+        const cal = Number(document.getElementById('gym-bonus-cal').value) || 0;
+        const carb = Number(document.getElementById('gym-bonus-carb').value) || 0;
+        localStorage.setItem(GYM_BONUS_KEY, JSON.stringify({ cal, carb }));
+        syncDayModeUI();
+      });
+      document.getElementById('req-notif-perm-btn')?.addEventListener('click', async () => {
+        if (!('Notification' in window)) return;
+        const res = await Notification.requestPermission();
+        document.getElementById('notif-status-note').textContent = res === 'granted' ? 'Notifikasi aktif! Pengingat bakal muncul sesuai jadwal.' : 'Izin notifikasi ditolak di browser.';
+      });
+      ['rem-water-on','rem-water-time','rem-creatine-on','rem-creatine-time','rem-log-on','rem-log-time'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('change', () => {
+          const obj = {
+            waterOn: document.getElementById('rem-water-on').checked,
+            waterTime: document.getElementById('rem-water-time').value,
+            creatineOn: document.getElementById('rem-creatine-on').checked,
+            creatineTime: document.getElementById('rem-creatine-time').value,
+            logOn: document.getElementById('rem-log-on').checked,
+            logTime: document.getElementById('rem-log-time').value
+          };
+          localStorage.setItem(REMINDERS_KEY, JSON.stringify(obj));
+        });
+      });
+      document.getElementById('save-current-template-btn')?.addEventListener('click', () => {
+        const cur = readMealsFor(todayStr(0));
+        if (!cur.length) return;
+        const tpls = getTemplates();
+        tpls.push({ name: `Paket ${tpls.length + 1}`, items: cur.map((m) => ({ name: m.name, calories: m.calories, protein: m.protein, carbs: m.carbs || 0, fat: m.fat || 0, fiber: m.fiber || 0, slot: m.slot || 'Siang' })) });
+        localStorage.setItem(TEMPLATES_KEY, JSON.stringify(tpls));
+        renderToolsView();
+      });
+      document.getElementById('meal-templates-list')?.addEventListener('click', (e) => {
+        const useB = e.target.closest('[data-use-tpl]');
+        const delB = e.target.closest('[data-del-tpl]');
+        const tpls = getTemplates();
+        if (useB) {
+          const tp = tpls[Number(useB.getAttribute('data-use-tpl'))];
+          if (tp) {
+            const d = todayStr(0);
+            const cur = readMealsFor(d);
+            writeMealsFor(d, [...cur, ...tp.items.map((m, i) => ({ ...m, id: Date.now() + i }))]);
+            if (typeof render === 'function') render();
+            switchSubTab('today');
+          }
+        } else if (delB) {
+          tpls.splice(Number(delB.getAttribute('data-del-tpl')), 1);
+          localStorage.setItem(TEMPLATES_KEY, JSON.stringify(tpls));
+          renderToolsView();
+        }
+      });
+
+      // Expose refresh hook for Realtime Firestore onSnapshot
+      window.__v54RefreshAll = function () {
+        if (typeof render === 'function') render();
+        if (!tabViews.progress?.classList.contains('hidden')) renderProgressDashboard();
+        if (!tabViews.tools?.classList.contains('hidden')) renderToolsView();
+      };
+
+      // Gyroscope Liquid Water Tilt (Android auto, iOS permission on first Air card tap)
+      const waterGyroEl = document.getElementById('water-gyro-wrap');
+      if (waterGyroEl && window.DeviceOrientationEvent) {
+        let gyroBound = false;
+        let smoothTilt = 0;
+        const onOrient = (ev) => {
+          if (typeof ev.gamma !== 'number') return;
+          const targetTilt = Math.max(-18, Math.min(18, -ev.gamma * 0.6));
+          smoothTilt += (targetTilt - smoothTilt) * 0.25;
+          waterGyroEl.style.setProperty('--gyro-tilt', `${smoothTilt.toFixed(2)}deg`);
+        };
+        const bindGyro = () => {
+          if (gyroBound) return;
+          gyroBound = true;
+          window.addEventListener('deviceorientation', onOrient, { passive: true });
+        };
+        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+          const waterCard = waterGyroEl.closest('.water-card');
+          waterCard?.addEventListener('click', () => {
+            DeviceOrientationEvent.requestPermission()
+              .then((res) => { if (res === 'granted') bindGyro(); })
+              .catch(() => {});
+          }, { once: true });
+        } else {
+          bindGyro();
+        }
+      }
+
+      syncDayModeUI();
+      // Simple foreground minute check for browser reminders
+      setInterval(() => {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        const r = getReminders();
+        const stampKey = 'v54_last_rem_' + todayStr(0) + '_' + hhmm;
+        if (sessionStorage.getItem(stampKey)) return;
+        if (r.waterOn && r.waterTime === hhmm) { new Notification('MacroTracker', { body: 'Waktunya minum air biar hidrasi tetap terjaga!' }); sessionStorage.setItem(stampKey, '1'); }
+        if (r.creatineOn && r.creatineTime === hhmm) { new Notification('MacroTracker', { body: 'Jangan lupa minum Creatine hari ini!' }); sessionStorage.setItem(stampKey, '1'); }
+        if (r.logOn && r.logTime === hhmm) { new Notification('MacroTracker', { body: 'Yuk cek & catat log makan hari ini!' }); sessionStorage.setItem(stampKey, '1'); }
+      }, 30000);
     })();
   </script>
 </body>

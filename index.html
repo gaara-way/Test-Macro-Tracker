@@ -3908,7 +3908,8 @@ Berikan JSON valid persis:
           'Login Google 1-Tap di menu kaca kanan atas (≡) biar data otomatis nyambung di semua HP & browser.',
           'Auto Cloud Sync ke Firebase Firestore per akun (aturan keamanan privat per user UID).',
           'Migrasi otomatis: data lokal yang udah ada di HP langsung ke-upload pas pertama kali login.',
-          'Tetap offline-ready & enteng: localStorage jadi cache lokal instan (120Hz tetap mulus).'
+          'Tetap offline-ready & enteng: localStorage jadi cache lokal instan (120Hz tetap mulus).',
+          'Gemini API Key & pilihan model ikut auto-sync privat per akun Google (HP ↔ PC).'
         ]
       },
       {
@@ -4143,13 +4144,11 @@ Berikan JSON valid persis:
         measurementId: "G-92J7382TML"
       };
 
-      // Keys NOT synced to cloud (keep device-specific UI preferences & secret API key local)
+      // Keys NOT synced to cloud (keep device-specific UI preferences local; Gemini key syncs privately per user UID)
       const LOCAL_ONLY_KEYS = new Set([
         'macro_tracker_theme',
         'macro_tracker_custom_theme',
-        'macro_tracker_lang',
-        'macro_tracker_gemini_key',
-        'macro_tracker_gemini_model'
+        'macro_tracker_lang'
       ]);
 
       const loginBtn = document.getElementById('google-login-btn');

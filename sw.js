@@ -1,4 +1,4 @@
-const CACHE_NAME = 'macro-tracker-v5.3-r2';
+const CACHE_NAME = 'macro-tracker-v5.3-r3';
 const CORE_ASSETS = [
   './',
   './index.html',
